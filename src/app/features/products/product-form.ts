@@ -1,0 +1,154 @@
+import { ChangeDetectionStrategy, Component, OnInit, inject, input, output, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+import { Address } from '@core/models/account';
+import { PRODUCT_CATEGORIES, Product, ProductCategory, ProductRequest } from '@core/models/partner';
+import { ArtisanService } from '@core/services/artisan.service';
+import { AddressFields, emptyAddress } from '@shared/ui/address-fields';
+import { Toasts } from '@shared/ui/toast';
+import { errorKey, fieldErrors, problemsOf } from '@shared/utils/errors';
+import { fromCentimes, numberOrNull, splitList, textOrNull, toCentimes } from '@shared/utils/format';
+
+/** The form's own state: amounts as typed (MAD), lists as text. */
+interface Draft {
+  name: string;
+  description: string;
+  category: ProductCategory;
+  materials: string;
+  manufacturingProcess: string;
+  sale: { enabled: boolean; price: string; stock: number | null; weightGrams: number | null; lengthCm: number | null; widthCm: number | null; heightCm: number | null };
+  workshop: {
+    enabled: boolean;
+    pricePerPerson: string;
+    durationMinutes: number | null;
+    maxParticipants: number | null;
+    minNoticeHours: number | null;
+    description: string;
+    meetingAddress: Address;
+  };
+}
+
+function draftOf(p: Product | null): Draft {
+  return {
+    name: p?.name ?? '',
+    description: p?.description ?? '',
+    category: p?.category ?? 'OTHER',
+    materials: (p?.materials ?? []).join(', '),
+    manufacturingProcess: p?.manufacturingProcess ?? '',
+    sale: {
+      enabled: p?.sale?.enabled ?? false,
+      price: fromCentimes(p?.sale?.price),
+      stock: p?.sale?.stock ?? null,
+      weightGrams: p?.sale?.weightGrams ?? null,
+      lengthCm: p?.sale?.lengthCm ?? null,
+      widthCm: p?.sale?.widthCm ?? null,
+      heightCm: p?.sale?.heightCm ?? null,
+    },
+    workshop: {
+      enabled: p?.workshop?.enabled ?? false,
+      pricePerPerson: fromCentimes(p?.workshop?.pricePerPerson),
+      durationMinutes: p?.workshop?.durationMinutes ?? null,
+      maxParticipants: p?.workshop?.maxParticipants ?? null,
+      minNoticeHours: p?.workshop?.minNoticeHours ?? 24,
+      description: p?.workshop?.description ?? '',
+      meetingAddress: p?.workshop?.meetingAddress ?? emptyAddress(),
+    },
+  };
+}
+
+/** A filled-in address, or `null` when the partner left it all blank. */
+function addressOrNull(a: Address): Address | null {
+  return a.fullName.trim() || a.phone.trim() || a.line1.trim() || a.city.trim() ? a : null;
+}
+
+/**
+ * A product's description, sale and workshop. `PUT` replaces the whole product, so the form
+ * always sends everything; an option switched off may stay half filled in.
+ */
+@Component({
+  selector: 'app-product-form',
+  imports: [FormsModule, TranslatePipe, AddressFields],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './product-form.html',
+})
+export class ProductForm implements OnInit {
+  private readonly artisans = inject(ArtisanService);
+  private readonly toasts = inject(Toasts);
+
+  readonly product = input<Product | null>(null);
+  readonly saved = output<Product>();
+
+  protected readonly categories = PRODUCT_CATEGORIES;
+  protected draft: Draft = draftOf(null);
+  protected readonly errors = signal<Record<string, string>>({});
+  protected readonly problems = signal<string[]>([]);
+  protected readonly saving = signal(false);
+
+  ngOnInit(): void {
+    this.draft = draftOf(this.product());
+  }
+
+  protected err(field: string): string {
+    return this.errors()[field] ?? '';
+  }
+
+  protected setMeeting(a: Address): void {
+    this.draft.workshop.meetingAddress = a;
+  }
+
+  protected submit(): void {
+    if (this.saving()) return;
+    const d = this.draft;
+    const local: Record<string, string> = {};
+    const price = toCentimes(d.sale.price);
+    const perPerson = toCentimes(d.workshop.pricePerPerson);
+    if (d.sale.price.trim() && price === null) local['sale.price'] = 'AMOUNT';
+    if (d.workshop.pricePerPerson.trim() && perPerson === null) local['workshop.pricePerPerson'] = 'AMOUNT';
+    if (Object.keys(local).length) {
+      this.errors.set(local);
+      return;
+    }
+    const body: ProductRequest = {
+      name: d.name.trim(),
+      description: textOrNull(d.description),
+      category: d.category,
+      materials: splitList(d.materials, /,/),
+      manufacturingProcess: textOrNull(d.manufacturingProcess),
+      sale: {
+        enabled: d.sale.enabled,
+        price,
+        stock: numberOrNull(d.sale.stock),
+        weightGrams: numberOrNull(d.sale.weightGrams),
+        lengthCm: numberOrNull(d.sale.lengthCm),
+        widthCm: numberOrNull(d.sale.widthCm),
+        heightCm: numberOrNull(d.sale.heightCm),
+      },
+      workshop: {
+        enabled: d.workshop.enabled,
+        pricePerPerson: perPerson,
+        durationMinutes: numberOrNull(d.workshop.durationMinutes),
+        maxParticipants: numberOrNull(d.workshop.maxParticipants),
+        minNoticeHours: numberOrNull(d.workshop.minNoticeHours),
+        description: textOrNull(d.workshop.description),
+        meetingAddress: addressOrNull(d.workshop.meetingAddress),
+      },
+    };
+    const p = this.product();
+    this.saving.set(true);
+    this.errors.set({});
+    this.problems.set([]);
+    (p ? this.artisans.update(p.id, body) : this.artisans.create(body)).subscribe({
+      next: (product) => {
+        this.saving.set(false);
+        this.toasts.success(p ? 'COMMON.SAVED' : 'PRODUCT.CREATED');
+        this.saved.emit(product);
+      },
+      error: (e: unknown) => {
+        this.saving.set(false);
+        this.errors.set(fieldErrors(e));
+        this.problems.set(problemsOf(e));
+        this.toasts.error(errorKey(e, { PRODUCT_NOT_PUBLISHABLE: 'PRODUCT.ERROR_MUST_STAY_PUBLISHABLE' }));
+      },
+    });
+  }
+}

@@ -1,0 +1,68 @@
+@if (state() === 'loading') {
+  <app-state kind="loading" />
+} @else if (state() === 'error') {
+  <app-state kind="error" (retry)="fetch()" />
+} @else {
+  <p class="text-sm text-muted-foreground">
+    {{ 'AVAILABILITY.HINT' | translate }}
+    @if (sessionMinutes()) {
+      {{ 'AVAILABILITY.SESSION_HINT' | translate: { minutes: sessionMinutes() } }}
+    }
+  </p>
+
+  @if (problems().length) {
+    <ul class="mt-3 list-disc space-y-1 rounded-lg bg-red-50 px-8 py-3 text-sm text-red-700" role="alert">
+      @for (p of problems(); track $index) {
+        <li>{{ p }}</li>
+      }
+    </ul>
+  }
+
+  <div class="mt-4 divide-y divide-border rounded-xl border border-border">
+    @for (day of days; track day) {
+      <div class="flex flex-col gap-3 p-3 sm:flex-row sm:items-start">
+        <p class="w-32 pt-2 text-sm font-semibold capitalize">{{ dayNames()[day] }}</p>
+        <div class="flex-1 space-y-2">
+          @for (row of week()[day]; track $index; let i = $index) {
+            <div class="flex items-center gap-2">
+              <input type="time" step="900" class="input w-32" [ngModel]="row.start" (ngModelChange)="setTime(day, i, 'start', $event)" [attr.aria-label]="'AVAILABILITY.FROM' | translate" />
+              <span class="text-muted-foreground">–</span>
+              <input type="time" step="900" class="input w-32" [ngModel]="row.end" (ngModelChange)="setTime(day, i, 'end', $event)" [attr.aria-label]="'AVAILABILITY.TO' | translate" />
+              <button type="button" class="rounded p-2 text-muted-foreground hover:bg-muted" (click)="removeWindow(day, i)" [attr.aria-label]="'AVAILABILITY.REMOVE' | translate">
+                <app-icon name="close" [size]="16" />
+              </button>
+            </div>
+          } @empty {
+            <p class="pt-2 text-sm text-muted-foreground">{{ 'AVAILABILITY.CLOSED' | translate }}</p>
+          }
+        </div>
+        <button type="button" class="btn-ghost self-start" (click)="addWindow(day)">
+          <app-icon name="plus" [size]="16" /> {{ 'AVAILABILITY.ADD' | translate }}
+        </button>
+      </div>
+    }
+  </div>
+
+  <h3 class="section-title mt-6">{{ 'AVAILABILITY.BLOCKED' | translate }}</h3>
+  <p class="hint">{{ 'AVAILABILITY.BLOCKED_HINT' | translate }}</p>
+  <div class="mt-3 flex flex-wrap items-center gap-2">
+    <input type="date" class="input w-44" [min]="today" [ngModel]="newBlocked()" (ngModelChange)="newBlocked.set($event)" [attr.aria-label]="'AVAILABILITY.BLOCKED' | translate" />
+    <button type="button" class="btn-ghost" [disabled]="!newBlocked()" (click)="addBlocked()">{{ 'AVAILABILITY.BLOCK' | translate }}</button>
+  </div>
+  @if (blocked().length) {
+    <ul class="mt-3 flex flex-wrap gap-2">
+      @for (d of blocked(); track d) {
+        <li class="flex items-center gap-1 rounded-full bg-muted px-3 py-1 text-sm">
+          {{ d | day }}
+          <button type="button" class="text-muted-foreground hover:text-foreground" (click)="removeBlocked(d)" [attr.aria-label]="'AVAILABILITY.UNBLOCK' | translate">
+            <app-icon name="close" [size]="14" />
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  <div class="mt-6 flex items-center justify-end gap-3">
+    <button type="button" class="btn-primary" [disabled]="saving()" (click)="submit()">{{ (saving() ? 'COMMON.SAVING' : 'AVAILABILITY.SAVE') | translate }}</button>
+  </div>
+}

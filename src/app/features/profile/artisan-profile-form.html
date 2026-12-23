@@ -1,0 +1,80 @@
+@if (state() === 'loading') {
+  <app-state kind="loading" />
+} @else if (state() === 'error') {
+  <app-state kind="error" (retry)="load()" />
+} @else {
+  <form class="space-y-6" (ngSubmit)="save()">
+    <section class="card space-y-4">
+      <h2 class="section-title">{{ 'ARTISAN_PROFILE.PUBLIC' | translate }}</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label" for="craft">{{ 'ARTISAN_PROFILE.CRAFT' | translate }}</label>
+          <input id="craft" name="craft" class="input" maxlength="80" list="crafts" required [(ngModel)]="form.craftCategory" />
+          <datalist id="crafts">
+            @for (c of crafts; track c) { <option [value]="c"></option> }
+          </datalist>
+          @if (err('craftCategory')) { <p class="field-error">{{ err('craftCategory') }}</p> }
+        </div>
+        <div>
+          <label class="label" for="city">{{ 'ARTISAN_PROFILE.CITY' | translate }}</label>
+          <input id="city" name="city" class="input" maxlength="80" [(ngModel)]="form.city" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="label" for="bio">{{ 'ARTISAN_PROFILE.BIO' | translate }}</label>
+          <textarea id="bio" name="bio" class="input min-h-28" maxlength="2000" [(ngModel)]="form.bio"></textarea>
+        </div>
+      </div>
+      <label class="flex items-start gap-3 text-sm">
+        <input type="checkbox" name="export" class="mt-0.5 accent-primary" [(ngModel)]="form.exportEligible" />
+        <span>{{ 'ARTISAN_PROFILE.EXPORT' | translate }}<span class="hint block">{{ 'ARTISAN_PROFILE.EXPORT_HINT' | translate }}</span></span>
+      </label>
+    </section>
+
+    <section class="card space-y-3">
+      <h2 class="section-title">{{ 'ARTISAN_PROFILE.COOPERATIVE' | translate }}</h2>
+      @switch (coop().mode) {
+        @case ('existing') {
+          <p class="text-sm">{{ 'ARTISAN_PROFILE.MEMBER_OF' | translate: { name: $any(coop()).ref.name } }}</p>
+        }
+        @case ('new') {
+          <p class="text-sm">{{ 'ARTISAN_PROFILE.NEW_COOPERATIVE' | translate: { name: $any(coop()).name } }}</p>
+        }
+        @default {
+          <p class="text-sm">{{ 'ARTISAN_PROFILE.INDEPENDENT' | translate }}</p>
+        }
+      }
+      <div class="relative max-w-md">
+        <label class="label" for="coop">{{ 'ARTISAN_PROFILE.FIND_COOPERATIVE' | translate }}</label>
+        <input id="coop" name="coop" class="input" autocomplete="off" [ngModel]="coopQuery()" (ngModelChange)="search($event)" />
+        @if (coopQuery().trim().length >= 2) {
+          <ul class="absolute inset-x-0 z-10 mt-1 max-h-60 overflow-y-auto rounded-lg border border-border bg-card shadow-lg">
+            @for (c of coopResults(); track c.id) {
+              <li><button type="button" class="block w-full px-3 py-2 text-start text-sm hover:bg-muted" (click)="choose(c)">{{ c.name }}@if (c.city) { <span class="text-muted-foreground"> · {{ c.city }}</span> }</button></li>
+            }
+            <li><button type="button" class="block w-full px-3 py-2 text-start text-sm font-semibold text-primary hover:bg-muted" (click)="createNamed()">{{ 'ARTISAN_PROFILE.CREATE_COOPERATIVE' | translate: { name: coopQuery().trim() } }}</button></li>
+          </ul>
+        }
+      </div>
+      @if (coop().mode !== 'none') {
+        <button type="button" class="btn-ghost" (click)="independent()">{{ 'ARTISAN_PROFILE.LEAVE_COOPERATIVE' | translate }}</button>
+      }
+      @if (err('cooperativeId') || err('cooperativeName')) { <p class="field-error">{{ err('cooperativeId') || err('cooperativeName') }}</p> }
+    </section>
+
+    <section class="card space-y-4">
+      <h2 class="section-title">{{ 'ARTISAN_PROFILE.PICKUP' | translate }}</h2>
+      <p class="hint">{{ 'ARTISAN_PROFILE.PICKUP_HINT' | translate }}</p>
+      <label class="flex items-center gap-2 text-sm">
+        <input type="checkbox" name="hasPickup" class="accent-primary" [checked]="hasPickup()" (change)="hasPickup.set($any($event.target).checked)" />
+        {{ 'ARTISAN_PROFILE.HAS_PICKUP' | translate }}
+      </label>
+      @if (hasPickup()) {
+        <app-address-fields [value]="pickup" (valueChange)="pickup = $event" prefix="pickupAddress." [errors]="errors()" />
+      }
+    </section>
+
+    <div class="flex justify-end">
+      <button type="submit" class="btn-primary" [disabled]="saving() || !form.craftCategory.trim()">{{ (saving() ? 'COMMON.SAVING' : 'COMMON.SAVE') | translate }}</button>
+    </div>
+  </form>
+}

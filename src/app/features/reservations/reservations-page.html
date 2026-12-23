@@ -1,0 +1,62 @@
+<h1 class="page-title">{{ (isGuide() ? 'RESERVATIONS.TITLE' : 'RESERVATIONS.TITLE_WORKSHOPS') | translate }}</h1>
+<p class="mt-1 text-sm text-muted-foreground">{{ 'RESERVATIONS.SUBTITLE' | translate }}</p>
+
+<div class="mt-5 flex flex-wrap gap-3">
+  <select class="input w-auto" [value]="statusFilter()" (change)="setFilter('status', $any($event.target).value)" [attr.aria-label]="'RESERVATIONS.FILTER_STATUS' | translate">
+    <option value="">{{ 'RESERVATIONS.ALL_STATUSES' | translate }}</option>
+    @for (s of statuses; track s) {
+      <option [value]="s">{{ 'BOOKING_STATUS.' + s | translate }}</option>
+    }
+  </select>
+  @if (isGuide()) {
+    <select class="input w-auto" [value]="typeFilter()" (change)="setFilter('type', $any($event.target).value)" [attr.aria-label]="'RESERVATIONS.FILTER_TYPE' | translate">
+      <option value="">{{ 'RESERVATIONS.ALL_TYPES' | translate }}</option>
+      <option value="EXPERIENCE">{{ 'OFFERING.EXPERIENCE' | translate }}</option>
+      <option value="GUIDE">{{ 'OFFERING.GUIDE' | translate }}</option>
+    </select>
+  }
+  <select class="input w-auto" [value]="sortOrder()" (change)="setFilter('sort', $any($event.target).value)" [attr.aria-label]="'RESERVATIONS.SORT' | translate">
+    <option value="newest">{{ 'RESERVATIONS.SORT_NEWEST' | translate }}</option>
+    <option value="start_asc">{{ 'RESERVATIONS.SORT_START_ASC' | translate }}</option>
+    <option value="start_desc">{{ 'RESERVATIONS.SORT_START_DESC' | translate }}</option>
+  </select>
+</div>
+
+<div class="mt-5">
+  @if (list.loading()) {
+    <app-state kind="loading" />
+  } @else if (list.error()) {
+    <app-state kind="error" [message]="list.error()" (retry)="list.reload()" />
+  } @else if (!list.items().length) {
+    <app-state kind="empty" message="RESERVATIONS.EMPTY" />
+  } @else {
+    <div class="card overflow-x-auto p-0">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ 'RESERVATIONS.COL_WHEN' | translate }}</th>
+            <th>{{ 'RESERVATIONS.COL_WHAT' | translate }}</th>
+            <th>{{ 'RESERVATIONS.COL_CLIENT' | translate }}</th>
+            <th>{{ 'RESERVATIONS.COL_AMOUNT' | translate }}</th>
+            <th>{{ 'RESERVATIONS.COL_STATUS' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of list.items(); track r.id) {
+            <tr class="cursor-pointer hover:bg-muted/50" [routerLink]="['/reservations', r.id]">
+              <td class="whitespace-nowrap">{{ r.startAt | when: r.timezone }}</td>
+              <td>
+                <a [routerLink]="['/reservations', r.id]" class="font-semibold hover:text-primary">{{ r.title }}</a>
+                <p class="text-xs text-muted-foreground">{{ r.reference }} · {{ (r.hours ? 'RESERVATIONS.HOURS' : 'RESERVATIONS.PEOPLE') | translate: { count: r.hours ?? r.participants } }}</p>
+              </td>
+              <td>{{ fullName(r.client.firstName, r.client.lastName) || ('COMMON.CLOSED_ACCOUNT' | translate) }}</td>
+              <td class="whitespace-nowrap">{{ r.amount | mad }}</td>
+              <td><app-badge [tone]="statusClasses(r.status)">{{ 'BOOKING_STATUS.' + r.status | translate }}</app-badge></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pager [meta]="list.meta()" (go)="list.load($event)" />
+  }
+</div>

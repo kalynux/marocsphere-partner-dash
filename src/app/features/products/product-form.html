@@ -1,0 +1,133 @@
+<form class="space-y-6" (ngSubmit)="submit()">
+  @if (problems().length) {
+    <ul class="list-disc space-y-1 rounded-lg bg-amber-50 px-8 py-3 text-sm text-amber-900">
+      @for (p of problems(); track $index) {
+        <li>{{ p }}</li>
+      }
+    </ul>
+  }
+
+  <section class="card space-y-4">
+    <h2 class="section-title">{{ 'PRODUCT.DESCRIPTION_SECTION' | translate }}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <label class="label" for="name">{{ 'PRODUCT.NAME' | translate }}</label>
+        <input id="name" name="name" class="input" maxlength="120" required [(ngModel)]="draft.name" />
+        @if (err('name')) { <p class="field-error">{{ err('name') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="category">{{ 'PRODUCT.CATEGORY' | translate }}</label>
+        <select id="category" name="category" class="input" [(ngModel)]="draft.category">
+          @for (c of categories; track c) {
+            <option [value]="c">{{ 'CATEGORY.' + c | translate }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label class="label" for="materials">{{ 'PRODUCT.MATERIALS' | translate }}</label>
+        <input id="materials" name="materials" class="input" [(ngModel)]="draft.materials" [placeholder]="'PRODUCT.MATERIALS_PLACEHOLDER' | translate" />
+        <p class="hint">{{ 'PRODUCT.MATERIALS_HINT' | translate }}</p>
+        @if (err('materials')) { <p class="field-error">{{ err('materials') }}</p> }
+      </div>
+      <div class="sm:col-span-2">
+        <label class="label" for="description">{{ 'PRODUCT.DESCRIPTION' | translate }}</label>
+        <textarea id="description" name="description" class="input min-h-28" maxlength="5000" [(ngModel)]="draft.description"></textarea>
+      </div>
+      <div class="sm:col-span-2">
+        <label class="label" for="process">{{ 'PRODUCT.PROCESS' | translate }}</label>
+        <textarea id="process" name="process" class="input min-h-20" maxlength="2000" [(ngModel)]="draft.manufacturingProcess"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="card space-y-4">
+    <label class="flex items-center gap-3">
+      <input type="checkbox" name="saleEnabled" class="h-4 w-4 accent-primary" [(ngModel)]="draft.sale.enabled" />
+      <span>
+        <span class="section-title block">{{ 'PRODUCT.SALE_SECTION' | translate }}</span>
+        <span class="hint block">{{ 'PRODUCT.SALE_HINT' | translate }}</span>
+      </span>
+    </label>
+    <div class="grid gap-4 sm:grid-cols-3" [class.opacity-60]="!draft.sale.enabled">
+      <div>
+        <label class="label" for="price">{{ 'PRODUCT.PRICE' | translate }}</label>
+        <input id="price" name="price" class="input" inputmode="decimal" [(ngModel)]="draft.sale.price" />
+        @if (err('sale.price')) { <p class="field-error">{{ err('sale.price') === 'AMOUNT' ? ('COMMON.AMOUNT_INVALID' | translate) : err('sale.price') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="stock">{{ 'PRODUCT.STOCK' | translate }}</label>
+        <input id="stock" name="stock" type="number" min="0" max="100000" class="input" [(ngModel)]="draft.sale.stock" />
+        @if (err('sale.stock')) { <p class="field-error">{{ err('sale.stock') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="weight">{{ 'PRODUCT.WEIGHT' | translate }}</label>
+        <input id="weight" name="weight" type="number" min="1" max="70000" class="input" [(ngModel)]="draft.sale.weightGrams" />
+        @if (err('sale.weightGrams')) { <p class="field-error">{{ err('sale.weightGrams') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="length">{{ 'PRODUCT.LENGTH' | translate }}</label>
+        <input id="length" name="length" type="number" min="1" max="300" class="input" [(ngModel)]="draft.sale.lengthCm" />
+        @if (err('sale.lengthCm')) { <p class="field-error">{{ err('sale.lengthCm') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="width">{{ 'PRODUCT.WIDTH' | translate }}</label>
+        <input id="width" name="width" type="number" min="1" max="300" class="input" [(ngModel)]="draft.sale.widthCm" />
+        @if (err('sale.widthCm')) { <p class="field-error">{{ err('sale.widthCm') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="height">{{ 'PRODUCT.HEIGHT' | translate }}</label>
+        <input id="height" name="height" type="number" min="1" max="300" class="input" [(ngModel)]="draft.sale.heightCm" />
+        @if (err('sale.heightCm')) { <p class="field-error">{{ err('sale.heightCm') }}</p> }
+      </div>
+    </div>
+    <p class="hint">{{ 'PRODUCT.PARCEL_HINT' | translate }}</p>
+  </section>
+
+  <section class="card space-y-4">
+    <label class="flex items-center gap-3">
+      <input type="checkbox" name="workshopEnabled" class="h-4 w-4 accent-primary" [(ngModel)]="draft.workshop.enabled" />
+      <span>
+        <span class="section-title block">{{ 'PRODUCT.WORKSHOP_SECTION' | translate }}</span>
+        <span class="hint block">{{ 'PRODUCT.WORKSHOP_HINT' | translate }}</span>
+      </span>
+    </label>
+    <div class="space-y-4" [class.opacity-60]="!draft.workshop.enabled">
+      <div class="grid gap-4 sm:grid-cols-4">
+        <div>
+          <label class="label" for="ppp">{{ 'PRODUCT.PRICE_PER_PERSON' | translate }}</label>
+          <input id="ppp" name="ppp" class="input" inputmode="decimal" [(ngModel)]="draft.workshop.pricePerPerson" />
+          @if (err('workshop.pricePerPerson')) { <p class="field-error">{{ err('workshop.pricePerPerson') === 'AMOUNT' ? ('COMMON.AMOUNT_INVALID' | translate) : err('workshop.pricePerPerson') }}</p> }
+        </div>
+        <div>
+          <label class="label" for="duration">{{ 'PRODUCT.DURATION' | translate }}</label>
+          <input id="duration" name="duration" type="number" min="15" max="720" step="15" class="input" [(ngModel)]="draft.workshop.durationMinutes" />
+          @if (err('workshop.durationMinutes')) { <p class="field-error">{{ err('workshop.durationMinutes') }}</p> }
+        </div>
+        <div>
+          <label class="label" for="max">{{ 'PRODUCT.MAX_PARTICIPANTS' | translate }}</label>
+          <input id="max" name="max" type="number" min="1" max="50" class="input" [(ngModel)]="draft.workshop.maxParticipants" />
+          @if (err('workshop.maxParticipants')) { <p class="field-error">{{ err('workshop.maxParticipants') }}</p> }
+        </div>
+        <div>
+          <label class="label" for="notice">{{ 'PRODUCT.MIN_NOTICE' | translate }}</label>
+          <input id="notice" name="notice" type="number" min="0" max="168" class="input" [(ngModel)]="draft.workshop.minNoticeHours" />
+          @if (err('workshop.minNoticeHours')) { <p class="field-error">{{ err('workshop.minNoticeHours') }}</p> }
+        </div>
+      </div>
+      <div>
+        <label class="label" for="wdesc">{{ 'PRODUCT.WORKSHOP_DESCRIPTION' | translate }}</label>
+        <textarea id="wdesc" name="wdesc" class="input min-h-20" maxlength="2000" [(ngModel)]="draft.workshop.description"></textarea>
+      </div>
+      <div>
+        <p class="label">{{ 'PRODUCT.MEETING_ADDRESS' | translate }}</p>
+        <p class="hint mb-3">{{ 'PRODUCT.MEETING_ADDRESS_HINT' | translate }}</p>
+        <app-address-fields [value]="draft.workshop.meetingAddress" (valueChange)="setMeeting($event)" prefix="workshop.meetingAddress." [errors]="errors()" />
+        @if (err('workshop.meetingAddress')) { <p class="field-error">{{ err('workshop.meetingAddress') }}</p> }
+      </div>
+    </div>
+  </section>
+
+  <div class="flex justify-end">
+    <button type="submit" class="btn-primary" [disabled]="saving() || !draft.name.trim()">{{ (saving() ? 'COMMON.SAVING' : 'COMMON.SAVE') | translate }}</button>
+  </div>
+</form>

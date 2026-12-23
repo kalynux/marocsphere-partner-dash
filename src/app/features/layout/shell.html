@@ -1,0 +1,87 @@
+<div class="flex min-h-screen">
+  <!-- Sidebar: fixed on large screens, a drawer on small ones -->
+  @if (menuOpen()) {
+    <div class="fixed inset-0 z-30 bg-black/40 lg:hidden" (click)="menuOpen.set(false)"></div>
+  }
+  <aside
+    class="fixed inset-y-0 start-0 z-40 flex w-64 flex-col border-e border-border bg-card transition-transform lg:static"
+    [class]="menuOpen() ? '' : 'max-lg:-translate-x-full max-lg:rtl:translate-x-full'"
+  >
+    <div class="flex items-center gap-3 border-b border-border px-5 py-4">
+      <img src="pics/LOGOPRINCIPALE.png" alt="" class="h-9 w-9 rounded-lg object-contain" />
+      <div>
+        <p class="text-sm font-bold">MarocSphere</p>
+        <p class="text-xs text-muted-foreground">{{ 'SHELL.PARTNER_SPACE' | translate }}</p>
+      </div>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto p-3">
+      @for (item of nav(); track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="bg-muted text-foreground"
+          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          (click)="menuOpen.set(false)"
+          class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          <app-icon [name]="item.icon" />
+          {{ item.label | translate }}
+        </a>
+      }
+    </nav>
+    <div class="space-y-1 border-t border-border p-3">
+      <a routerLink="/support" routerLinkActive="bg-muted text-foreground" (click)="menuOpen.set(false)" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">
+        <app-icon name="support" />
+        {{ 'NAV.SUPPORT' | translate }}
+      </a>
+      <a [href]="siteUrl" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">
+        <app-icon name="external" />
+        {{ 'NAV.PUBLIC_SITE' | translate }}
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex min-w-0 flex-1 flex-col">
+    <header class="sticky top-0 z-20 flex items-center gap-3 border-b border-border bg-card/95 px-4 py-3 backdrop-blur sm:px-6">
+      <button type="button" class="rounded-lg p-2 hover:bg-muted lg:hidden" (click)="menuOpen.set(true)" [attr.aria-label]="'SHELL.MENU' | translate">
+        <app-icon name="menu" />
+      </button>
+      <div class="flex-1"></div>
+
+      <label class="flex items-center gap-1 text-sm text-muted-foreground">
+        <app-icon name="globe" [size]="18" />
+        <span class="sr-only">{{ 'SHELL.LANGUAGE' | translate }}</span>
+        <select class="bg-transparent text-sm outline-none" [value]="lang()" (change)="setLanguage($any($event.target).value)">
+          @for (l of languages; track l[0]) {
+            <option [value]="l[0]">{{ l[1] }}</option>
+          }
+        </select>
+      </label>
+
+      <a routerLink="/notifications" class="relative rounded-lg p-2 hover:bg-muted" [attr.aria-label]="'NAV.NOTIFICATIONS' | translate">
+        <app-icon name="bell" />
+        @if (bell.unread() > 0) {
+          <span class="absolute -end-0.5 -top-0.5 min-w-5 rounded-full bg-primary px-1 text-center text-[11px] font-bold leading-5 text-white">
+            {{ bell.unread() > 99 ? '99+' : bell.unread() }}
+          </span>
+        }
+      </a>
+
+      <a routerLink="/profile" class="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-muted">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+          {{ session.user()?.firstName?.charAt(0) }}{{ session.user()?.lastName?.charAt(0) }}
+        </span>
+        <span class="hidden text-start sm:block">
+          <span class="block text-sm font-semibold leading-tight">{{ session.displayName() }}</span>
+          <span class="block text-xs text-muted-foreground">{{ roleLabel() | translate }}</span>
+        </span>
+      </a>
+      <button type="button" class="rounded-lg p-2 text-muted-foreground hover:bg-muted" (click)="logout()" [attr.aria-label]="'SHELL.LOGOUT' | translate" [title]="'SHELL.LOGOUT' | translate">
+        <app-icon name="logout" />
+      </button>
+    </header>
+
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">
+      <router-outlet />
+    </main>
+  </div>
+</div>

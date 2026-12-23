@@ -1,0 +1,124 @@
+<div class="flex flex-wrap items-start justify-between gap-3">
+  <div>
+    <h1 class="page-title">{{ 'EARNINGS.TITLE' | translate }}</h1>
+    <p class="mt-1 text-sm text-muted-foreground">{{ 'EARNINGS.SUBTITLE' | translate }}</p>
+  </div>
+  <a routerLink="/payout-account" class="btn-ghost"><app-icon name="wallet" [size]="16" /> {{ 'EARNINGS.BANK_ACCOUNT' | translate }}</a>
+</div>
+
+@if (accountKnown() && account() === null) {
+  <a routerLink="/payout-account" class="mt-5 block rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 hover:bg-amber-100">
+    {{ 'OVERVIEW.SETUP_PAYOUT_ACCOUNT' | translate }}
+  </a>
+}
+
+<div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'EARNINGS.HELD' | translate }}</p>
+    <p class="mt-2 text-2xl font-bold">{{ mad() ? (mad()!.held | mad) : '–' }}</p>
+    <p class="hint">{{ 'EARNINGS.HELD_HINT' | translate }}</p>
+  </div>
+  <div class="card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'EARNINGS.AVAILABLE' | translate }}</p>
+    <p class="mt-2 text-2xl font-bold text-secondary">{{ mad() ? (mad()!.available | mad) : '–' }}</p>
+    <p class="hint">{{ 'EARNINGS.AVAILABLE_HINT' | translate }}</p>
+  </div>
+  <div class="card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'EARNINGS.IN_PAYOUT' | translate }}</p>
+    <p class="mt-2 text-2xl font-bold">{{ mad() ? (mad()!.inPayout | mad) : '–' }}</p>
+    <p class="hint">{{ 'EARNINGS.IN_PAYOUT_HINT' | translate }}</p>
+  </div>
+  <div class="card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'EARNINGS.PAID' | translate }}</p>
+    <p class="mt-2 text-2xl font-bold">{{ mad() ? (mad()!.paid | mad) : '–' }}</p>
+  </div>
+</div>
+
+<nav class="mt-6 flex gap-1 border-b border-border">
+  <button type="button" class="tab" [class.tab-active]="active() === 'earnings'" (click)="setTab('earnings')">{{ 'EARNINGS.TAB_EARNINGS' | translate }}</button>
+  <button type="button" class="tab" [class.tab-active]="active() === 'payouts'" (click)="setTab('payouts')">{{ 'EARNINGS.TAB_PAYOUTS' | translate }}</button>
+</nav>
+
+<div class="mt-5">
+  @if (active() === 'earnings') {
+    @if (earnings.loading()) {
+      <app-state kind="loading" />
+    } @else if (earnings.error()) {
+      <app-state kind="error" [message]="earnings.error()" (retry)="earnings.reload()" />
+    } @else if (!earnings.items().length) {
+      <app-state kind="empty" message="EARNINGS.EMPTY" />
+    } @else {
+      <div class="card overflow-x-auto p-0">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{{ 'EARNINGS.COL_DATE' | translate }}</th>
+              <th>{{ 'EARNINGS.COL_SOURCE' | translate }}</th>
+              <th>{{ 'EARNINGS.COL_GROSS' | translate }}</th>
+              <th>{{ 'EARNINGS.COL_COMMISSION' | translate }}</th>
+              <th>{{ 'EARNINGS.COL_NET' | translate }}</th>
+              <th>{{ 'EARNINGS.COL_STATUS' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (e of earnings.items(); track e.id) {
+              <tr>
+                <td class="whitespace-nowrap">{{ e.createdAt | day }}</td>
+                <td>
+                  @if (source(e); as link) {
+                    <a [routerLink]="link" class="font-semibold hover:text-primary">{{ e.reference }}</a>
+                  } @else {
+                    <span class="font-semibold">{{ e.reference }}</span>
+                  }
+                  <p class="text-xs text-muted-foreground">{{ 'EARNING_SOURCE.' + e.sourceType | translate }}</p>
+                </td>
+                <td class="whitespace-nowrap">{{ e.gross | mad }}</td>
+                <td class="whitespace-nowrap">{{ e.commission | mad }} <span class="text-xs text-muted-foreground">({{ e.commissionPercent }} %)</span></td>
+                <td class="whitespace-nowrap font-semibold">{{ e.net | mad }}</td>
+                <td>
+                  <app-badge [tone]="statusClasses(e.status)">{{ 'EARNING_STATUS.' + e.status | translate }}</app-badge>
+                  @if (e.status === 'HELD' && e.holdUntil) {
+                    <p class="mt-1 text-xs text-muted-foreground">{{ 'EARNINGS.UNTIL' | translate: { date: (e.holdUntil | day) } }}</p>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pager [meta]="earnings.meta()" (go)="earnings.load($event)" />
+    }
+  } @else {
+    @if (payouts.loading()) {
+      <app-state kind="loading" />
+    } @else if (payouts.error()) {
+      <app-state kind="error" [message]="payouts.error()" (retry)="payouts.reload()" />
+    } @else if (!payouts.items().length) {
+      <app-state kind="empty" message="PAYOUTS.EMPTY" />
+    } @else {
+      <div class="card overflow-x-auto p-0">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{{ 'PAYOUTS.COL_REFERENCE' | translate }}</th>
+              <th>{{ 'PAYOUTS.COL_DATE' | translate }}</th>
+              <th>{{ 'PAYOUTS.COL_AMOUNT' | translate }}</th>
+              <th>{{ 'PAYOUTS.COL_STATUS' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of payouts.items(); track p.id) {
+              <tr class="cursor-pointer hover:bg-muted/50" [routerLink]="['/payouts', p.id]">
+                <td><a [routerLink]="['/payouts', p.id]" class="font-semibold hover:text-primary">{{ p.reference }}</a></td>
+                <td class="whitespace-nowrap">{{ (p.paidAt ?? p.createdAt) | day }}</td>
+                <td class="whitespace-nowrap font-semibold">{{ p.amount | mad }}</td>
+                <td><app-badge [tone]="statusClasses(p.status)">{{ 'PAYOUT_STATUS.' + p.status | translate }}</app-badge></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pager [meta]="payouts.meta()" (go)="payouts.load($event)" />
+    }
+  }
+</div>

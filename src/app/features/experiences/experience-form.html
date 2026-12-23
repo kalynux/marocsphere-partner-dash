@@ -1,0 +1,99 @@
+<form class="space-y-6" (ngSubmit)="submit()">
+  @if (problems().length) {
+    <ul class="list-disc space-y-1 rounded-lg bg-amber-50 px-8 py-3 text-sm text-amber-900">
+      @for (p of problems(); track $index) {
+        <li>{{ p }}</li>
+      }
+    </ul>
+  }
+
+  <section class="card space-y-4">
+    <h2 class="section-title">{{ 'EXPERIENCE.ABOUT' | translate }}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <label class="label" for="title">{{ 'EXPERIENCE.TITLE_FIELD' | translate }}</label>
+        <input id="title" name="title" class="input" maxlength="120" required [(ngModel)]="draft.title" />
+        @if (err('title')) { <p class="field-error">{{ err('title') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="category">{{ 'EXPERIENCE.CATEGORY' | translate }}</label>
+        <select id="category" name="category" class="input" [(ngModel)]="draft.category">
+          @for (c of categories; track c) {
+            <option [value]="c">{{ 'EXPERIENCE_CATEGORY.' + c | translate }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label class="label" for="languages">{{ 'EXPERIENCE.LANGUAGES' | translate }}</label>
+        <input id="languages" name="languages" class="input" [(ngModel)]="draft.languages" placeholder="fr, en, ar" />
+        <p class="hint">{{ 'EXPERIENCE.LANGUAGES_HINT' | translate }}</p>
+        @if (err('languages')) { <p class="field-error">{{ err('languages') }}</p> }
+      </div>
+      <div class="sm:col-span-2">
+        <label class="label" for="description">{{ 'EXPERIENCE.DESCRIPTION' | translate }}</label>
+        <textarea id="description" name="description" class="input min-h-28" maxlength="5000" [(ngModel)]="draft.description"></textarea>
+      </div>
+      <div class="sm:col-span-2">
+        <label class="label" for="program">{{ 'EXPERIENCE.PROGRAM' | translate }}</label>
+        <textarea id="program" name="program" class="input min-h-28" maxlength="5000" [(ngModel)]="draft.program"></textarea>
+        <p class="hint">{{ 'EXPERIENCE.PROGRAM_HINT' | translate }}</p>
+      </div>
+      <div>
+        <label class="label" for="included">{{ 'EXPERIENCE.INCLUDED' | translate }}</label>
+        <textarea id="included" name="included" class="input min-h-24" [(ngModel)]="draft.included"></textarea>
+        <p class="hint">{{ 'EXPERIENCE.ONE_PER_LINE' | translate }}</p>
+        @if (err('included')) { <p class="field-error">{{ err('included') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="notIncluded">{{ 'EXPERIENCE.NOT_INCLUDED' | translate }}</label>
+        <textarea id="notIncluded" name="notIncluded" class="input min-h-24" [(ngModel)]="draft.notIncluded"></textarea>
+        <p class="hint">{{ 'EXPERIENCE.ONE_PER_LINE' | translate }}</p>
+        @if (err('notIncluded')) { <p class="field-error">{{ err('notIncluded') }}</p> }
+      </div>
+    </div>
+  </section>
+
+  <section class="card space-y-4">
+    <h2 class="section-title">{{ 'EXPERIENCE.PRACTICAL' | translate }}</h2>
+    <p class="hint">{{ 'EXPERIENCE.PRACTICAL_HINT' | translate }}</p>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="label" for="city">{{ 'EXPERIENCE.CITY' | translate }}</label>
+        <input id="city" name="city" class="input" maxlength="80" [(ngModel)]="draft.city" />
+        @if (err('city')) { <p class="field-error">{{ err('city') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="meeting">{{ 'EXPERIENCE.MEETING_POINT' | translate }}</label>
+        <input id="meeting" name="meeting" class="input" maxlength="300" [(ngModel)]="draft.meetingPoint" />
+        <p class="hint">{{ 'EXPERIENCE.MEETING_POINT_HINT' | translate }}</p>
+        @if (err('meetingPoint')) { <p class="field-error">{{ err('meetingPoint') }}</p> }
+      </div>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-4">
+      <div>
+        <label class="label" for="price">{{ 'PRODUCT.PRICE_PER_PERSON' | translate }}</label>
+        <input id="price" name="price" class="input" inputmode="decimal" [(ngModel)]="draft.pricePerPerson" />
+        @if (err('pricePerPerson')) { <p class="field-error">{{ err('pricePerPerson') === 'AMOUNT' ? ('COMMON.AMOUNT_INVALID' | translate) : err('pricePerPerson') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="duration">{{ 'PRODUCT.DURATION' | translate }}</label>
+        <input id="duration" name="duration" type="number" min="15" max="720" step="15" class="input" [(ngModel)]="draft.durationMinutes" />
+        @if (err('durationMinutes')) { <p class="field-error">{{ err('durationMinutes') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="max">{{ 'PRODUCT.MAX_PARTICIPANTS' | translate }}</label>
+        <input id="max" name="max" type="number" min="1" max="50" class="input" [(ngModel)]="draft.maxParticipants" />
+        @if (err('maxParticipants')) { <p class="field-error">{{ err('maxParticipants') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="notice">{{ 'PRODUCT.MIN_NOTICE' | translate }}</label>
+        <input id="notice" name="notice" type="number" min="0" max="168" class="input" [(ngModel)]="draft.minNoticeHours" />
+        @if (err('minNoticeHours')) { <p class="field-error">{{ err('minNoticeHours') }}</p> }
+      </div>
+    </div>
+  </section>
+
+  <div class="flex justify-end">
+    <button type="submit" class="btn-primary" [disabled]="saving() || !draft.title.trim()">{{ (saving() ? 'COMMON.SAVING' : 'COMMON.SAVE') | translate }}</button>
+  </div>
+</form>

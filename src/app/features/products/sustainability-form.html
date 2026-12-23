@@ -1,0 +1,129 @@
+@if (result(); as r) {
+  <div class="card mb-6 flex flex-wrap items-center gap-6 border-secondary/30 bg-emerald-50/50">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.SCORE' | translate }}</p>
+      <p class="text-3xl font-bold text-secondary">{{ r.computed.score | number: '1.0-1' }}<span class="text-base text-muted-foreground">/100</span></p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.BADGE' | translate }}</p>
+      <p class="text-lg font-semibold">{{ 'BADGE.' + r.computed.badge | translate }}</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.CARBON' | translate }}</p>
+      <p class="text-lg font-semibold">{{ r.computed.carbonFootprintKg | number: '1.0-1' }} kg CO₂</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.WATER' | translate }}</p>
+      <p class="text-lg font-semibold">{{ r.computed.waterUsageLiters | number: '1.0-0' }} L</p>
+    </div>
+  </div>
+} @else {
+  <p class="mb-6 text-sm text-muted-foreground">{{ 'SUSTAINABILITY.NOT_ASSESSED' | translate }}</p>
+}
+
+<form class="space-y-6" (ngSubmit)="submit()">
+  <section class="card space-y-4">
+    <h2 class="section-title">{{ 'SUSTAINABILITY.MATERIALS' | translate }}</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <label class="label" for="main">{{ 'SUSTAINABILITY.MAIN_MATERIAL' | translate }}</label>
+        <input id="main" name="main" class="input" maxlength="120" [(ngModel)]="form.materials.mainMaterial" />
+      </div>
+      <div>
+        <label class="label" for="raw">{{ 'SUSTAINABILITY.RAW_SOURCE' | translate }}</label>
+        <select id="raw" name="raw" class="input" [(ngModel)]="form.materials.rawMaterialSource">
+          @for (s of sources; track s) { <option [value]="s">{{ 'SOURCE.' + s | translate }}</option> }
+        </select>
+      </div>
+      <div>
+        <label class="label" for="src">{{ 'SUSTAINABILITY.MATERIAL_SOURCE' | translate }}</label>
+        <select id="src" name="src" class="input" [(ngModel)]="form.materials.materialSource">
+          @for (s of sources; track s) { <option [value]="s">{{ 'SOURCE.' + s | translate }}</option> }
+        </select>
+      </div>
+      <div>
+        <label class="label" for="recycled">{{ 'SUSTAINABILITY.RECYCLED_PERCENT' | translate }}</label>
+        <input id="recycled" name="recycled" type="number" min="0" max="100" class="input" [(ngModel)]="form.materials.recycledMaterialPercent" />
+        @if (err('materials.recycledMaterialPercent')) { <p class="field-error">{{ err('materials.recycledMaterialPercent') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="local">{{ 'SUSTAINABILITY.LOCAL_PERCENT' | translate }}</label>
+        <input id="local" name="local" type="number" min="0" max="100" class="input" [(ngModel)]="form.materials.localSourcingPercent" />
+        @if (err('materials.localSourcingPercent')) { <p class="field-error">{{ err('materials.localSourcingPercent') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="kg">{{ 'SUSTAINABILITY.WEIGHT_KG' | translate }}</label>
+        <input id="kg" name="kg" type="number" min="0" max="1000" step="0.1" class="input" [(ngModel)]="form.materials.productWeightKg" />
+        @if (err('materials.productWeightKg')) { <p class="field-error">{{ err('materials.productWeightKg') }}</p> }
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <label class="flex items-center gap-2"><input type="checkbox" name="dyes" class="accent-primary" [(ngModel)]="form.materials.usesNaturalDyes" /> {{ 'SUSTAINABILITY.NATURAL_DYES' | translate }}</label>
+      <label class="flex items-center gap-2"><input type="checkbox" name="recmat" class="accent-primary" [(ngModel)]="form.materials.usesRecycledMaterials" /> {{ 'SUSTAINABILITY.RECYCLED_MATERIALS' | translate }}</label>
+      <label class="flex items-center gap-2"><input type="checkbox" name="organic" class="accent-primary" [(ngModel)]="form.materials.usesOrganicMaterials" /> {{ 'SUSTAINABILITY.ORGANIC' | translate }}</label>
+    </div>
+  </section>
+
+  <section class="card space-y-4">
+    <h2 class="section-title">{{ 'SUSTAINABILITY.PRODUCTION' | translate }}</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <label class="label" for="ptype">{{ 'SUSTAINABILITY.PRODUCTION_TYPE' | translate }}</label>
+        <select id="ptype" name="ptype" class="input" [(ngModel)]="form.production.productionType">
+          @for (p of productions; track p) { <option [value]="p">{{ 'PRODUCTION.' + p | translate }}</option> }
+        </select>
+      </div>
+      <div>
+        <label class="label" for="hours">{{ 'SUSTAINABILITY.HOURS' | translate }}</label>
+        <input id="hours" name="hours" type="number" min="0" max="10000" class="input" [(ngModel)]="form.production.productionHours" />
+        @if (err('production.productionHours')) { <p class="field-error">{{ err('production.productionHours') }}</p> }
+      </div>
+      <div>
+        <label class="label" for="energy">{{ 'SUSTAINABILITY.ENERGY' | translate }}</label>
+        <select id="energy" name="energy" class="input" [(ngModel)]="form.production.energySource">
+          @for (e of energies; track e) { <option [value]="e">{{ 'ENERGY.' + e | translate }}</option> }
+        </select>
+      </div>
+      <div>
+        <label class="label" for="water">{{ 'SUSTAINABILITY.WATER_USED' | translate }}</label>
+        <input id="water" name="water" type="number" min="0" max="1000000" class="input" [(ngModel)]="form.production.waterUsageLiters" />
+        <p class="hint">{{ 'SUSTAINABILITY.WATER_HINT' | translate }}</p>
+      </div>
+      <div>
+        <label class="label" for="waste">{{ 'SUSTAINABILITY.WASTE_PERCENT' | translate }}</label>
+        <input id="waste" name="waste" type="number" min="0" max="100" class="input" [(ngModel)]="form.production.wasteRecycledPercent" />
+        @if (err('production.wasteRecycledPercent')) { <p class="field-error">{{ err('production.wasteRecycledPercent') }}</p> }
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <label class="flex items-center gap-2"><input type="checkbox" name="renew" class="accent-primary" [(ngModel)]="form.production.usesRenewableEnergy" /> {{ 'SUSTAINABILITY.RENEWABLE' | translate }}</label>
+      <label class="flex items-center gap-2"><input type="checkbox" name="wrec" class="accent-primary" [(ngModel)]="form.production.waterRecycling" /> {{ 'SUSTAINABILITY.WATER_RECYCLING' | translate }}</label>
+      <label class="flex items-center gap-2"><input type="checkbox" name="wasterec" class="accent-primary" [(ngModel)]="form.production.recyclesWaste" /> {{ 'SUSTAINABILITY.RECYCLES_WASTE' | translate }}</label>
+    </div>
+  </section>
+
+  <section class="card space-y-4">
+    <h2 class="section-title">{{ 'SUSTAINABILITY.LOGISTICS' | translate }}</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <label class="label" for="pack">{{ 'SUSTAINABILITY.PACKAGING' | translate }}</label>
+        <select id="pack" name="pack" class="input" [(ngModel)]="form.logistics.packagingType">
+          @for (p of packagings; track p) { <option [value]="p">{{ 'PACKAGING.' + p | translate }}</option> }
+        </select>
+      </div>
+      <div>
+        <label class="label" for="km">{{ 'SUSTAINABILITY.DISTANCE' | translate }}</label>
+        <input id="km" name="km" type="number" min="0" max="50000" class="input" [(ngModel)]="form.logistics.transportDistanceKm" />
+        @if (err('logistics.transportDistanceKm')) { <p class="field-error">{{ err('logistics.transportDistanceKm') }}</p> }
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <label class="flex items-center gap-2"><input type="checkbox" name="lsup" class="accent-primary" [(ngModel)]="form.logistics.usesLocalSuppliers" /> {{ 'SUSTAINABILITY.LOCAL_SUPPLIERS' | translate }}</label>
+      <label class="flex items-center gap-2"><input type="checkbox" name="rpract" class="accent-primary" [(ngModel)]="form.logistics.usesRecycledMaterialsPractice" /> {{ 'SUSTAINABILITY.RECYCLED_PRACTICE' | translate }}</label>
+    </div>
+  </section>
+
+  <div class="flex justify-end">
+    <button type="submit" class="btn-primary" [disabled]="saving()">{{ (saving() ? 'COMMON.SAVING' : 'SUSTAINABILITY.SUBMIT') | translate }}</button>
+  </div>
+</form>
