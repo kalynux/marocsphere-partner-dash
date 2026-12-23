@@ -55,14 +55,6 @@ export function formatDate(iso: string | null | undefined, locale = 'fr-FR', tim
   return d.toLocaleDateString(locale, { timeZone: plain ? 'UTC' : timeZone, day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-/** `09:00`–`12:00` of a session, in Morocco. */
-export function formatTime(iso: string | null | undefined, locale = 'fr-FR', timeZone = ZONE): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleTimeString(locale, { timeZone, hour: '2-digit', minute: '2-digit' });
-}
-
 /** Minutes as `2 h`, `1 h 30`, `45 min`. */
 export function formatDuration(minutes: number | null | undefined): string {
   if (!minutes) return '';

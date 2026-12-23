@@ -21,6 +21,7 @@ npm test                     # unit tests (Vitest)
 npm run typecheck
 npm run check:i18n           # the three languages agree, every key the code names exists,
                              # and no key is left unused
+npm run knip                 # no unused file, export or dependency (knip.jsonc)
 npx ng build                 # production build (environment.prod.ts) in dist/partner-dash/browser
 ```
 
@@ -44,11 +45,11 @@ src/app/
 │                   experiences, private-tour, reservations, reviews, messages, support,
 │                   notifications, earnings (+ payouts, bank account), profile, not-found
 └── shared/
-    ├── ui/         toasts, pipes (mad, when, day, clock, duration), icons (inline SVG), status
+    ├── ui/         toasts, pipes (mad, when, day, duration), icons (inline SVG), status
     │               badge, pager, states, reason dialog, address fields, image manager,
     │               availability editor, chat view
     └── utils/      format (money, dates in Africa/Casablanca), errors, paged list, status
-                    styles, notification text, chat thread, polling
+                    styles, notification text, chat thread
 ```
 
 ## Rules

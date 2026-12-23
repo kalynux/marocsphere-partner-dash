@@ -2,28 +2,14 @@ import { TranslateService } from '@ngx-translate/core';
 import { AppNotification } from '@core/models/partner';
 import { formatDateTime, formatMad, localeOf } from './format';
 
-/** The kinds artisans and guides receive, translated here (`NOTIF_KIND.<kind>.TITLE` / `.MESSAGE`). */
-export const PARTNER_KINDS = [
-  'PROVIDER_BOOKING_TO_ANSWER',
-  'PROVIDER_BOOKING_EXPIRED',
-  'PROVIDER_BOOKING_CANCELLED',
-  'PROVIDER_ORDER_TO_SHIP',
-  'PROVIDER_ORDER_CANCELLED',
-  'PROVIDER_ORDER_RETURNED',
-  'PROVIDER_REVIEW_RECEIVED',
-  'PROVIDER_PAYOUT_PAID',
-  'PAYOUT_ACCOUNT_CHANGED',
-  'MESSAGE_RECEIVED',
-  'SUPPORT_CONVERSATION_CLOSED',
-] as const;
-
 const TIMES = ['startAt', 'confirmBy', 'shipBy'];
 const AMOUNTS = ['amount', 'refundAmount'];
 
 /**
  * A notification's title and text in the interface language, from its `kind` and `data`, with
  * times shown in Morocco and amounts in MAD; the API's stored French text for a kind this app
- * does not know yet.
+ * does not know yet. The kinds this app translates are listed in `scripts/check-i18n.mjs`
+ * (`PARTNER_KINDS`), so the translation check sees their keys.
  */
 export function notificationText(n: AppNotification, translate: TranslateService): { title: string; message: string } {
   const locale = localeOf(translate.getCurrentLang());
