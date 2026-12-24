@@ -746,5 +746,8 @@
     "WATER_SAVED": "Eau économisée",
     "WATER_USED": "Eau utilisée (litres)",
     "WEIGHT_KG": "Poids du produit (kg)"
+  },
+  "TEST_SITE": {
+    "BANNER": "Site de test : les paiements et les livraisons sont simulés. Rien n’est débité, expédié ni versé."
   }
 }

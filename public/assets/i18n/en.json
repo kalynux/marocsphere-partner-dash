@@ -746,5 +746,8 @@
     "WATER_SAVED": "Water saved",
     "WATER_USED": "Water used (litres)",
     "WEIGHT_KG": "Product weight (kg)"
+  },
+  "TEST_SITE": {
+    "BANNER": "Test site: payments and deliveries are simulated. Nothing is charged, shipped or paid out."
   }
 }
