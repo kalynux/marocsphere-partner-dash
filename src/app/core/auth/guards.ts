@@ -32,9 +32,11 @@ export function roleGuard(role: PartnerRole): CanActivateFn {
 
 /** The login: someone already signed in goes on. */
 export const guestGuard: CanActivateFn = async () => {
+  // inject() before the await: after it the injection context is gone (NG0203).
+  const router = inject(Router);
   const user = await inject(Session).ready();
   if (!user) return true;
-  if (isPartner(user.role)) return inject(Router).parseUrl('/');
+  if (isPartner(user.role)) return router.parseUrl('/');
   window.location.assign(elsewhere(user.role));
   return false;
 };
