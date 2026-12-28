@@ -568,6 +568,7 @@
   "PROFILE": {
     "TAB_ACCOUNT": "Identité",
     "TAB_PASSWORD": "Mot de passe",
+    "TAB_POINT": "Mon point sur la carte",
     "TAB_PROFILE": "Profil public",
     "TAB_REVIEW": "Mon avis sur MarocSphere",
     "TITLE": "Mon profil"
@@ -749,5 +750,30 @@
   },
   "TEST_SITE": {
     "BANNER": "Site de test : les paiements et les livraisons sont simulés. Rien n’est débité, expédié ni versé."
+  },
+  "VISIT_POINT": {
+    "DIRECTIONS": "Comment trouver la porte",
+    "DIRECTIONS_HINT": "Porte bleue, à côté du four du quartier",
+    "EMPTY": "Aucun point enregistré",
+    "HIDDEN": "Visible par vous seul",
+    "HOURS": "Quand peut-on venir ?",
+    "HOURS_HINT": "Lundi au samedi, 9h-18h",
+    "HOW": "Touchez la carte ou déplacez l'épingle jusqu'au bon endroit.",
+    "INTRO_ARTISAN": "Les voyageurs peuvent venir jusqu'à votre atelier : il apparaît sur la carte du site et dans les itinéraires de l'assistant.",
+    "INTRO_GUIDE": "Les voyageurs savent où vous retrouver : votre point de rendez-vous apparaît sur la carte du site et dans les itinéraires de l'assistant.",
+    "LOCATING": "Recherche de votre position…",
+    "LOCATION_REFUSED": "Position indisponible. Placez l'épingle à la main.",
+    "MAP": "Carte pour placer votre point",
+    "MAP_ERROR": "La carte ne s'affiche pas. Vérifiez votre connexion, puis rechargez la page.",
+    "OUTSIDE": "Le point doit être au Maroc.",
+    "REMOVE": "Retirer mon point",
+    "REMOVE_TEXT": "Votre point disparaît du site et des itinéraires. Vous pourrez en placer un autre.",
+    "SHOW": "J'accepte de montrer ce point aux voyageurs",
+    "SHOWN": "Visible par les voyageurs",
+    "SHOW_HINT": "Tout le monde pourra le voir. Ne mettez pas votre domicile : choisissez un lieu où vous recevez le public. Vous pouvez le masquer à tout moment.",
+    "TITLE_ARTISAN": "Mon atelier sur la carte",
+    "TITLE_GUIDE": "Mon point de rendez-vous",
+    "USE_CENTRE": "Mettre le point au centre de la carte",
+    "USE_LOCATION": "Je suis sur place : utiliser ma position"
   }
 }

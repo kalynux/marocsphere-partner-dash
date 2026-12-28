@@ -568,6 +568,7 @@
   "PROFILE": {
     "TAB_ACCOUNT": "Identity",
     "TAB_PASSWORD": "Password",
+    "TAB_POINT": "My point on the map",
     "TAB_PROFILE": "Public profile",
     "TAB_REVIEW": "My review of MarocSphere",
     "TITLE": "My profile"
@@ -749,5 +750,30 @@
   },
   "TEST_SITE": {
     "BANNER": "Test site: payments and deliveries are simulated. Nothing is charged, shipped or paid out."
+  },
+  "VISIT_POINT": {
+    "DIRECTIONS": "How to find the door",
+    "DIRECTIONS_HINT": "Blue door, next to the neighbourhood oven",
+    "EMPTY": "No point saved",
+    "HIDDEN": "Visible only to you",
+    "HOURS": "When can people come?",
+    "HOURS_HINT": "Monday to Saturday, 9 am to 6 pm",
+    "HOW": "Tap the map or drag the pin to the right place.",
+    "INTRO_ARTISAN": "Travellers can come to your workshop: it appears on the site's map and in the assistant's itineraries.",
+    "INTRO_GUIDE": "Travellers know where to find you: your meeting point appears on the site's map and in the assistant's itineraries.",
+    "LOCATING": "Finding your location…",
+    "LOCATION_REFUSED": "Location unavailable. Place the pin by hand.",
+    "MAP": "Map to place your point",
+    "MAP_ERROR": "The map cannot be shown. Check your connection, then reload the page.",
+    "OUTSIDE": "The point must be in Morocco.",
+    "REMOVE": "Remove my point",
+    "REMOVE_TEXT": "Your point leaves the site and the itineraries. You can place another one later.",
+    "SHOW": "I agree to show this point to travellers",
+    "SHOWN": "Visible to travellers",
+    "SHOW_HINT": "Everyone will be able to see it. Do not use your home: choose a place where you welcome the public. You can hide it at any time.",
+    "TITLE_ARTISAN": "My workshop on the map",
+    "TITLE_GUIDE": "My meeting point",
+    "USE_CENTRE": "Put the point at the centre of the map",
+    "USE_LOCATION": "I am there: use my location"
   }
 }

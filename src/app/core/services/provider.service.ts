@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { Api, Page, Query } from '../api/api';
 import { Session } from '../auth/session';
 import {
@@ -11,6 +11,8 @@ import {
   PayoutAccount,
   ProviderReservation,
   ProviderReview,
+  VisitPoint,
+  VisitPointRequest,
 } from '../models/partner';
 
 /**
@@ -24,6 +26,28 @@ export class ProviderService {
 
   private path(rest: string): string {
     return `${this.session.base()}${rest}`;
+  }
+
+  // ── Where travellers may come ─────────────────────────────────────────────
+
+  /** My point and my city. */
+  visitPoint(): Observable<{ city: string | null; visitPoint?: VisitPoint | null }> {
+    return this.api.get(this.path('/me'));
+  }
+
+  saveVisitPoint(body: VisitPointRequest): Observable<VisitPoint> {
+    return this.api.put(this.path('/visit-point'), body);
+  }
+
+  removeVisitPoint(): Observable<null> {
+    return this.api.delete(this.path('/visit-point'));
+  }
+
+  /** A known place of my city, to open the map there. */
+  cityCentre(city: string): Observable<{ latitude: number; longitude: number } | null> {
+    return this.api
+      .page<{ latitude: number; longitude: number }>('/public/landmarks', { zone: city, limit: 1 })
+      .pipe(map((p) => p.items[0] ?? null));
   }
 
   // ── Bookings ──────────────────────────────────────────────────────────────

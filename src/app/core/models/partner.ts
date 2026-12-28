@@ -20,6 +20,8 @@ export interface ArtisanProfile {
   independent: boolean;
   exportEligible: boolean;
   pickupAddress: Address | null;
+  /** Absent from an API that does not have it yet. */
+  visitPoint?: VisitPoint | null;
   ratingAverage: number;
   ratingCount: number;
   createdAt: string;
@@ -61,9 +63,29 @@ export interface GuideProfile {
   available: boolean;
   listed: boolean;
   privateTour: PrivateTour | null;
+  /** Absent from an API that does not have it yet. */
+  visitPoint?: VisitPoint | null;
   ratingAverage: number;
   ratingCount: number;
   createdAt: string;
+}
+
+/** Where travellers may come. `shownAt`: since when everyone sees it; `null` while only the partner does. */
+export interface VisitPoint {
+  latitude: number;
+  longitude: number;
+  directions: string | null;
+  hours: string | null;
+  shownAt: string | null;
+}
+
+/** `PUT /api/{artisan,guide}/visit-point`. */
+export interface VisitPointRequest {
+  latitude: number;
+  longitude: number;
+  directions: string | null;
+  hours: string | null;
+  shown: boolean;
 }
 
 /** `PUT /api/guide/me`: replaces the whole profile. */
