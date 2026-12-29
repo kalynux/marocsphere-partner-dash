@@ -90,8 +90,9 @@ export class ArtisanService {
     return this.api.post(`/artisan/orders/${id}/ship`, parcel ? { parcel } : {});
   }
 
-  label(id: string): Observable<Blob> {
-    return this.api.blob(`/artisan/orders/${id}/label`);
+  /** A PDF to print: the label, or the commercial invoice of a parcel sent abroad. Kept 90 days by the API. */
+  paper(id: string, paper: 'label' | 'commercial-invoice'): Observable<Blob> {
+    return this.api.blob(`/artisan/orders/${id}/${paper}`);
   }
 
   cancelOrder(id: string, reason: string): Observable<ArtisanOrder> {

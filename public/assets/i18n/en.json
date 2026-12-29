@@ -72,7 +72,8 @@
     "ADMIN": "MarocSphere",
     "ARTISAN": "the artisan",
     "CLIENT": "the client",
-    "GUIDE": "the guide"
+    "GUIDE": "the guide",
+    "SYSTEM": "MarocSphere, automatically"
   },
   "CATEGORY": {
     "BASKETRY": "Basketry",
@@ -123,6 +124,7 @@
     "VIEW_ON_SITE": "View on the site"
   },
   "EARNINGS": {
+    "ALL": "All",
     "AVAILABLE": "Available",
     "AVAILABLE_HINT": "Paid with the next transfer.",
     "BANK_ACCOUNT": "Bank account",
@@ -134,10 +136,12 @@
     "COL_STATUS": "Status",
     "EMPTY": "No earnings yet. An earning appears once a session or a delivery is over.",
     "HELD": "Held",
-    "HELD_HINT": "Held a few days after the session or the delivery, in case of a complaint.",
+    "HELD_HINT": "Held for 7 days after the session or the delivery, in case of a complaint.",
     "IN_PAYOUT": "Being transferred",
     "IN_PAYOUT_HINT": "The transfer is being made; it arrives within a few days.",
+    "NONE_HERE": "Nothing here.",
     "PAID": "Paid so far",
+    "REFUNDED": "{{amount}} given back to the client",
     "SUBTITLE": "MarocSphere pays your earnings, less its commission, by bank transfer on the 1st and the 15th of each month.",
     "TAB_EARNINGS": "Earnings",
     "TAB_PAYOUTS": "Transfers",
@@ -302,6 +306,7 @@
   "NOTIFICATIONS": {
     "EMPTY": "No notifications.",
     "READ_ALL": "Mark all as read",
+    "SUPPORT_TEAM": "MarocSphere support",
     "TITLE": "Notifications",
     "UNREAD_ONLY": "Unread"
   },
@@ -322,13 +327,29 @@
       "MESSAGE": "{{reference}} for “{{title}}” was not answered in time. Nothing was charged.",
       "TITLE": "Booking expired"
     },
+    "PROVIDER_BOOKING_REMINDER": {
+      "MESSAGE": "{{reference}} for “{{title}}” still waits for your answer. Without one before {{confirmBy}}, it expires.",
+      "TITLE": "Reminder: a booking to answer"
+    },
     "PROVIDER_BOOKING_TO_ANSWER": {
       "MESSAGE": "{{reference}} for “{{title}}” on {{startAt}} ({{participants}} people). Answer before {{confirmBy}}.",
       "TITLE": "Booking to answer"
     },
+    "PROVIDER_LISTING_HIDDEN": {
+      "MESSAGE": "Visitors no longer see “{{title}}”. Reason: {{reason}}",
+      "TITLE": "Offer hidden by MarocSphere"
+    },
+    "PROVIDER_LISTING_SHOWN": {
+      "MESSAGE": "MarocSphere no longer hides “{{title}}”. Visitors see it if it is published.",
+      "TITLE": "Offer shown again"
+    },
     "PROVIDER_ORDER_CANCELLED": {
       "MESSAGE": "Order {{reference}} was cancelled by {{cancelledBy}}.",
       "TITLE": "Order cancelled: do not ship"
+    },
+    "PROVIDER_ORDER_REMINDER": {
+      "MESSAGE": "Order {{reference}} is not shipped yet. After {{shipBy}}, it is cancelled and the client gets their money back.",
+      "TITLE": "Reminder: an order to ship"
     },
     "PROVIDER_ORDER_RETURNED": {
       "MESSAGE": "The carrier brought back the parcel of order {{reference}}.",
@@ -338,13 +359,29 @@
       "MESSAGE": "Order {{reference}} is paid. Ship it before {{shipBy}}.",
       "TITLE": "New order to ship"
     },
+    "PROVIDER_PAYOUT_FAILED": {
+      "MESSAGE": "Transfer {{reference}} of {{amount}} did not go through ({{reason}}). Its amount goes to the next one: check your bank account.",
+      "TITLE": "Transfer failed"
+    },
     "PROVIDER_PAYOUT_PAID": {
       "MESSAGE": "Transfer {{reference}} of {{amount}} was sent.",
       "TITLE": "Transfer sent"
     },
+    "PROVIDER_PAYOUT_PREPARED": {
+      "MESSAGE": "Transfer {{reference}} of {{amount}} is being prepared. The money is not sent yet.",
+      "TITLE": "Transfer being prepared"
+    },
     "PROVIDER_REVIEW_RECEIVED": {
       "MESSAGE": "A client gave you {{rating}}/5.",
       "TITLE": "New review"
+    },
+    "REPORT_DECIDED_ACTION_TAKEN": {
+      "MESSAGE": "We looked at what you reported and took action. Thank you.",
+      "TITLE": "Your report"
+    },
+    "REPORT_DECIDED_NO_PROBLEM_FOUND": {
+      "MESSAGE": "We looked at what you reported and found no problem. Thank you for telling us.",
+      "TITLE": "Your report"
     },
     "SUPPORT_CONVERSATION_CLOSED": {
       "MESSAGE": "Support closed your request. Write again if needed.",
@@ -366,14 +403,20 @@
     "CANCEL": "I cannot send it",
     "CANCELLED": "Order cancelled, the client is refunded",
     "CANCELLED_BY": "Cancelled by",
+    "CANCELLED_DEADLINE": "Cancelled automatically: it was not shipped in time. The client got their money back and the stock went back.",
     "CANCEL_TEXT": "The client is refunded in full and the stock goes back. Tell them why.",
     "CANCEL_TITLE": "Cancel this order?",
     "CUSTOM_PARCEL": "My parcel has another size or weight than the products",
     "DOMESTIC": "Delivery in Morocco",
+    "ERROR_NO_PAPER": "This document does not exist for this order, or is no longer kept (90 days).",
     "ERROR_NO_PICKUP": "First give the address where the carrier collects your parcels.",
     "ERROR_STATUS": "This order cannot change that way any more (already shipped or cancelled). The page is reloaded.",
     "ESTIMATED_DAYS": "about {{days}} day(s)",
+    "HINT_DELIVERY_FAILED": "The carrier reports a problem. The parcel may still be delivered, or come back to you.",
+    "HINT_RETURNED": "The parcel came back to you. Support contacts the client.",
     "INTERNATIONAL": "Delivery abroad",
+    "INVOICE": "Print the commercial invoice",
+    "INVOICE_HINT": "This parcel leaves Morocco: put the commercial invoice with it, for customs.",
     "ITEMS": "Items",
     "ITEMS_TOTAL": "Items",
     "LABEL": "Print the label",
@@ -477,6 +520,7 @@
     "BANK": "Bank",
     "CHANGE": "Change the account",
     "CURRENT": "Current account",
+    "ERROR_RIB": "Check the RIB: a digit is wrong.",
     "HOLDER": "Account holder",
     "PASSWORD": "Your password",
     "PASSWORD_HINT": "Asked to protect your earnings: without it, nobody can change this account.",
@@ -896,5 +940,28 @@
     "MEETING_POINT": "Give the meeting point",
     "NO_OPTION": "Turn on the sale, the workshop, or both",
     "PRICE_PER_PERSON": "Give the price per person"
+  },
+  "FIELD": {
+    "AMOUNT_MAX": "This amount is too high.",
+    "AMOUNT_MIN": "At least {{min}} MAD.",
+    "COUNTRY": "A 2-letter country code, like MA or FR.",
+    "DIGITS": "{{count}} digits.",
+    "DIGITS_RANGE": "{{min}} to {{max}} digits.",
+    "ENGLISH": "Write it in English.",
+    "INVALID": "This value is not right.",
+    "LANGUAGE": "Language codes like fr, en or ar.",
+    "LENGTH_MAX": "{{max}} characters at most.",
+    "LENGTH_RANGE": "{{min}} to {{max}} characters.",
+    "MAX": "{{max}} at most.",
+    "MIN": "At least {{min}}.",
+    "MOROCCO": "This address must be in Morocco.",
+    "NOT_NEGATIVE": "Zero or more.",
+    "QUARTER_HOUR": "A time on the quarter hour, like 09:00 or 17:45.",
+    "RANGE": "{{min}} to {{max}}.",
+    "REQUIRED": "Fill this in.",
+    "TOO_LONG": "Too long.",
+    "WINDOW_ORDER": "it must end after it starts.",
+    "WINDOW_OVERLAPS": "overlaps another window of the same day.",
+    "WINDOW_SHORT": "shorter than one session ({{min}} min)."
   }
 }

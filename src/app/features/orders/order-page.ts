@@ -8,7 +8,8 @@ import { ArtisanOrder } from '@core/models/partner';
 import { ArtisanService } from '@core/services/artisan.service';
 import { ProviderService } from '@core/services/provider.service';
 import { Icon } from '@shared/ui/icon';
-import { MadPipe, WhenPipe } from '@shared/ui/pipes';
+import { Photo } from '@shared/ui/photo';
+import { DayPipe, LeftPipe, MadPipe, SayPipe, WhenPipe } from '@shared/ui/pipes';
 import { ReasonDialog } from '@shared/ui/reason-dialog';
 import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
@@ -17,11 +18,12 @@ import { errorKey, fieldErrors } from '@shared/utils/errors';
 import { fullName, numberOrNull } from '@shared/utils/format';
 import { valueOf } from '@shared/utils/resource';
 import { orderStatusClasses } from '@shared/utils/status-styles';
+import { Message } from '@shared/utils/message';
 
 /** One order: what to send, where, the parcel and its tracking. */
 @Component({
   selector: 'app-order-page',
-  imports: [FormsModule, RouterLink, TranslatePipe, Icon, MadPipe, WhenPipe, ReasonDialog, StateView, StatusBadge],
+  imports: [FormsModule, RouterLink, TranslatePipe, SayPipe, Icon, Photo, DayPipe, LeftPipe, MadPipe, WhenPipe, ReasonDialog, StateView, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './order-page.html',
 })
@@ -54,7 +56,7 @@ export class OrderPage {
   protected readonly busy = signal(false);
   protected readonly cancelling = signal(false);
   protected readonly customParcel = signal(false);
-  protected readonly parcelErrors = signal<Record<string, string>>({});
+  protected readonly parcelErrors = signal<Record<string, Message>>({});
   protected readonly noPickup = signal(false);
   protected parcel = { weightGrams: null as number | null, lengthCm: null as number | null, widthCm: null as number | null, heightCm: null as number | null };
 
@@ -86,18 +88,20 @@ export class OrderPage {
       error: (e: unknown) => {
         this.busy.set(false);
         this.parcelErrors.set(fieldErrors(e));
-        if (ApiError.from(e).code === 'ORDER_NO_PICKUP_ADDRESS') this.noPickup.set(true);
+        const code = ApiError.from(e).code;
+        if (code === 'ORDER_NO_PICKUP_ADDRESS') this.noPickup.set(true);
+        if (code === 'ORDER_INVALID_STATUS' || code === 'CONFLICT') this.res.reload();
         this.toasts.error(errorKey(e, { ORDER_NO_PICKUP_ADDRESS: 'ORDER.ERROR_NO_PICKUP', ORDER_INVALID_STATUS: 'ORDER.ERROR_STATUS' }));
       },
     });
   }
 
-  /** The label PDF, opened in a new tab to print. */
-  protected label(): void {
+  /** The label, or the commercial invoice of a parcel sent abroad: a PDF opened in a new tab to print, never kept. */
+  protected print(paper: 'label' | 'commercial-invoice'): void {
     const o = this.o();
     if (!o) return;
     const tab = window.open('', '_blank');
-    this.artisans.label(o.id).subscribe({
+    this.artisans.paper(o.id, paper).subscribe({
       next: (blob) => {
         const url = URL.createObjectURL(blob);
         if (tab) tab.location.href = url;
@@ -106,7 +110,7 @@ export class OrderPage {
       },
       error: (e: unknown) => {
         tab?.close();
-        this.toasts.error(errorKey(e));
+        this.toasts.error(errorKey(e, { NOT_FOUND: 'ORDER.ERROR_NO_PAPER' }));
       },
     });
   }

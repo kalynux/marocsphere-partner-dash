@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { ApiError } from '@core/api/api-error';
 import { AppNotification } from '@core/models/partner';
 import { NotificationsService } from '@core/services/notifications.service';
 import { Icon } from '@shared/ui/icon';
@@ -89,6 +90,10 @@ export class NotificationsPage implements OnInit {
   }
 
   protected remove(n: AppNotification): void {
-    this.bell.remove(n.id).subscribe({ next: () => this.list.reload(), error: (e: unknown) => this.toasts.error(errorKey(e)) });
+    this.bell.remove(n.id).subscribe({
+      next: () => this.list.reload(),
+      // Deleted already, in another tab: the list says so.
+      error: (e: unknown) => (ApiError.from(e).status === 404 ? this.list.reload() : this.toasts.error(errorKey(e))),
+    });
   }
 }

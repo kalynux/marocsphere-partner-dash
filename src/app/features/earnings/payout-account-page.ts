@@ -2,14 +2,16 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ApiError } from '@core/api/api-error';
 import { PayoutAccount } from '@core/models/partner';
 import { ProviderService } from '@core/services/provider.service';
 import { Icon } from '@shared/ui/icon';
-import { WhenPipe } from '@shared/ui/pipes';
+import { SayPipe, WhenPipe } from '@shared/ui/pipes';
 import { StateView } from '@shared/ui/state';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
 import { ribDigits } from '@shared/utils/format';
+import { Message } from '@shared/utils/message';
 
 /**
  * The bank account payouts are sent to. Saving it needs my password, so a stolen session cannot
@@ -17,7 +19,7 @@ import { ribDigits } from '@shared/utils/format';
  */
 @Component({
   selector: 'app-payout-account-page',
-  imports: [FormsModule, RouterLink, TranslatePipe, Icon, WhenPipe, StateView],
+  imports: [FormsModule, RouterLink, TranslatePipe, SayPipe, Icon, WhenPipe, StateView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a routerLink="/earnings" class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
@@ -49,25 +51,25 @@ import { ribDigits } from '@shared/utils/format';
         <h2 class="section-title">{{ (current() ? 'PAYOUT_ACCOUNT.CHANGE' : 'PAYOUT_ACCOUNT.ADD') | translate }}</h2>
         <div>
           <label class="label" for="holder">{{ 'PAYOUT_ACCOUNT.HOLDER' | translate }}</label>
-          <input id="holder" name="holder" class="input" maxlength="120" autocomplete="name" [(ngModel)]="form.holderName" />
-          @if (err('holderName')) { <p class="field-error">{{ err('holderName') }}</p> }
+          <input id="holder" name="holder" class="input" maxlength="100" autocomplete="name" [(ngModel)]="form.holderName" />
+          @if (err('holderName')) { <p class="field-error">{{ err('holderName') | say }}</p> }
         </div>
         <div>
           <label class="label" for="bank">{{ 'PAYOUT_ACCOUNT.BANK' | translate }}</label>
-          <input id="bank" name="bank" class="input" maxlength="120" [(ngModel)]="form.bankName" />
-          @if (err('bankName')) { <p class="field-error">{{ err('bankName') }}</p> }
+          <input id="bank" name="bank" class="input" maxlength="100" [(ngModel)]="form.bankName" />
+          @if (err('bankName')) { <p class="field-error">{{ err('bankName') | say }}</p> }
         </div>
         <div>
           <label class="label" for="rib">{{ 'PAYOUT_ACCOUNT.RIB' | translate }}</label>
           <input id="rib" name="rib" class="input font-mono" inputmode="numeric" autocomplete="off" maxlength="40" [(ngModel)]="form.rib" />
           <p class="hint">{{ 'PAYOUT_ACCOUNT.RIB_HINT' | translate: { count: digits() } }}</p>
-          @if (err('rib')) { <p class="field-error">{{ err('rib') }}</p> }
+          @if (err('rib')) { <p class="field-error">{{ err('rib') | say }}</p> }
         </div>
         <div>
           <label class="label" for="password">{{ 'PAYOUT_ACCOUNT.PASSWORD' | translate }}</label>
           <input id="password" name="password" type="password" class="input" autocomplete="current-password" [(ngModel)]="form.currentPassword" />
           <p class="hint">{{ 'PAYOUT_ACCOUNT.PASSWORD_HINT' | translate }}</p>
-          @if (err('currentPassword')) { <p class="field-error">{{ err('currentPassword') }}</p> }
+          @if (err('currentPassword')) { <p class="field-error">{{ err('currentPassword') | say }}</p> }
         </div>
         <div class="flex justify-end">
           <button type="submit" class="btn-primary" [disabled]="saving() || !form.holderName.trim() || !form.bankName.trim() || digits() !== 24 || !form.currentPassword">
@@ -85,7 +87,7 @@ export class PayoutAccountPage implements OnInit {
   protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly current = signal<PayoutAccount | null>(null);
   protected readonly saving = signal(false);
-  protected readonly errors = signal<Record<string, string>>({});
+  protected readonly errors = signal<Record<string, Message>>({});
   protected form = { holderName: '', bankName: '', rib: '', currentPassword: '' };
 
   ngOnInit(): void {
@@ -108,7 +110,7 @@ export class PayoutAccountPage implements OnInit {
     return ribDigits(this.form.rib).length;
   }
 
-  protected err(field: string): string {
+  protected err(field: string): Message {
     return this.errors()[field] ?? '';
   }
 
@@ -133,8 +135,13 @@ export class PayoutAccountPage implements OnInit {
         error: (e: unknown) => {
           this.saving.set(false);
           this.form.currentPassword = '';
-          this.errors.set(fieldErrors(e));
-          this.toasts.error(errorKey(e));
+          const code = ApiError.from(e).code;
+          if (code === 'AUTH_WRONG_PASSWORD') this.errors.set({ currentPassword: errorKey(e) });
+          else if (code === 'PAYOUT_ACCOUNT_RIB_INVALID') this.errors.set({ rib: 'PAYOUT_ACCOUNT.ERROR_RIB' });
+          else {
+            this.errors.set(fieldErrors(e));
+            this.toasts.error(errorKey(e));
+          }
         },
       });
   }

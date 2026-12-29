@@ -6,6 +6,11 @@ const DICT: Record<string, string> = {
   'NOTIF_KIND.PROVIDER_BOOKING_CANCELLED.TITLE': 'Booking cancelled',
   'NOTIF_KIND.PROVIDER_BOOKING_CANCELLED.MESSAGE': 'Cancelled by {{cancelledBy}}, {{refundAmount}} refunded',
   'CANCELLED_BY.CLIENT': 'the client',
+  'NOTIF_KIND.REPORT_DECIDED_ACTION_TAKEN.TITLE': 'We acted',
+  'NOTIF_KIND.REPORT_DECIDED_ACTION_TAKEN.MESSAGE': 'Thank you',
+  'NOTIF_KIND.MESSAGE_RECEIVED.TITLE': 'New message',
+  'NOTIF_KIND.MESSAGE_RECEIVED.MESSAGE': '{{senderName}}: {{preview}}',
+  'NOTIFICATIONS.SUPPORT_TEAM': 'Support',
 };
 
 const translate = {
@@ -37,6 +42,16 @@ describe('notificationText', () => {
     expect(t).toEqual({ title: 'Booking cancelled', message: 'Cancelled by the client, 450.50 MAD refunded' });
   });
 
+  it('has one text per outcome of a report', () => {
+    const t = notificationText(notification({ kind: 'REPORT_DECIDED', data: { outcome: 'ACTION_TAKEN' } }), translate);
+    expect(t).toEqual({ title: 'We acted', message: 'Thank you' });
+  });
+
+  it('names support, which writes under no name', () => {
+    const t = notificationText(notification({ kind: 'MESSAGE_RECEIVED', data: { preview: 'Hello' } }), translate);
+    expect(t.message).toBe('Support: Hello');
+  });
+
   it('falls back to the stored text for an unknown kind', () => {
     const t = notificationText(notification({ kind: 'SOMETHING_NEW' }), translate);
     expect(t).toEqual({ title: 'Réservation annulée', message: 'Texte du serveur' });
@@ -54,6 +69,9 @@ describe('notificationLink', () => {
       path: ['/support'],
     });
     expect(notificationLink(notification({ refType: 'RESERVATION', refId: null }))).toBeNull();
+    expect(notificationLink(notification({ refType: 'PRODUCT', refId: 'p1' }))).toEqual({ path: ['/products', 'p1'] });
+    expect(notificationLink(notification({ refType: 'EXPERIENCE', refId: 'e1' }))).toEqual({ path: ['/experiences', 'e1'] });
     expect(notificationLink(notification({ refType: 'USER' }))).toBeNull();
+    expect(notificationLink(notification({ kind: 'REPORT_DECIDED', refType: 'REVIEW', refId: 'r1' }))).toBeNull();
   });
 });

@@ -89,7 +89,7 @@
         <h2 class="section-title">{{ 'RESERVATION.CLIENT' | translate }}</h2>
         <p class="mt-3 text-sm font-semibold">{{ fullName(r.client.firstName, r.client.lastName) || ('COMMON.CLOSED_ACCOUNT' | translate) }}</p>
         @if (r.client.phone) {
-          <a class="mt-1 block text-sm text-primary hover:underline" [href]="'tel:' + r.client.phone">{{ r.client.phone }}</a>
+          <a class="mt-1 block text-sm text-primary hover:underline" [href]="'tel:' + r.client.phone"><bdi dir="ltr">{{ r.client.phone }}</bdi></a>
         } @else {
           <p class="hint">{{ 'RESERVATION.PHONE_AFTER_CONFIRM' | translate }}</p>
         }
@@ -107,7 +107,7 @@
           </div>
           <div class="flex justify-between">
             <dt class="text-muted-foreground">{{ 'RESERVATION.AMOUNT' | translate }}</dt>
-            <dd class="font-semibold">{{ r.amount | mad }}</dd>
+            <dd class="shrink-0 whitespace-nowrap font-semibold">{{ r.amount | mad }}</dd>
           </div>
           @if (r.commissionPercent !== null) {
             <div class="flex justify-between">
@@ -116,7 +116,7 @@
             </div>
             <div class="flex justify-between border-t border-border pt-2">
               <dt class="text-muted-foreground">{{ 'RESERVATION.NET' | translate }}</dt>
-              <dd class="font-semibold">{{ net() | mad }}</dd>
+              <dd class="shrink-0 whitespace-nowrap font-semibold">{{ net() | mad }}</dd>
             </div>
           }
           @if (r.refundAmount !== null) {

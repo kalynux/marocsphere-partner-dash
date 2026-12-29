@@ -12,6 +12,10 @@
   </a>
 }
 
+@if (summaryRes.error()) {
+  <app-state kind="error" (retry)="summaryRes.reload()" />
+}
+
 <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
   <div class="card">
     <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'EARNINGS.HELD' | translate }}</p>
@@ -40,13 +44,20 @@
 </nav>
 
 <div class="mt-5">
+  <div class="mb-4 flex flex-wrap gap-2">
+    @for (s of active() === 'earnings' ? earningFilters : payoutFilters; track s) {
+      <button type="button" class="chip" [class.chip-active]="filter() === s" (click)="setFilter(s)">
+        {{ (s ? (active() === 'earnings' ? 'EARNING_STATUS.' : 'PAYOUT_STATUS.') + s : 'EARNINGS.ALL') | translate }}
+      </button>
+    }
+  </div>
   @if (active() === 'earnings') {
     @if (earnings.loading()) {
       <app-state kind="loading" />
     } @else if (earnings.error()) {
       <app-state kind="error" [message]="earnings.error()" (retry)="earnings.reload()" />
     } @else if (!earnings.items().length) {
-      <app-state kind="empty" message="EARNINGS.EMPTY" />
+      <app-state kind="empty" [message]="filter() ? 'EARNINGS.NONE_HERE' : 'EARNINGS.EMPTY'" />
     } @else {
       <div class="card overflow-x-auto p-0">
         <table class="table">
@@ -72,7 +83,12 @@
                   }
                   <p class="text-xs text-muted-foreground">{{ 'EARNING_SOURCE.' + e.sourceType | translate }}</p>
                 </td>
-                <td class="whitespace-nowrap">{{ e.gross | mad }}</td>
+                <td class="whitespace-nowrap">
+                  {{ e.gross | mad }}
+                  @if (e.refunded) {
+                    <p class="text-xs text-muted-foreground">{{ 'EARNINGS.REFUNDED' | translate: { amount: (e.refunded | mad) } }}</p>
+                  }
+                </td>
                 <td class="whitespace-nowrap">{{ e.commission | mad }} <span class="text-xs text-muted-foreground">({{ e.commissionPercent }} %)</span></td>
                 <td class="whitespace-nowrap font-semibold">{{ e.net | mad }}</td>
                 <td>
@@ -94,7 +110,7 @@
     } @else if (payouts.error()) {
       <app-state kind="error" [message]="payouts.error()" (retry)="payouts.reload()" />
     } @else if (!payouts.items().length) {
-      <app-state kind="empty" message="PAYOUTS.EMPTY" />
+      <app-state kind="empty" [message]="filter() ? 'EARNINGS.NONE_HERE' : 'PAYOUTS.EMPTY'" />
     } @else {
       <div class="card overflow-x-auto p-0">
         <table class="table">

@@ -18,7 +18,10 @@ export function notificationText(n: AppNotification, translate: TranslateService
   for (const key of TIMES) if (typeof data[key] === 'string') params[key] = formatDateTime(data[key] as string, locale, (data['timezone'] as string) || undefined);
   for (const key of AMOUNTS) if (typeof data[key] === 'number') params[key] = formatMad(data[key] as number, locale);
   if (typeof data['cancelledBy'] === 'string') params['cancelledBy'] = translate.instant(`CANCELLED_BY.${data['cancelledBy']}`);
-  const base = `NOTIF_KIND.${n.kind}`;
+  // Support writes under no name.
+  if (n.kind === 'MESSAGE_RECEIVED' && !data['senderName']) params['senderName'] = translate.instant('NOTIFICATIONS.SUPPORT_TEAM');
+  // One text per outcome of a report.
+  const base = `NOTIF_KIND.${n.kind === 'REPORT_DECIDED' ? `REPORT_DECIDED_${data['outcome']}` : n.kind}`;
   const title = translate.instant(`${base}.TITLE`, params) as string;
   if (title === `${base}.TITLE`) return { title: n.title, message: n.message };
   const message = translate.instant(`${base}.MESSAGE`, params) as string;
@@ -27,7 +30,13 @@ export function notificationText(n: AppNotification, translate: TranslateService
 
 /** Where a click on a notification goes in this app, if anywhere. */
 export function notificationLink(n: AppNotification): { path: string[]; query?: Record<string, string> } | null {
+  // What was reported may have been hidden, and is not the person's own.
+  if (n.kind === 'REPORT_DECIDED') return null;
   switch (n.refType) {
+    case 'PRODUCT':
+      return n.refId ? { path: ['/products', n.refId] } : null;
+    case 'EXPERIENCE':
+      return n.refId ? { path: ['/experiences', n.refId] } : null;
     case 'RESERVATION':
       return n.refId ? { path: ['/reservations', n.refId] } : null;
     case 'ORDER':

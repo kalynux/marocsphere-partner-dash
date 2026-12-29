@@ -72,7 +72,8 @@
     "ADMIN": "MarocSphere",
     "ARTISAN": "l'artisan",
     "CLIENT": "le client",
-    "GUIDE": "le guide"
+    "GUIDE": "le guide",
+    "SYSTEM": "MarocSphere, automatiquement"
   },
   "CATEGORY": {
     "BASKETRY": "Vannerie",
@@ -123,6 +124,7 @@
     "VIEW_ON_SITE": "Voir sur le site"
   },
   "EARNINGS": {
+    "ALL": "Tous",
     "AVAILABLE": "Disponible",
     "AVAILABLE_HINT": "Sera versé au prochain virement.",
     "BANK_ACCOUNT": "Compte bancaire",
@@ -134,10 +136,12 @@
     "COL_STATUS": "État",
     "EMPTY": "Aucun gain pour le moment. Un gain apparaît quand une séance ou une livraison est terminée.",
     "HELD": "En attente",
-    "HELD_HINT": "Retenu quelques jours après la séance ou la livraison, en cas de réclamation.",
+    "HELD_HINT": "Retenu 7 jours après la séance ou la livraison, en cas de réclamation.",
     "IN_PAYOUT": "En cours de virement",
     "IN_PAYOUT_HINT": "Le virement est préparé ; il arrive en quelques jours.",
+    "NONE_HERE": "Rien ici.",
     "PAID": "Déjà versé",
+    "REFUNDED": "{{amount}} remboursés au client",
     "SUBTITLE": "MarocSphere vous verse vos gains, commission déduite, par virement le 1er et le 15 de chaque mois.",
     "TAB_EARNINGS": "Gains",
     "TAB_PAYOUTS": "Virements",
@@ -302,6 +306,7 @@
   "NOTIFICATIONS": {
     "EMPTY": "Aucune notification.",
     "READ_ALL": "Tout marquer comme lu",
+    "SUPPORT_TEAM": "Le support MarocSphere",
     "TITLE": "Notifications",
     "UNREAD_ONLY": "Non lues"
   },
@@ -322,13 +327,29 @@
       "MESSAGE": "{{reference}} pour « {{title}} » n'a pas reçu de réponse à temps. Rien n'a été débité.",
       "TITLE": "Réservation expirée"
     },
+    "PROVIDER_BOOKING_REMINDER": {
+      "MESSAGE": "{{reference}} pour « {{title}} » attend toujours votre réponse. Sans réponse avant le {{confirmBy}}, elle expire.",
+      "TITLE": "Rappel : réservation à confirmer"
+    },
     "PROVIDER_BOOKING_TO_ANSWER": {
       "MESSAGE": "{{reference}} pour « {{title}} » le {{startAt}} ({{participants}} pers.). Répondez avant le {{confirmBy}}.",
       "TITLE": "Réservation à confirmer"
     },
+    "PROVIDER_LISTING_HIDDEN": {
+      "MESSAGE": "Les visiteurs ne voient plus « {{title}} ». Raison : {{reason}}",
+      "TITLE": "Offre masquée par MarocSphere"
+    },
+    "PROVIDER_LISTING_SHOWN": {
+      "MESSAGE": "MarocSphere ne masque plus « {{title}} ». Les visiteurs la voient si elle est publiée.",
+      "TITLE": "Offre de nouveau autorisée"
+    },
     "PROVIDER_ORDER_CANCELLED": {
       "MESSAGE": "La commande {{reference}} a été annulée par {{cancelledBy}}.",
       "TITLE": "Commande annulée : ne pas expédier"
+    },
+    "PROVIDER_ORDER_REMINDER": {
+      "MESSAGE": "La commande {{reference}} n’est pas encore expédiée. Après le {{shipBy}}, elle est annulée et le client remboursé.",
+      "TITLE": "Rappel : commande à expédier"
     },
     "PROVIDER_ORDER_RETURNED": {
       "MESSAGE": "Le transporteur a rapporté le colis de la commande {{reference}}.",
@@ -338,13 +359,29 @@
       "MESSAGE": "La commande {{reference}} est payée. Expédiez-la avant le {{shipBy}}.",
       "TITLE": "Nouvelle commande à expédier"
     },
+    "PROVIDER_PAYOUT_FAILED": {
+      "MESSAGE": "Le virement {{reference}} de {{amount}} n’est pas passé ({{reason}}). Son montant passe au prochain virement : vérifiez votre compte bancaire.",
+      "TITLE": "Virement échoué"
+    },
     "PROVIDER_PAYOUT_PAID": {
       "MESSAGE": "Le virement {{reference}} de {{amount}} a été envoyé.",
       "TITLE": "Virement envoyé"
     },
+    "PROVIDER_PAYOUT_PREPARED": {
+      "MESSAGE": "Le virement {{reference}} de {{amount}} est en préparation. L’argent n’est pas encore envoyé.",
+      "TITLE": "Virement en préparation"
+    },
     "PROVIDER_REVIEW_RECEIVED": {
       "MESSAGE": "Un client vous a donné {{rating}}/5.",
       "TITLE": "Nouvel avis"
+    },
+    "REPORT_DECIDED_ACTION_TAKEN": {
+      "MESSAGE": "Nous avons examiné ce que vous avez signalé et nous avons agi. Merci.",
+      "TITLE": "Votre signalement"
+    },
+    "REPORT_DECIDED_NO_PROBLEM_FOUND": {
+      "MESSAGE": "Nous avons examiné ce que vous avez signalé et n’avons pas trouvé de problème. Merci de nous avoir prévenus.",
+      "TITLE": "Votre signalement"
     },
     "SUPPORT_CONVERSATION_CLOSED": {
       "MESSAGE": "Le support a clos votre demande. Écrivez à nouveau si besoin.",
@@ -366,14 +403,20 @@
     "CANCEL": "Je ne peux pas l’envoyer",
     "CANCELLED": "Commande annulée, le client est remboursé",
     "CANCELLED_BY": "Annulée par",
+    "CANCELLED_DEADLINE": "Annulée automatiquement : elle n’a pas été expédiée à temps. Le client a été remboursé et le stock rétabli.",
     "CANCEL_TEXT": "Le client est remboursé en totalité et le stock est rétabli. Dites-lui pourquoi.",
     "CANCEL_TITLE": "Annuler cette commande ?",
     "CUSTOM_PARCEL": "Mon colis a une autre taille ou un autre poids que les produits",
     "DOMESTIC": "Livraison au Maroc",
+    "ERROR_NO_PAPER": "Ce document n’existe pas pour cette commande, ou n’est plus gardé (90 jours).",
     "ERROR_NO_PICKUP": "Indiquez d'abord l'adresse où le transporteur vient chercher vos colis.",
     "ERROR_STATUS": "Cette commande ne peut plus changer ainsi (déjà expédiée ou annulée). La page est rechargée.",
     "ESTIMATED_DAYS": "environ {{days}} jour(s)",
+    "HINT_DELIVERY_FAILED": "Le transporteur signale un problème. Le colis peut encore être livré, ou vous revenir.",
+    "HINT_RETURNED": "Le colis vous est revenu. Le support contacte le client.",
     "INTERNATIONAL": "Livraison à l'étranger",
+    "INVOICE": "Imprimer la facture commerciale",
+    "INVOICE_HINT": "Ce colis quitte le Maroc : joignez la facture commerciale au colis, pour la douane.",
     "ITEMS": "Articles",
     "ITEMS_TOTAL": "Articles",
     "LABEL": "Imprimer l'étiquette",
@@ -477,6 +520,7 @@
     "BANK": "Banque",
     "CHANGE": "Changer de compte",
     "CURRENT": "Compte actuel",
+    "ERROR_RIB": "Vérifiez le RIB : un chiffre est faux.",
     "HOLDER": "Titulaire du compte",
     "PASSWORD": "Votre mot de passe",
     "PASSWORD_HINT": "Demandé pour protéger vos gains : sans lui, personne ne peut changer ce compte.",
@@ -896,5 +940,28 @@
     "MEETING_POINT": "Indiquer le point de rendez-vous",
     "NO_OPTION": "Activer la vente, l’atelier, ou les deux",
     "PRICE_PER_PERSON": "Indiquer le prix par personne"
+  },
+  "FIELD": {
+    "AMOUNT_MAX": "Ce montant est trop élevé.",
+    "AMOUNT_MIN": "Au moins {{min}} MAD.",
+    "COUNTRY": "Un code de pays en 2 lettres, comme MA ou FR.",
+    "DIGITS": "{{count}} chiffres.",
+    "DIGITS_RANGE": "De {{min}} à {{max}} chiffres.",
+    "ENGLISH": "À écrire en anglais, en lettres latines.",
+    "INVALID": "Cette valeur est à corriger.",
+    "LANGUAGE": "Des codes de langue comme fr, en ou ar.",
+    "LENGTH_MAX": "{{max}} caractères au maximum.",
+    "LENGTH_RANGE": "De {{min}} à {{max}} caractères.",
+    "MAX": "{{max}} au maximum.",
+    "MIN": "Au moins {{min}}.",
+    "MOROCCO": "Cette adresse doit se trouver au Maroc.",
+    "NOT_NEGATIVE": "Zéro ou plus.",
+    "QUARTER_HOUR": "Une heure au quart d’heure, comme 09:00 ou 17:45.",
+    "RANGE": "De {{min}} à {{max}}.",
+    "REQUIRED": "À remplir.",
+    "TOO_LONG": "Trop long.",
+    "WINDOW_ORDER": "la fin doit venir après le début.",
+    "WINDOW_OVERLAPS": "chevauche un autre créneau du même jour.",
+    "WINDOW_SHORT": "plus court qu’une séance ({{min}} min)."
   }
 }

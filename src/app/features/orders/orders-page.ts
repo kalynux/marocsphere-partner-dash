@@ -4,7 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { ArtisanOrder } from '@core/models/partner';
 import { ArtisanService } from '@core/services/artisan.service';
 import { Pager } from '@shared/ui/pager';
-import { MadPipe, WhenPipe } from '@shared/ui/pipes';
+import { LeftPipe, MadPipe, WhenPipe } from '@shared/ui/pipes';
 import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
 import { fullName } from '@shared/utils/format';
@@ -14,7 +14,7 @@ import { orderStatusClasses } from '@shared/utils/status-styles';
 /** My paid orders. "To ship" lists the nearest deadline first. */
 @Component({
   selector: 'app-orders-page',
-  imports: [RouterLink, TranslatePipe, Pager, MadPipe, WhenPipe, StateView, StatusBadge],
+  imports: [RouterLink, TranslatePipe, Pager, LeftPipe, MadPipe, WhenPipe, StateView, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="page-title">{{ 'ORDERS.TITLE' | translate }}</h1>
@@ -57,7 +57,12 @@ import { orderStatusClasses } from '@shared/utils/status-styles';
                     {{ 'ORDERS.ITEM_COUNT' | translate: { count: o.items.length } }}
                     <p class="text-xs text-muted-foreground">{{ o.itemsSubtotal | mad }}</p>
                   </td>
-                  <td class="whitespace-nowrap">{{ o.status === 'TO_SHIP' ? (o.shipBy | when) : '' }}</td>
+                  <td class="whitespace-nowrap">
+                    @if (o.status === 'TO_SHIP') {
+                      {{ o.shipBy | when }}
+                      <p class="text-xs font-semibold text-amber-700">{{ o.shipBy | left }}</p>
+                    }
+                  </td>
                   <td><app-badge [tone]="statusClasses(o.status)">{{ 'ORDER_STATUS.' + o.status | translate }}</app-badge></td>
                 </tr>
               }

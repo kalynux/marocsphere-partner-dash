@@ -21,7 +21,7 @@
     "CITY": "المدينة",
     "COOPERATIVE": "التعاونية",
     "CRAFT": "الحرفة",
-    "CREATE_COOPERATIVE": "إضافة «{{name}}»",
+    "CREATE_COOPERATIVE": "إضافة «⁨{{name}}⁩»",
     "EXPORT": "أرسل الطلبيات إلى الخارج أيضاً",
     "EXPORT_HINT": "بدون ذلك، لا يمكن للزبناء خارج المغرب طلب منتجاتك.",
     "FIND_COOPERATIVE": "البحث عن تعاونية",
@@ -72,7 +72,8 @@
     "ADMIN": "ماروك سفير",
     "ARTISAN": "الحرفي",
     "CLIENT": "الزبون",
-    "GUIDE": "المرشد"
+    "GUIDE": "المرشد",
+    "SYSTEM": "MarocSphere تلقائياً"
   },
   "CATEGORY": {
     "BASKETRY": "السلالة",
@@ -123,6 +124,7 @@
     "VIEW_ON_SITE": "عرض في الموقع"
   },
   "EARNINGS": {
+    "ALL": "الكل",
     "AVAILABLE": "متاح",
     "AVAILABLE_HINT": "سيُدفع مع التحويل القادم.",
     "BANK_ACCOUNT": "الحساب البنكي",
@@ -134,10 +136,12 @@
     "COL_STATUS": "الحالة",
     "EMPTY": "لا توجد أرباح بعد. تظهر الأرباح بعد انتهاء حصة أو تسليم طلبية.",
     "HELD": "محجوز",
-    "HELD_HINT": "يُحجز بضعة أيام بعد الحصة أو التسليم تحسباً لأي شكوى.",
+    "HELD_HINT": "يُحتفظ به 7 أيام بعد الحصة أو التسليم، تحسباً لأي شكوى.",
     "IN_PAYOUT": "قيد التحويل",
     "IN_PAYOUT_HINT": "التحويل قيد الإنجاز ويصل خلال أيام.",
+    "NONE_HERE": "لا شيء هنا.",
     "PAID": "المدفوع حتى الآن",
+    "REFUNDED": "أُعيد {{amount}} إلى العميل",
     "SUBTITLE": "تدفع لك ماروك سفير أرباحك بعد خصم العمولة، عبر تحويل بنكي يومي 1 و15 من كل شهر.",
     "TAB_EARNINGS": "الأرباح",
     "TAB_PAYOUTS": "التحويلات",
@@ -302,6 +306,7 @@
   "NOTIFICATIONS": {
     "EMPTY": "لا توجد إشعارات.",
     "READ_ALL": "تعليم الكل كمقروء",
+    "SUPPORT_TEAM": "دعم MarocSphere",
     "TITLE": "الإشعارات",
     "UNREAD_ONLY": "غير المقروءة"
   },
@@ -315,20 +320,36 @@
       "TITLE": "تم حفظ الحساب البنكي"
     },
     "PROVIDER_BOOKING_CANCELLED": {
-      "MESSAGE": "تم إلغاء الحجز {{reference}} لـ «{{title}}» يوم {{startAt}} من طرف {{cancelledBy}}.",
+      "MESSAGE": "تم إلغاء الحجز {{reference}} لـ «⁨{{title}}⁩» يوم {{startAt}} من طرف {{cancelledBy}}.",
       "TITLE": "تم إلغاء حجز"
     },
     "PROVIDER_BOOKING_EXPIRED": {
-      "MESSAGE": "لم يتم الرد على الحجز {{reference}} لـ «{{title}}» في الوقت المحدد. لم يُخصم أي مبلغ.",
+      "MESSAGE": "لم يتم الرد على الحجز {{reference}} لـ «⁨{{title}}⁩» في الوقت المحدد. لم يُخصم أي مبلغ.",
       "TITLE": "انتهت صلاحية حجز"
     },
+    "PROVIDER_BOOKING_REMINDER": {
+      "MESSAGE": "ما زال الحجز {{reference}} لـ«⁨{{title}}⁩» ينتظر ردك. بدون رد قبل {{confirmBy}} ينتهي.",
+      "TITLE": "تذكير: حجز ينتظر ردك"
+    },
     "PROVIDER_BOOKING_TO_ANSWER": {
-      "MESSAGE": "الحجز {{reference}} لـ «{{title}}» يوم {{startAt}} ({{participants}} أشخاص). أجب قبل {{confirmBy}}.",
+      "MESSAGE": "الحجز {{reference}} لـ «⁨{{title}}⁩» يوم {{startAt}} ({{participants}} أشخاص). أجب قبل {{confirmBy}}.",
       "TITLE": "حجز في انتظار ردك"
+    },
+    "PROVIDER_LISTING_HIDDEN": {
+      "MESSAGE": "لم يعد الزوار يرون «⁨{{title}}⁩». السبب: ⁨{{reason}}⁩",
+      "TITLE": "أخفت MarocSphere عرضاً"
+    },
+    "PROVIDER_LISTING_SHOWN": {
+      "MESSAGE": "لم تعد MarocSphere تخفي «⁨{{title}}⁩». يراه الزوار إذا كان منشوراً.",
+      "TITLE": "عرض مسموح به من جديد"
     },
     "PROVIDER_ORDER_CANCELLED": {
       "MESSAGE": "تم إلغاء الطلبية {{reference}} من طرف {{cancelledBy}}.",
       "TITLE": "طلبية ملغاة: لا ترسلها"
+    },
+    "PROVIDER_ORDER_REMINDER": {
+      "MESSAGE": "لم يُشحن الطلب {{reference}} بعد. بعد {{shipBy}} يُلغى ويستعيد العميل ماله.",
+      "TITLE": "تذكير: طلب ينتظر الشحن"
     },
     "PROVIDER_ORDER_RETURNED": {
       "MESSAGE": "أعاد الناقل طرد الطلبية {{reference}}.",
@@ -338,13 +359,29 @@
       "MESSAGE": "تم دفع الطلبية {{reference}}. أرسلها قبل {{shipBy}}.",
       "TITLE": "طلبية جديدة للإرسال"
     },
+    "PROVIDER_PAYOUT_FAILED": {
+      "MESSAGE": "لم يتم التحويل {{reference}} بمبلغ {{amount}} ({{reason}}). ينتقل مبلغه إلى التحويل القادم: تحقق من حسابك البنكي.",
+      "TITLE": "فشل التحويل"
+    },
     "PROVIDER_PAYOUT_PAID": {
       "MESSAGE": "تم إرسال التحويل {{reference}} بمبلغ {{amount}}.",
       "TITLE": "تم إرسال التحويل"
     },
+    "PROVIDER_PAYOUT_PREPARED": {
+      "MESSAGE": "التحويل {{reference}} بمبلغ {{amount}} قيد الإعداد. لم يُرسل المال بعد.",
+      "TITLE": "تحويل قيد الإعداد"
+    },
     "PROVIDER_REVIEW_RECEIVED": {
       "MESSAGE": "منحك زبون {{rating}}/5.",
       "TITLE": "تقييم جديد"
+    },
+    "REPORT_DECIDED_ACTION_TAKEN": {
+      "MESSAGE": "راجعنا ما أبلغت عنه واتخذنا إجراءً. شكراً لك.",
+      "TITLE": "بلاغك"
+    },
+    "REPORT_DECIDED_NO_PROBLEM_FOUND": {
+      "MESSAGE": "راجعنا ما أبلغت عنه ولم نجد مشكلة. شكراً لإخبارنا.",
+      "TITLE": "بلاغك"
     },
     "SUPPORT_CONVERSATION_CLOSED": {
       "MESSAGE": "أغلق الدعم طلبك. اكتب مجدداً عند الحاجة.",
@@ -366,14 +403,20 @@
     "CANCEL": "لا يمكنني إرسالها",
     "CANCELLED": "تم إلغاء الطلبية واسترداد مبلغ الزبون",
     "CANCELLED_BY": "ألغيت من طرف",
+    "CANCELLED_DEADLINE": "أُلغي تلقائياً: لم يُشحن في الوقت المحدد. استعاد العميل ماله وأُعيد المخزون.",
     "CANCEL_TEXT": "يُسترد مبلغ الزبون كاملاً ويعود المخزون. أخبره بالسبب.",
     "CANCEL_TITLE": "إلغاء هذه الطلبية؟",
     "CUSTOM_PARCEL": "طردي بحجم أو وزن مختلف عن المنتجات",
     "DOMESTIC": "توصيل داخل المغرب",
+    "ERROR_NO_PAPER": "هذه الوثيقة غير موجودة لهذا الطلب، أو لم تعد محفوظة (90 يوماً).",
     "ERROR_NO_PICKUP": "حدد أولاً العنوان الذي يستلم منه الناقل طرودك.",
     "ERROR_STATUS": "لم يعد بالإمكان تغيير هذه الطلبية بهذه الطريقة (أُرسلت أو أُلغيت). تمت إعادة تحميل الصفحة.",
     "ESTIMATED_DAYS": "حوالي {{days}} يوم",
+    "HINT_DELIVERY_FAILED": "أبلغ الناقل عن مشكلة. قد يُسلَّم الطرد لاحقاً أو يعود إليك.",
+    "HINT_RETURNED": "عاد الطرد إليك. سيتواصل الدعم مع العميل.",
     "INTERNATIONAL": "توصيل إلى الخارج",
+    "INVOICE": "طباعة الفاتورة التجارية",
+    "INVOICE_HINT": "هذا الطرد يغادر المغرب: أرفق به الفاتورة التجارية للجمارك.",
     "ITEMS": "المنتجات",
     "ITEMS_TOTAL": "المنتجات",
     "LABEL": "طباعة الملصق",
@@ -477,6 +520,7 @@
     "BANK": "البنك",
     "CHANGE": "تغيير الحساب",
     "CURRENT": "الحساب الحالي",
+    "ERROR_RIB": "تحقق من رقم الحساب (RIB): أحد الأرقام خاطئ.",
     "HOLDER": "صاحب الحساب",
     "PASSWORD": "كلمة المرور",
     "PASSWORD_HINT": "مطلوبة لحماية أرباحك: بدونها لا يمكن لأحد تغيير هذا الحساب.",
@@ -896,5 +940,28 @@
     "MEETING_POINT": "إدخال نقطة اللقاء",
     "NO_OPTION": "تفعيل البيع أو الورشة أو كليهما",
     "PRICE_PER_PERSON": "إدخال الثمن للشخص الواحد"
+  },
+  "FIELD": {
+    "AMOUNT_MAX": "هذا المبلغ مرتفع جداً.",
+    "AMOUNT_MIN": "{{min}} درهم على الأقل.",
+    "COUNTRY": "رمز بلد بحرفين، مثل MA أو FR.",
+    "DIGITS": "{{count}} رقماً.",
+    "DIGITS_RANGE": "من {{min}} إلى {{max}} أرقام.",
+    "ENGLISH": "اكتبه بالإنجليزية وبحروف لاتينية.",
+    "INVALID": "هذه القيمة غير صحيحة.",
+    "LANGUAGE": "رموز لغات مثل fr أو en أو ar.",
+    "LENGTH_MAX": "{{max}} حرفاً على الأكثر.",
+    "LENGTH_RANGE": "من {{min}} إلى {{max}} حرف.",
+    "MAX": "{{max}} على الأكثر.",
+    "MIN": "{{min}} على الأقل.",
+    "MOROCCO": "يجب أن يكون هذا العنوان في المغرب.",
+    "NOT_NEGATIVE": "صفر أو أكثر.",
+    "QUARTER_HOUR": "وقت على ربع الساعة، مثل 09:00 أو 17:45.",
+    "RANGE": "من {{min}} إلى {{max}}.",
+    "REQUIRED": "يجب ملء هذا الحقل.",
+    "TOO_LONG": "طويل جداً.",
+    "WINDOW_ORDER": "يجب أن تكون النهاية بعد البداية.",
+    "WINDOW_OVERLAPS": "يتداخل مع فترة أخرى في اليوم نفسه.",
+    "WINDOW_SHORT": "أقصر من حصة واحدة ({{min}} دقيقة)."
   }
 }

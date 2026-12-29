@@ -1,4 +1,5 @@
 import {
+  formatTimeLeft,
   formatDate,
   formatDateTime,
   formatDuration,
@@ -98,4 +99,15 @@ describe('small helpers', () => {
     expect(textOrNull('  ')).toBeNull();
     expect(textOrNull(' a ')).toBe('a');
   });
+});
+
+describe('formatTimeLeft', () => {
+  const now = Date.parse('2026-12-29T10:00:00Z');
+  it.each([
+    ['2027-01-02T09:00:00Z', 'in 3 days'],
+    ['2026-12-30T10:30:00Z', 'in 24 hours'],
+    ['2026-12-29T10:20:00Z', 'in 20 minutes'],
+    ['2026-12-29T09:00:00Z', ''],
+    [null, ''],
+  ])('%s', (iso, text) => expect(formatTimeLeft(iso, 'en-GB', now)).toBe(text));
 });

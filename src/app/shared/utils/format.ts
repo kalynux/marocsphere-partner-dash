@@ -55,6 +55,16 @@ export function formatDate(iso: string | null | undefined, locale = 'fr-FR', tim
   return d.toLocaleDateString(locale, { timeZone: plain ? 'UTC' : timeZone, day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+/** The time left before a deadline, rounded down: days, then hours, then minutes; `''` once it is past. */
+export function formatTimeLeft(iso: string | null | undefined, locale = 'fr-FR', now = Date.now()): string {
+  const minutes = Math.floor((new Date(iso ?? '').getTime() - now) / 60_000);
+  if (!(minutes > 0)) return '';
+  const words = new Intl.RelativeTimeFormat(locale, { numeric: 'always' });
+  if (minutes < 60) return words.format(minutes, 'minute');
+  const hours = Math.floor(minutes / 60);
+  return hours < 48 ? words.format(hours, 'hour') : words.format(Math.floor(hours / 24), 'day');
+}
+
 /** Minutes as `2 h`, `1 h 30`, `45 min`. */
 export function formatDuration(minutes: number | null | undefined): string {
   if (!minutes) return '';

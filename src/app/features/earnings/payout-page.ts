@@ -42,14 +42,16 @@ import { earningStatusClasses } from '@shared/utils/status-styles';
             <div class="flex justify-between"><dt class="text-muted-foreground">{{ 'PAYOUTS.BANK_REFERENCE' | translate }}</dt><dd class="font-mono">{{ p.bankReference }}</dd></div>
           }
           @if (p.failureReason) {
-            <div><dt class="text-muted-foreground">{{ 'PAYOUTS.FAILURE' | translate }}</dt><dd class="mt-1">{{ p.failureReason }}</dd></div>
+            <div><dt class="text-muted-foreground">{{ 'PAYOUTS.FAILURE' | translate }}</dt><dd class="mt-1 whitespace-pre-line" dir="auto">{{ p.failureReason }}</dd></div>
           }
         </dl>
         @if (p.status === 'PENDING') {
           <p class="hint mt-4">{{ 'PAYOUTS.PENDING_HINT' | translate }}</p>
         }
         @if (p.status === 'FAILED') {
-          <p class="hint mt-4">{{ 'PAYOUTS.FAILED_HINT' | translate }}</p>
+          <p class="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            {{ 'PAYOUTS.FAILED_HINT' | translate }} <a routerLink="/payout-account" class="font-semibold underline">{{ 'EARNINGS.BANK_ACCOUNT' | translate }}</a>
+          </p>
         }
       </section>
     } @else if (missing()) {
