@@ -41,6 +41,9 @@ import { earningStatusClasses } from '@shared/utils/status-styles';
           @if (p.bankReference) {
             <div class="flex justify-between"><dt class="text-muted-foreground">{{ 'PAYOUTS.BANK_REFERENCE' | translate }}</dt><dd class="font-mono">{{ p.bankReference }}</dd></div>
           }
+          @if (p.failedAt) {
+            <div class="flex justify-between"><dt class="text-muted-foreground">{{ 'PAYOUTS.FAILED_ON' | translate }}</dt><dd>{{ p.failedAt | when }}</dd></div>
+          }
           @if (p.failureReason) {
             <div><dt class="text-muted-foreground">{{ 'PAYOUTS.FAILURE' | translate }}</dt><dd class="mt-1 whitespace-pre-line" dir="auto">{{ p.failureReason }}</dd></div>
           }

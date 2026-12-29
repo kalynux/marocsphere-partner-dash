@@ -515,6 +515,7 @@
     "EARNINGS": "Gains inclus",
     "EMPTY": "Aucun virement pour le moment.",
     "FAILED_HINT": "Le virement n'est pas passé. Ses gains seront repris dans le prochain : vérifiez votre compte bancaire.",
+    "FAILED_ON": "Échoué le",
     "FAILURE": "Raison",
     "NOT_FOUND": "Ce virement est introuvable.",
     "PAID_ON": "Envoyé le",

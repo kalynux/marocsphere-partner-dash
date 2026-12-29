@@ -5,7 +5,7 @@ import { EXPERIENCE_CATEGORIES, Experience, ExperienceCategory, ExperienceReques
 import { GuideService } from '@core/services/guide.service';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors, problemsOf } from '@shared/utils/errors';
-import { fromCentimes, numberOrNull, splitList, textOrNull, toCentimes } from '@shared/utils/format';
+import { fromCentimes, languageTags, numberOrNull, splitList, textOrNull, toCentimes } from '@shared/utils/format';
 import { problemKeys } from '@shared/utils/publish-problems';
 import { SayPipe } from '@shared/ui/pipes';
 import { Message } from '@shared/utils/message';
@@ -70,8 +70,7 @@ export class ExperienceForm implements OnInit {
 
   /** The API names list entries `included[2]`: shown under the list. */
   protected err(field: string): Message {
-    const errors = this.errors();
-    return errors[field] ?? Object.entries(errors).find(([k]) => k.startsWith(`${field}[`))?.[1] ?? '';
+    return this.errors()[field] ?? '';
   }
 
   protected submit(): void {
@@ -89,7 +88,7 @@ export class ExperienceForm implements OnInit {
       city: textOrNull(d.city),
       meetingPoint: textOrNull(d.meetingPoint),
       durationMinutes: numberOrNull(d.durationMinutes),
-      languages: splitList(d.languages, /,/).map((l) => l.toLowerCase()),
+      languages: languageTags(d.languages),
       included: splitList(d.included, /\n/),
       notIncluded: splitList(d.notIncluded, /\n/),
       program: textOrNull(d.program),

@@ -84,6 +84,14 @@ export function ribDigits(text: string): string {
 }
 
 /** A comma- or line-separated list as its trimmed, non-empty entries. */
+/** Language tags as typed (`FR, en-gb`), as the API wants them (`fr`, `en-GB`). */
+export function languageTags(text: string | null | undefined): string[] {
+  return splitList(text, /,/).map((tag) => {
+    const [language, ...region] = tag.split('-');
+    return [language.toLowerCase(), ...region.map((r) => r.toUpperCase())].join('-');
+  });
+}
+
 export function splitList(text: string | null | undefined, separator: RegExp = /[,\n]/): string[] {
   return (text ?? '')
     .split(separator)

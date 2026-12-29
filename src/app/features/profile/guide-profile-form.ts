@@ -7,7 +7,7 @@ import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
-import { numberOrNull, splitList, textOrNull } from '@shared/utils/format';
+import { languageTags, numberOrNull, splitList, textOrNull } from '@shared/utils/format';
 import { SayPipe } from '@shared/ui/pipes';
 import { Message } from '@shared/utils/message';
 
@@ -109,10 +109,8 @@ export class GuideProfileForm implements OnInit {
     });
   }
 
-  /** The API names list entries `languages[1]`: shown under the list. */
   protected err(field: string): Message {
-    const errors = this.errors();
-    return errors[field] ?? Object.entries(errors).find(([k]) => k.startsWith(`${field}[`))?.[1] ?? '';
+    return this.errors()[field] ?? '';
   }
 
   protected save(): void {
@@ -124,7 +122,7 @@ export class GuideProfileForm implements OnInit {
       .updateMe({
         bio: textOrNull(this.form.bio),
         city: textOrNull(this.form.city),
-        languages: splitList(this.form.languages, /,/).map((l) => l.toLowerCase()),
+        languages: languageTags(this.form.languages),
         specialties: splitList(this.form.specialties, /,/),
         yearsOfExperience: numberOrNull(this.form.yearsOfExperience),
         licenseNumber: textOrNull(this.form.licenseNumber),

@@ -57,7 +57,10 @@ export function errorKey(e: unknown, known: Record<string, string> = {}): Messag
 export function fieldErrors(e: unknown): Record<string, Message> {
   const error = ApiError.from(e);
   if (error.code !== 'VALIDATION_ERROR') return {};
-  return Object.fromEntries(Object.entries(error.fields).map(([path, sentence]) => [path, fieldMessage(sentence)]));
+  const said = Object.entries(error.fields).map(([path, sentence]) => [path, fieldMessage(sentence)] as const);
+  // An entry of a list (`languages[1]`) is told under the list too: it has one field on the screen.
+  const lists = said.filter(([path]) => path.endsWith(']')).map(([path, message]) => [path.replace(/\[\d+\]$/, ''), message] as const);
+  return Object.fromEntries([...lists, ...said]);
 }
 
 /** The publish problems of a `409 …_NOT_PUBLISHABLE` (`details.problems`), or `[]`. */

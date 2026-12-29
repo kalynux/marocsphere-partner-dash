@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { Availability, Window } from '@core/models/partner';
 import { errorKey, fieldErrors } from '../utils/errors';
 import { localeOf } from '../utils/format';
-import { messageText } from '../utils/message';
+import { Message, messageText } from '../utils/message';
 import { DayPipe } from './pipes';
 import { Icon } from './icon';
 import { StateView } from './state';
@@ -101,6 +101,11 @@ export class AvailabilityEditor implements OnInit {
   protected submit(): void {
     if (this.saving()) return;
     const weekly: Window[] = DAYS.flatMap((day) => this.week()[day].map((r) => ({ dayOfWeek: day, start: r.start, end: r.end })));
+    const wrong = windowProblems(weekly);
+    if (wrong.length) {
+      this.problems.set(wrong.map(({ window, key }) => this.sentence(window, key)));
+      return;
+    }
     this.saving.set(true);
     this.problems.set([]);
     this.save()({ weekly, blockedDates: this.blocked() }).subscribe({
@@ -114,16 +119,19 @@ export class AvailabilityEditor implements OnInit {
         const fields = fieldErrors(e);
         // `weekly[3].end` → "Wednesday 09:00–10:00: shorter than one session (120 min)".
         this.problems.set(
-          Object.entries(fields).map(([path, wrong]) => {
-            const message = messageText(wrong, this.translate);
+          Object.entries(fields).map(([path, message]) => {
             const m = /^weekly\[(\d+)\]/.exec(path);
-            const w = m ? weekly[Number(m[1])] : null;
-            return w ? `${this.dayNames()[w.dayOfWeek]} ${w.start}–${w.end}: ${message}` : message;
+            return this.sentence(m ? weekly[Number(m[1])] : undefined, message);
           }),
         );
         if (!Object.keys(fields).length) this.toasts.error(errorKey(e));
       },
     });
+  }
+
+  private sentence(w: Window | undefined, message: Message): string {
+    const text = messageText(message, this.translate);
+    return w ? `${this.dayNames()[w.dayOfWeek]} ${w.start}–${w.end}: ${text}` : text;
   }
 
   private apply(a: Availability): void {
@@ -140,6 +148,16 @@ export class AvailabilityEditor implements OnInit {
 
 function emptyWeek(): Record<number, Row[]> {
   return { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+}
+
+/** The windows that end before they start, or that overlap the one before on the same day. `HH:mm` compares as text. */
+export function windowProblems(weekly: Window[]): { window: Window; key: string }[] {
+  return weekly.flatMap((window, i) => {
+    if (!window.start || !window.end) return [{ window, key: 'FIELD.REQUIRED' }];
+    if (window.end <= window.start) return [{ window, key: 'FIELD.WINDOW_ORDER' }];
+    const overlaps = weekly.slice(0, i).some((w) => w.dayOfWeek === window.dayOfWeek && w.start < window.end && window.start < w.end);
+    return overlaps ? [{ window, key: 'FIELD.WINDOW_OVERLAPS' }] : [];
+  });
 }
 
 /** `HH:mm` plus minutes, kept within the day. */

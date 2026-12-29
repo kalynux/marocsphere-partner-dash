@@ -6,6 +6,7 @@ import {
   formatMad,
   fromCentimes,
   fullName,
+  languageTags,
   localeOf,
   numberOrNull,
   splitList,
@@ -110,4 +111,10 @@ describe('formatTimeLeft', () => {
     ['2026-12-29T09:00:00Z', ''],
     [null, ''],
   ])('%s', (iso, text) => expect(formatTimeLeft(iso, 'en-GB', now)).toBe(text));
+});
+
+describe('languageTags', () => {
+  it('writes the tags as the API wants them', () => {
+    expect(languageTags('FR, en-gb,  ar ,')).toEqual(['fr', 'en-GB', 'ar']);
+  });
 });

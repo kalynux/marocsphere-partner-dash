@@ -40,18 +40,21 @@ src/app/
 │   ├── api/        Api (envelope → data, pages → { items, meta }), ApiError, credentials interceptor
 │   ├── auth/       Session (GET /api/account/me; `base()` is /artisan or /guide), guards
 │   ├── i18n/       LanguageService (fr/en/ar, rtl)
+│   ├── monitoring/ ErrorReporter (exceptions, API 5xx, what the CSP blocks → the API), the ErrorHandler
 │   ├── models/     account, partner (the API's shapes)
 │   └── services/   account, artisan, guide, provider (bookings, reviews, messages, earnings,
 │                   payouts: shared, under session.base()), support, notifications
-├── features/       layout (shell), auth (login), overview, products, sustainability, orders,
+├── features/       layout (shell), auth (login, forgot and reset password, the links of the mails), overview, products, sustainability, orders,
 │                   experiences, private-tour, reservations, reviews, messages, support,
 │                   notifications, earnings (+ payouts, bank account), profile, not-found
-└── shared/
-    ├── ui/         toasts, pipes (mad, when, day, duration), icons (inline SVG), status
-    │               badge, pager, states, reason dialog, address fields, image manager,
-    │               availability editor, chat view
-    └── utils/      format (money, dates in Africa/Casablanca), errors, paged list, status
-                    styles, notification text, chat thread
+├── shared/
+│   ├── ui/         toasts, pipes (mad, num, when, day, left, duration, country, say), icons (inline SVG),
+│   │               status badge, pager, states, dialog (the browser's own; reason and report dialogs use it),
+│   │               address fields, photo, image manager, listing notices, availability editor, chat view,
+│   │               resend verification
+│   └── utils/      format (money, dates in Africa/Casablanca), message, errors, field message, publish
+│                   problems, paged list, status styles, notification text, chat thread
+└── testing/        openPage: a page opened by the router, signed in, with the API's answers written in the test
 ```
 
 ## Rules
@@ -63,9 +66,17 @@ src/app/
 - **The session is an httpOnly cookie** (`ms_session`) the page cannot read. The truth is
   `GET /api/account/me`; every request goes `withCredentials`. Only ARTISAN and GUIDE enter:
   clients go to the site's account, staff to the admin app (`guards.ts`).
-- **Errors**: read `ApiError.from(err).code` and map it to a translation key (`errorKey`).
-  The API's English messages are shown in two places only, until it returns codes for them:
-  field validation (`fieldErrors`) and publish problems (`problemsOf`).
+- **Errors**: read `ApiError.from(err).code` and map it (`errorKey`). It gives a `Message`: a key, with its
+  values when it has some (the time to wait of a `429`, the reference of a `500`). Show it with the `say` pipe
+  or a toast, never with `translate`. The API's English sentences never reach the screen: those of a wrong
+  field (`fieldErrors`) and of a refused publication (`problemKeys`) are recognised by pattern, in
+  `field-message.ts` and `publish-problems.ts`. A new sentence shows as "to correct" until its pattern is added.
+- **What the person typed is never lost**: a form, a reason or a message stays until the server has it. A window
+  closes only when another try is pointless (the booking or the order changed).
+- **Never `(click)="a && b()"`**: a listener that answers `false` cancels the click for everything inside.
+- **Unexpected errors** go to the API by themselves (`core/monitoring`), from a hosted app only. Never put a name, an
+  email or anything typed in the message of an `Error`.
+- **Photos** go through `app-photo`, with `at`, the width of the photo on the page: the browser picks the size.
 - **Translations**: every visible string is a key in `public/assets/i18n/{fr,en,ar}.json`.
   Keys built at run time (`'ORDER_STATUS.' + status`) are listed in `scripts/check-i18n.mjs`
   (DYNAMIC), so the check sees them: add a new status there too. CI and the Dockerfile run it.
@@ -76,7 +87,9 @@ src/app/
 - **No secret in this repo, which is public.** `src/environments/*.ts` ship to every browser:
   the API URL, the site URL and the admin URL, nothing else. No `.env` file. No local paths or
   machine names in committed files.
-- **Third parties**: no CDN and no hot-linked images. Icons are inline SVG (`shared/ui/icon.ts`);
+- **Third parties**: no CDN and no hot-linked images. The map of "my point" (OpenStreetMap) is the only outside
+  address. A new one goes in the Content-Security-Policy of `deploy/nginx.conf` in the same release, or the
+  browser blocks it; no inline script (the Dockerfile refuses one). Icons are inline SVG (`shared/ui/icon.ts`);
   fonts are npm `@fontsource` packages imported in `styles.css` (Inter, Tajawal).
 - **Tailwind 4**: a class used in `@apply` must be declared with `@utility`, not in
   `@layer components`.
@@ -88,7 +101,8 @@ src/app/
 
 `Dockerfile` (Node build, `nginx:alpine` runtime, guard on the production API host,
 `HEALTHCHECK /healthz`), `deploy/nginx.conf` (SPA fallback, hashed files cached a year,
-`index.html` and translations revalidated, missing files 404), `deploy/docker-compose.prod.yml`
+`index.html` and translations revalidated, missing files 404, the Content-Security-Policy: report only
+until it was checked on the preview, see `deploy/README.md`), `deploy/docker-compose.prod.yml`
 (Traefik, `partner.marocsphere.com`, 64 MB) and `deploy/README.md`. `release.yml` pushes
 `ghcr.io/<owner>/marocsphere-partner-dash` (`test` from main, `production` and `latest` from
 production, `sha-xxxxxxx` always).

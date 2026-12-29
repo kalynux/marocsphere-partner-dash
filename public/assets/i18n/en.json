@@ -515,6 +515,7 @@
     "EARNINGS": "Earnings included",
     "EMPTY": "No transfers yet.",
     "FAILED_HINT": "The transfer did not go through. Its earnings go into the next one: check your bank account.",
+    "FAILED_ON": "Failed on",
     "FAILURE": "Reason",
     "NOT_FOUND": "This transfer cannot be found.",
     "PAID_ON": "Sent on",
