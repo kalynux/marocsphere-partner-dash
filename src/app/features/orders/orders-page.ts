@@ -7,6 +7,7 @@ import { Pager } from '@shared/ui/pager';
 import { LeftPipe, MadPipe, WhenPipe } from '@shared/ui/pipes';
 import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
+import { TableRoles } from '@shared/ui/table-roles';
 import { fullName } from '@shared/utils/format';
 import { PagedList } from '@shared/utils/paged-list';
 import { orderStatusClasses } from '@shared/utils/status-styles';
@@ -14,7 +15,7 @@ import { orderStatusClasses } from '@shared/utils/status-styles';
 /** My paid orders. "To ship" lists the nearest deadline first. */
 @Component({
   selector: 'app-orders-page',
-  imports: [RouterLink, TranslatePipe, Pager, LeftPipe, MadPipe, WhenPipe, StateView, StatusBadge],
+  imports: [RouterLink, TranslatePipe, Pager, LeftPipe, MadPipe, WhenPipe, StateView, StatusBadge, TableRoles],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="page-title">{{ 'ORDERS.TITLE' | translate }}</h1>
@@ -34,7 +35,7 @@ import { orderStatusClasses } from '@shared/utils/status-styles';
       } @else if (!list.items().length) {
         <app-state kind="empty" message="ORDERS.EMPTY" />
       } @else {
-        <div class="card overflow-x-auto p-0">
+        <div class="table-card">
           <table class="table">
             <thead>
               <tr>
@@ -47,23 +48,23 @@ import { orderStatusClasses } from '@shared/utils/status-styles';
             </thead>
             <tbody>
               @for (o of list.items(); track o.id) {
-                <tr class="cursor-pointer hover:bg-muted/50" [routerLink]="['/orders', o.id]">
-                  <td>
+                <tr class="cursor-pointer hover:bg-muted/50" tabindex="-1" [routerLink]="['/orders', o.id]">
+                  <td class="cell-title">
                     <a [routerLink]="['/orders', o.id]" class="font-semibold hover:text-primary">{{ o.reference }}</a>
                     <p class="text-xs text-muted-foreground">{{ o.paidAt | when }}</p>
                   </td>
-                  <td>{{ fullName(o.client?.firstName, o.client?.lastName) || ('COMMON.CLOSED_ACCOUNT' | translate) }}</td>
-                  <td>
+                  <td [attr.data-label]="'ORDERS.COL_CLIENT' | translate">{{ fullName(o.client?.firstName, o.client?.lastName) || ('COMMON.CLOSED_ACCOUNT' | translate) }}</td>
+                  <td [attr.data-label]="'ORDERS.COL_ITEMS' | translate">
                     {{ 'ORDERS.ITEM_COUNT' | translate: { count: o.items.length } }}
                     <p class="text-xs text-muted-foreground">{{ o.itemsSubtotal | mad }}</p>
                   </td>
-                  <td class="whitespace-nowrap">
+                  <td class="whitespace-nowrap" [attr.data-label]="'ORDERS.COL_DEADLINE' | translate">
                     @if (o.status === 'TO_SHIP') {
                       {{ o.shipBy | when }}
                       <p class="text-xs font-semibold text-amber-700">{{ o.shipBy | left }}</p>
                     }
                   </td>
-                  <td><app-badge [tone]="statusClasses(o.status)">{{ 'ORDER_STATUS.' + o.status | translate }}</app-badge></td>
+                  <td class="cell-status"><app-badge [tone]="statusClasses(o.status)">{{ 'ORDER_STATUS.' + o.status | translate }}</app-badge></td>
                 </tr>
               }
             </tbody>

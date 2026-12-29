@@ -59,7 +59,7 @@
     } @else if (!earnings.items().length) {
       <app-state kind="empty" [message]="filter() ? 'EARNINGS.NONE_HERE' : 'EARNINGS.EMPTY'" />
     } @else {
-      <div class="card overflow-x-auto p-0">
+      <div class="table-card">
         <table class="table">
           <thead>
             <tr>
@@ -74,8 +74,8 @@
           <tbody>
             @for (e of earnings.items(); track e.id) {
               <tr>
-                <td class="whitespace-nowrap">{{ e.createdAt | day }}</td>
-                <td>
+                <td [attr.data-label]="'EARNINGS.COL_DATE' | translate">{{ e.createdAt | day }}</td>
+                <td class="cell-title">
                   @if (source(e); as link) {
                     <a [routerLink]="link" class="font-semibold hover:text-primary">{{ e.reference }}</a>
                   } @else {
@@ -83,15 +83,18 @@
                   }
                   <p class="text-xs text-muted-foreground">{{ 'EARNING_SOURCE.' + e.sourceType | translate }}</p>
                 </td>
-                <td class="whitespace-nowrap">
+                <td class="whitespace-nowrap" [attr.data-label]="'EARNINGS.COL_GROSS' | translate">
                   {{ e.gross | mad }}
                   @if (e.refunded) {
-                    <p class="text-xs text-muted-foreground">{{ 'EARNINGS.REFUNDED' | translate: { amount: (e.refunded | mad) } }}</p>
+                    <p class="whitespace-normal text-xs text-muted-foreground">{{ 'EARNINGS.REFUNDED' | translate: { amount: (e.refunded | mad) } }}</p>
                   }
                 </td>
-                <td class="whitespace-nowrap">{{ e.commission | mad }} <span class="text-xs text-muted-foreground">({{ e.commissionPercent }} %)</span></td>
-                <td class="whitespace-nowrap font-semibold">{{ e.net | mad }}</td>
-                <td>
+                <td class="whitespace-nowrap" [attr.data-label]="'EARNINGS.COL_COMMISSION' | translate">
+                  {{ e.commission | mad }}
+                  <p class="text-xs text-muted-foreground">{{ e.commissionPercent }} %</p>
+                </td>
+                <td class="whitespace-nowrap font-semibold" [attr.data-label]="'EARNINGS.COL_NET' | translate">{{ e.net | mad }}</td>
+                <td class="cell-status">
                   <app-badge [tone]="statusClasses(e.status)">{{ 'EARNING_STATUS.' + e.status | translate }}</app-badge>
                   @if (e.status === 'HELD' && e.holdUntil) {
                     <p class="mt-1 text-xs text-muted-foreground">{{ 'EARNINGS.UNTIL' | translate: { date: (e.holdUntil | day) } }}</p>
@@ -112,7 +115,7 @@
     } @else if (!payouts.items().length) {
       <app-state kind="empty" [message]="filter() ? 'EARNINGS.NONE_HERE' : 'PAYOUTS.EMPTY'" />
     } @else {
-      <div class="card overflow-x-auto p-0">
+      <div class="table-card">
         <table class="table">
           <thead>
             <tr>
@@ -124,11 +127,11 @@
           </thead>
           <tbody>
             @for (p of payouts.items(); track p.id) {
-              <tr class="cursor-pointer hover:bg-muted/50" [routerLink]="['/payouts', p.id]">
-                <td><a [routerLink]="['/payouts', p.id]" class="font-semibold hover:text-primary">{{ p.reference }}</a></td>
-                <td class="whitespace-nowrap">{{ (p.paidAt ?? p.createdAt) | day }}</td>
-                <td class="whitespace-nowrap font-semibold">{{ p.amount | mad }}</td>
-                <td><app-badge [tone]="statusClasses(p.status)">{{ 'PAYOUT_STATUS.' + p.status | translate }}</app-badge></td>
+              <tr class="cursor-pointer hover:bg-muted/50" tabindex="-1" [routerLink]="['/payouts', p.id]">
+                <td class="cell-title"><a [routerLink]="['/payouts', p.id]" class="font-semibold hover:text-primary">{{ p.reference }}</a></td>
+                <td class="whitespace-nowrap" [attr.data-label]="'PAYOUTS.COL_DATE' | translate">{{ (p.paidAt ?? p.createdAt) | day }}</td>
+                <td class="whitespace-nowrap font-semibold" [attr.data-label]="'PAYOUTS.COL_AMOUNT' | translate">{{ p.amount | mad }}</td>
+                <td class="cell-status"><app-badge [tone]="statusClasses(p.status)">{{ 'PAYOUT_STATUS.' + p.status | translate }}</app-badge></td>
               </tr>
             }
           </tbody>

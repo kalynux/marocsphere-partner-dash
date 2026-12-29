@@ -76,6 +76,9 @@ src/app/
 - **Never `(click)="a && b()"`**: a listener that answers `false` cancels the click for everything inside.
 - **Unexpected errors** go to the API by themselves (`core/monitoring`), from a hosted app only. Never put a name, an
   email or anything typed in the message of an `Error`.
+- **A list in a table** sits in a `table-card` (`styles.css`): where the columns no longer fit, each row becomes a
+  stacked item. Give the main cell `cell-title`, the status `cell-status`, every other cell its heading in
+  `data-label`, and import `TableRoles`, so that a screen reader still finds a table (`features/lists.spec.ts`).
 - **Photos** go through `app-photo`, with `at`, the width of the photo on the page: the browser picks the size.
 - **Translations**: every visible string is a key in `public/assets/i18n/{fr,en,ar}.json`.
   Keys built at run time (`'ORDER_STATUS.' + status`) are listed in `scripts/check-i18n.mjs`

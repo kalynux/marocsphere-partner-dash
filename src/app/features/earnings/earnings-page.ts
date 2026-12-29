@@ -9,6 +9,7 @@ import { Pager } from '@shared/ui/pager';
 import { DayPipe, MadPipe } from '@shared/ui/pipes';
 import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
+import { TableRoles } from '@shared/ui/table-roles';
 import { PagedList } from '@shared/utils/paged-list';
 import { valueOf } from '@shared/utils/resource';
 import { earningStatusClasses } from '@shared/utils/status-styles';
@@ -21,7 +22,7 @@ type Tab = 'earnings' | 'payouts';
  */
 @Component({
   selector: 'app-earnings-page',
-  imports: [RouterLink, TranslatePipe, Icon, Pager, DayPipe, MadPipe, StateView, StatusBadge],
+  imports: [RouterLink, TranslatePipe, Icon, Pager, DayPipe, MadPipe, StateView, StatusBadge, TableRoles],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './earnings-page.html',
 })

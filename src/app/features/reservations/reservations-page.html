@@ -2,20 +2,20 @@
 <p class="mt-1 text-sm text-muted-foreground">{{ 'RESERVATIONS.SUBTITLE' | translate }}</p>
 
 <div class="mt-5 flex flex-wrap gap-3">
-  <select class="input w-auto" [value]="statusFilter()" (change)="setFilter('status', $any($event.target).value)" [attr.aria-label]="'RESERVATIONS.FILTER_STATUS' | translate">
+  <select class="input w-auto max-w-full" [value]="statusFilter()" (change)="setFilter('status', $any($event.target).value)" [attr.aria-label]="'RESERVATIONS.FILTER_STATUS' | translate">
     <option value="">{{ 'RESERVATIONS.ALL_STATUSES' | translate }}</option>
     @for (s of statuses; track s) {
       <option [value]="s" [selected]="s === statusFilter()">{{ 'BOOKING_STATUS.' + s | translate }}</option>
     }
   </select>
   @if (isGuide()) {
-    <select class="input w-auto" [value]="typeFilter()" (change)="setFilter('type', $any($event.target).value)" [attr.aria-label]="'RESERVATIONS.FILTER_TYPE' | translate">
+    <select class="input w-auto max-w-full" [value]="typeFilter()" (change)="setFilter('type', $any($event.target).value)" [attr.aria-label]="'RESERVATIONS.FILTER_TYPE' | translate">
       <option value="">{{ 'RESERVATIONS.ALL_TYPES' | translate }}</option>
       <option value="EXPERIENCE">{{ 'OFFERING.EXPERIENCE' | translate }}</option>
       <option value="GUIDE">{{ 'OFFERING.GUIDE' | translate }}</option>
     </select>
   }
-  <select class="input w-auto" [value]="sortOrder()" (change)="setFilter('sort', $any($event.target).value)" [attr.aria-label]="'RESERVATIONS.SORT' | translate">
+  <select class="input w-auto max-w-full" [value]="sortOrder()" (change)="setFilter('sort', $any($event.target).value)" [attr.aria-label]="'RESERVATIONS.SORT' | translate">
     <option value="newest">{{ 'RESERVATIONS.SORT_NEWEST' | translate }}</option>
     <option value="start_asc">{{ 'RESERVATIONS.SORT_START_ASC' | translate }}</option>
     <option value="start_desc">{{ 'RESERVATIONS.SORT_START_DESC' | translate }}</option>
@@ -30,7 +30,7 @@
   } @else if (!list.items().length) {
     <app-state kind="empty" message="RESERVATIONS.EMPTY" />
   } @else {
-    <div class="card overflow-x-auto p-0">
+    <div class="table-card">
       <table class="table">
         <thead>
           <tr>
@@ -43,15 +43,15 @@
         </thead>
         <tbody>
           @for (r of list.items(); track r.id) {
-            <tr class="cursor-pointer hover:bg-muted/50" [routerLink]="['/reservations', r.id]">
-              <td class="whitespace-nowrap">{{ r.startAt | when: r.timezone }}</td>
-              <td>
+            <tr class="cursor-pointer hover:bg-muted/50" tabindex="-1" [routerLink]="['/reservations', r.id]">
+              <td class="whitespace-nowrap" [attr.data-label]="'RESERVATIONS.COL_WHEN' | translate">{{ r.startAt | when: r.timezone }}</td>
+              <td class="cell-title">
                 <a [routerLink]="['/reservations', r.id]" class="font-semibold hover:text-primary">{{ r.title }}</a>
-                <p class="text-xs text-muted-foreground">{{ r.reference }} · {{ (r.hours ? 'RESERVATIONS.HOURS' : 'RESERVATIONS.PEOPLE') | translate: { count: r.hours ?? r.participants } }}</p>
+                <p class="text-xs text-muted-foreground"><bdi>{{ r.reference }}</bdi> · <bdi>{{ (r.hours ? 'RESERVATIONS.HOURS' : 'RESERVATIONS.PEOPLE') | translate: { count: r.hours ?? r.participants } }}</bdi></p>
               </td>
-              <td>{{ fullName(r.client.firstName, r.client.lastName) || ('COMMON.CLOSED_ACCOUNT' | translate) }}</td>
-              <td class="whitespace-nowrap">{{ r.amount | mad }}</td>
-              <td><app-badge [tone]="statusClasses(r.status)">{{ 'BOOKING_STATUS.' + r.status | translate }}</app-badge>
+              <td [attr.data-label]="'RESERVATIONS.COL_CLIENT' | translate">{{ fullName(r.client.firstName, r.client.lastName) || ('COMMON.CLOSED_ACCOUNT' | translate) }}</td>
+              <td class="whitespace-nowrap" [attr.data-label]="'RESERVATIONS.COL_AMOUNT' | translate">{{ r.amount | mad }}</td>
+              <td class="cell-status"><app-badge [tone]="statusClasses(r.status)">{{ 'BOOKING_STATUS.' + r.status | translate }}</app-badge>
                 @if (r.status === 'AWAITING_CONFIRMATION') { <p class="mt-1 whitespace-nowrap text-xs font-semibold text-amber-700">{{ r.confirmBy | left }}</p> }
               </td>
             </tr>

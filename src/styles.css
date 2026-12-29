@@ -112,4 +112,44 @@ body {
   .table td {
     @apply border-b border-border px-3 py-3 align-top;
   }
+
+  /* A list in a table. Where the columns no longer fit, each row becomes a stacked item: `cell-title` and
+     `cell-status` on top, then one line per cell with its `data-label`. The table says it with TableRoles. */
+  .table-card {
+    @apply card overflow-x-auto p-0;
+    container-type: inline-size;
+  }
+  @container (width < 44rem) {
+    .table-card .table,
+    .table-card tbody {
+      @apply block;
+    }
+    .table-card thead {
+      @apply sr-only;
+    }
+    .table-card tbody tr {
+      @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-b border-border px-4 py-3 last:border-b-0;
+    }
+    .table-card td {
+      @apply col-span-2 flow-root border-0 px-0 py-1 text-end;
+    }
+    .table-card td::before {
+      @apply float-start pe-3 text-muted-foreground;
+      content: attr(data-label);
+      content: attr(data-label) / ''; /* the heading of the column is read already */
+    }
+    .table-card .cell-title {
+      @apply col-span-1 col-start-1 row-start-1 text-start;
+    }
+    .table-card .cell-status {
+      @apply col-span-1 col-start-2 row-start-1;
+    }
+    /* Nothing to say (no deadline once shipped): no line, but the cell stays, so the columns still count right. */
+    .table-card td:empty {
+      @apply p-0;
+    }
+    .table-card td:empty::before {
+      content: none;
+    }
+  }
 }
