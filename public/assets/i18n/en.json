@@ -5,7 +5,8 @@
     "LANGUAGE_HINT": "The language of the messages MarocSphere sends you.",
     "LAST_NAME": "Last name",
     "NATIONALITY": "Nationality",
-    "PHONE": "Phone"
+    "PHONE": "Phone",
+    "PHONE_HINT": "A client sees it once their booking is confirmed."
   },
   "ADDRESS": {
     "CITY": "City",
@@ -107,6 +108,7 @@
   "COMMON": {
     "AMOUNT_INVALID": "Give an amount in dirhams, for example 450 or 450.50.",
     "BACK": "Back",
+    "CLOSE": "Close",
     "CLOSED_ACCOUNT": "Closed account",
     "DELETE": "Delete",
     "LOADING": "Loading…",
@@ -278,8 +280,10 @@
     "TITLE": "Partner space"
   },
   "MESSAGES": {
+    "CLIENT_CLOSED": "This client closed their account: you can no longer write to them.",
     "EMPTY": "No conversations. Clients can write to you from your page; you can write to a client from their booking.",
     "ERROR_NOT_ALLOWED": "You can write first only to a client who booked you or ordered from you.",
+    "NOT_FOUND": "This conversation cannot be found.",
     "NO_MESSAGE": "No message yet",
     "PICK": "Pick a conversation.",
     "SUBTITLE": "Your conversations with clients.",
@@ -461,6 +465,7 @@
   "OVERVIEW": {
     "ANSWER_BY": "By {{date}}",
     "AVAILABLE": "Next transfer",
+    "ERROR": "Part of this page could not be loaded.",
     "HELD": "+ {{amount}} held",
     "HELLO": "Hello {{name}}",
     "NOTHING_TO_ANSWER": "No booking is waiting for your answer.",
@@ -477,6 +482,7 @@
     "SUBTITLE": "What needs you today.",
     "TO_ANSWER": "To answer",
     "TO_ANSWER_TITLE": "Bookings to answer",
+    "TO_CLOSE": "Over: did it take place?",
     "TO_SHIP": "To ship",
     "TO_SHIP_TITLE": "Orders to ship",
     "UPCOMING_COUNT": "Confirmed sessions",
@@ -652,7 +658,7 @@
   },
   "RESERVATION": {
     "ACCEPT": "Accept",
-    "ACCEPT_TEXT": "The client is charged and gets the confirmation, with the full address for a workshop.",
+    "ACCEPT_TEXT": "The client is charged and gets the confirmation, with the phone number of your account and, for a workshop, the full address.",
     "ACCEPT_TITLE": "Accept this booking?",
     "AFTER_END": "The session is over. Did it take place? Without an answer it is marked completed 48 h later.",
     "AMOUNT": "Paid by the client",
@@ -679,6 +685,7 @@
     "DONE_REJECT": "Booking rejected, nothing was charged",
     "END": "End",
     "ERROR_STATUS": "This booking changed meanwhile (or the deadline passed). The page is reloaded.",
+    "EXPIRED_TEXT": "This booking expired: it was not paid, or not answered in time. The client is not charged.",
     "LENGTH": "Length",
     "MONEY": "Money",
     "MONEY_HINT": "Your share is paid after the session, once the complaint period is over.",
@@ -688,6 +695,7 @@
     "NO_SHOW_TEXT": "The client is not refunded.",
     "NO_SHOW_TITLE": "The client did not come?",
     "PARTICIPANTS": "People",
+    "PENDING_TEXT": "The client has not paid yet. Nothing to do: without a payment, the booking expires by itself.",
     "PHONE_AFTER_CONFIRM": "The client’s phone appears once the booking is confirmed.",
     "REFUNDED": "Refunded",
     "REJECT": "Reject",
@@ -722,6 +730,7 @@
   },
   "REVIEWS": {
     "EMPTY": "No reviews yet. Clients can rate you after a session or a delivery.",
+    "FORMER_CLIENT": "A former client",
     "RATING": "{{rating}} out of 5",
     "SORT_NEWEST": "Newest",
     "SORT_RATING_ASC": "Lowest rated",
@@ -757,6 +766,8 @@
   },
   "SUPPORT": {
     "CLOSED": "This request is closed.",
+    "CLOSED_DRAFT": "The team closed this request before your message. Your text is kept: open a new request to send it.",
+    "CLOSED_TEXT": "The team closed this request. Another question? Open a new one.",
     "EMPTY": "Ask your question: the MarocSphere team answers here.",
     "NEW": "New request",
     "SUBTITLE": "A question about a booking, an order, a transfer? Write to the team.",
@@ -963,5 +974,34 @@
     "WINDOW_ORDER": "it must end after it starts.",
     "WINDOW_OVERLAPS": "overlaps another window of the same day.",
     "WINDOW_SHORT": "shorter than one session ({{min}} min)."
+  },
+  "REPORT": {
+    "ACTION": "Report",
+    "CONVERSATION_READ": "To understand, the team will be able to read the whole conversation.",
+    "ERROR_ALREADY_OPEN": "You already reported this: we are looking at it.",
+    "ERROR_CONFLICT": "It did not go through. Try again.",
+    "ERROR_GONE": "It is no longer online.",
+    "ERROR_LIMIT_REACHED": "We are already looking at it.",
+    "ERROR_NOT_ALLOWED": "You cannot report what is yours.",
+    "ERROR_TOO_MANY": "Too many reports in a short time. Your text is kept: try again in {{wait}}.",
+    "NOTE": "More details (optional)",
+    "NOTE_REQUIRED": "Explain what is wrong",
+    "REASON": {
+      "COUNTERFEIT": "It is fake, or copied from someone else’s work",
+      "FALSE_INFORMATION": "What it says is false or misleading",
+      "OFFENSIVE": "Insults, hate or harassment",
+      "OTHER": "Something else",
+      "PAYMENT_OUTSIDE": "They want to pay outside MarocSphere",
+      "SCAM": "It is a scam",
+      "SEXUAL_OR_VIOLENT": "Sexual or violent content",
+      "SPAM": "Advertising or spam"
+    },
+    "REASON_LABEL": "What is wrong?",
+    "SEND": "Send",
+    "SENDING": "Sending…",
+    "SENT": "Thank you, we will look at it and tell you in your notifications.",
+    "TEXT": "Tell us what is wrong. The MarocSphere team looks at it, and the person will not know it was you.",
+    "TITLE_MESSAGE": "Report this message",
+    "TITLE_REVIEW": "Report this review"
   }
 }

@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input, output, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ENERGY_SOURCES, PACKAGING_TYPES, PRODUCTION_TYPES, SOURCES, Sustainability, SustainabilityForm } from '@core/models/partner';
@@ -7,7 +6,7 @@ import { ArtisanService } from '@core/services/artisan.service';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
 import { numberOrNull, textOrNull } from '@shared/utils/format';
-import { SayPipe } from '@shared/ui/pipes';
+import { NumPipe, SayPipe } from '@shared/ui/pipes';
 import { Message } from '@shared/utils/message';
 
 function formOf(s: Sustainability | null): SustainabilityForm {
@@ -45,7 +44,7 @@ function formOf(s: Sustainability | null): SustainabilityForm {
 /** The sustainability questionnaire of one product; the server computes the score and the badge. */
 @Component({
   selector: 'app-sustainability-form',
-  imports: [FormsModule, TranslatePipe, SayPipe, DecimalPipe],
+  imports: [FormsModule, TranslatePipe, SayPipe, NumPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './sustainability-form.html',
 })

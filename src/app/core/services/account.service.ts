@@ -3,7 +3,7 @@ import { Observable, tap } from 'rxjs';
 import { Api } from '../api/api';
 import { Session } from '../auth/session';
 import { Account, AccountFields, EmailChange, EmailPreferences, SessionAnswer } from '../models/account';
-import { OwnPlatformReview } from '../models/partner';
+import { OwnPlatformReview, Report } from '../models/partner';
 
 /** The user's identity, address, password, emails and review of MarocSphere (`/api/account/…`), and the links of the mails. */
 @Injectable({ providedIn: 'root' })
@@ -67,6 +67,11 @@ export class AccountService {
 
   saveEmailPreferences(preferences: EmailPreferences): Observable<EmailPreferences> {
     return this.api.put('/account/email-preferences', preferences);
+  }
+
+  /** Tells MarocSphere something is wrong; the answer comes later, as a notification. */
+  report(report: Report): Observable<Report> {
+    return this.api.post('/account/reports', report);
   }
 
   // ── My review of MarocSphere ──────────────────────────────────────────────

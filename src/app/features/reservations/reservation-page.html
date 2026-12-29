@@ -12,12 +12,19 @@
   </div>
 
   <!-- What to do now -->
-  @if (r.status === 'AWAITING_CONFIRMATION') {
+  @if (r.status === 'PENDING_PAYMENT') {
+    <p class="mt-5 rounded-xl border border-border bg-muted p-4 text-sm">{{ 'RESERVATION.PENDING_TEXT' | translate }}</p>
+  } @else if (r.status === 'EXPIRED' || (r.status === 'AWAITING_CONFIRMATION' && tooLate())) {
+    <p class="mt-5 rounded-xl border border-border bg-muted p-4 text-sm">{{ 'RESERVATION.EXPIRED_TEXT' | translate }}</p>
+  } @else if (r.status === 'AWAITING_CONFIRMATION') {
     <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4">
-      <p class="text-sm text-amber-900">{{ 'RESERVATION.ANSWER_BEFORE' | translate: { date: (r.confirmBy | when) } }}</p>
+      <p class="text-sm text-amber-900">
+        {{ 'RESERVATION.ANSWER_BEFORE' | translate: { date: (r.confirmBy | when) } }}
+        @if (r.confirmBy | left; as left) { <strong>{{ left }}</strong> }
+      </p>
       <div class="mt-3 flex flex-wrap gap-2">
-        <button type="button" class="btn-secondary" (click)="dialog.set('accept')">{{ 'RESERVATION.ACCEPT' | translate }}</button>
-        <button type="button" class="btn-ghost" (click)="dialog.set('reject')">{{ 'RESERVATION.REJECT' | translate }}</button>
+        <button type="button" class="btn-secondary" (click)="ask('accept')">{{ 'RESERVATION.ACCEPT' | translate }}</button>
+        <button type="button" class="btn-ghost" (click)="ask('reject')">{{ 'RESERVATION.REJECT' | translate }}</button>
       </div>
     </div>
   } @else if (r.status === 'CONFIRMED') {
@@ -25,13 +32,13 @@
       @if (ended()) {
         <p class="text-sm text-sky-900">{{ 'RESERVATION.AFTER_END' | translate }}</p>
         <div class="mt-3 flex flex-wrap gap-2">
-          <button type="button" class="btn-secondary" (click)="dialog.set('complete')">{{ 'RESERVATION.COMPLETE' | translate }}</button>
-          <button type="button" class="btn-ghost" (click)="dialog.set('no-show')">{{ 'RESERVATION.NO_SHOW' | translate }}</button>
+          <button type="button" class="btn-secondary" (click)="ask('complete')">{{ 'RESERVATION.COMPLETE' | translate }}</button>
+          <button type="button" class="btn-ghost" (click)="ask('no-show')">{{ 'RESERVATION.NO_SHOW' | translate }}</button>
         </div>
       } @else {
         <p class="text-sm text-sky-900">{{ 'RESERVATION.CONFIRMED_TEXT' | translate }}</p>
         <div class="mt-3">
-          <button type="button" class="btn-ghost" (click)="dialog.set('cancel')">{{ 'RESERVATION.CANCEL' | translate }}</button>
+          <button type="button" class="btn-ghost" (click)="ask('cancel')">{{ 'RESERVATION.CANCEL' | translate }}</button>
         </div>
       }
     </div>
@@ -90,12 +97,14 @@
         <p class="mt-3 text-sm font-semibold">{{ fullName(r.client.firstName, r.client.lastName) || ('COMMON.CLOSED_ACCOUNT' | translate) }}</p>
         @if (r.client.phone) {
           <a class="mt-1 block text-sm text-primary hover:underline" [href]="'tel:' + r.client.phone"><bdi dir="ltr">{{ r.client.phone }}</bdi></a>
-        } @else {
+        } @else if (r.status === 'AWAITING_CONFIRMATION' || r.status === 'PENDING_PAYMENT') {
           <p class="hint">{{ 'RESERVATION.PHONE_AFTER_CONFIRM' | translate }}</p>
         }
-        <button type="button" class="btn-ghost mt-4 w-full" [disabled]="writing()" (click)="write()">
-          <app-icon name="chat" [size]="16" /> {{ 'RESERVATION.WRITE' | translate }}
-        </button>
+        @if (fullName(r.client.firstName, r.client.lastName) && r.status !== 'PENDING_PAYMENT') {
+          <button type="button" class="btn-ghost mt-4 w-full" [disabled]="writing()" (click)="write()">
+            <app-icon name="chat" [size]="16" /> {{ 'RESERVATION.WRITE' | translate }}
+          </button>
+        }
       </section>
 
       <section class="card">
@@ -109,14 +118,14 @@
             <dt class="text-muted-foreground">{{ 'RESERVATION.AMOUNT' | translate }}</dt>
             <dd class="shrink-0 whitespace-nowrap font-semibold">{{ r.amount | mad }}</dd>
           </div>
-          @if (r.commissionPercent !== null) {
+          @if (share(); as s) {
             <div class="flex justify-between">
               <dt class="text-muted-foreground">{{ 'RESERVATION.COMMISSION' | translate: { percent: r.commissionPercent } }}</dt>
-              <dd>−{{ r.amount - net()! | mad }}</dd>
+              <dd>−{{ s.commission | mad }}</dd>
             </div>
             <div class="flex justify-between border-t border-border pt-2">
               <dt class="text-muted-foreground">{{ 'RESERVATION.NET' | translate }}</dt>
-              <dd class="shrink-0 whitespace-nowrap font-semibold">{{ net() | mad }}</dd>
+              <dd class="shrink-0 whitespace-nowrap font-semibold">{{ s.net | mad }}</dd>
             </div>
           }
           @if (r.refundAmount !== null) {
@@ -126,7 +135,7 @@
             </div>
           }
         </dl>
-        <p class="hint mt-3">{{ 'RESERVATION.MONEY_HINT' | translate }}</p>
+        @if (share()) { <p class="hint mt-3">{{ 'RESERVATION.MONEY_HINT' | translate }}</p> }
       </section>
     </div>
   </div>
@@ -139,8 +148,9 @@
       [needsReason]="dialogs[a].reason"
       [danger]="dialogs[a].danger"
       [busy]="busy()"
+      [error]="failure()"
       (confirm)="run(a, $event)"
-      (cancel)="dialog.set(null)"
+      (cancel)="ask(null)"
     />
   }
 } @else if (missing()) {

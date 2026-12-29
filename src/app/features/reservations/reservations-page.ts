@@ -5,7 +5,7 @@ import { Session } from '@core/auth/session';
 import { BOOKING_STATUSES, ProviderReservation } from '@core/models/partner';
 import { ProviderService } from '@core/services/provider.service';
 import { Pager } from '@shared/ui/pager';
-import { MadPipe, WhenPipe } from '@shared/ui/pipes';
+import { LeftPipe, MadPipe, WhenPipe } from '@shared/ui/pipes';
 import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
 import { fullName } from '@shared/utils/format';
@@ -15,7 +15,7 @@ import { bookingStatusClasses } from '@shared/utils/status-styles';
 /** The bookings of my workshops, experiences and private tour, with filters kept in the URL. */
 @Component({
   selector: 'app-reservations-page',
-  imports: [RouterLink, TranslatePipe, Pager, MadPipe, WhenPipe, StateView, StatusBadge],
+  imports: [RouterLink, TranslatePipe, Pager, LeftPipe, MadPipe, WhenPipe, StateView, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './reservations-page.html',
 })

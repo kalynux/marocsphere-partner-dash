@@ -58,6 +58,7 @@ export class OrderPage {
   protected readonly customParcel = signal(false);
   protected readonly parcelErrors = signal<Record<string, Message>>({});
   protected readonly noPickup = signal(false);
+  protected readonly cancelFailure = signal<Message>('');
   protected parcel = { weightGrams: null as number | null, lengthCm: null as number | null, widthCm: null as number | null, heightCm: null as number | null };
 
   protected country(code: string | null | undefined): string {
@@ -119,6 +120,7 @@ export class OrderPage {
     const o = this.o();
     if (!o || this.busy()) return;
     this.busy.set(true);
+    this.cancelFailure.set('');
     this.artisans.cancelOrder(o.id, reason).subscribe({
       next: (updated) => {
         this.busy.set(false);
@@ -128,9 +130,14 @@ export class OrderPage {
       },
       error: (e: unknown) => {
         this.busy.set(false);
-        this.cancelling.set(false);
-        this.toasts.error(errorKey(e, { ORDER_INVALID_STATUS: 'ORDER.ERROR_STATUS' }));
-        this.res.reload();
+        const { code } = ApiError.from(e);
+        // Worth another try: the window stays, with the reason typed.
+        if (code !== 'ORDER_INVALID_STATUS' && code !== 'NOT_FOUND') this.cancelFailure.set(errorKey(e));
+        else {
+          this.cancelling.set(false);
+          this.toasts.error(errorKey(e, { ORDER_INVALID_STATUS: 'ORDER.ERROR_STATUS' }));
+        }
+        if (code === 'ORDER_INVALID_STATUS' || code === 'NOT_FOUND' || code === 'CONFLICT') this.res.reload();
       },
     });
   }

@@ -2,7 +2,7 @@
   <div class="card mb-6 flex flex-wrap items-center gap-6 border-secondary/30 bg-emerald-50/50">
     <div>
       <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.SCORE' | translate }}</p>
-      <p class="text-3xl font-bold text-secondary">{{ r.computed.score | number: '1.0-1' }}<span class="text-base text-muted-foreground">/100</span></p>
+      <p class="text-3xl font-bold text-secondary">{{ r.computed.score | num: 1 }}<span class="text-base text-muted-foreground">/100</span></p>
     </div>
     <div>
       <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.BADGE' | translate }}</p>
@@ -10,11 +10,11 @@
     </div>
     <div>
       <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.CARBON' | translate }}</p>
-      <p class="text-lg font-semibold">{{ r.computed.carbonFootprintKg | number: '1.0-1' }} kg CO₂</p>
+      <p class="text-lg font-semibold">{{ r.computed.carbonFootprintKg | num: 1 }} kg CO₂</p>
     </div>
     <div>
       <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.WATER' | translate }}</p>
-      <p class="text-lg font-semibold">{{ r.computed.waterUsageLiters | number: '1.0-0' }} L</p>
+      <p class="text-lg font-semibold">{{ r.computed.waterUsageLiters | num }} L</p>
     </div>
   </div>
 } @else {
@@ -27,7 +27,8 @@
     <div class="grid gap-4 sm:grid-cols-3">
       <div>
         <label class="label" for="main">{{ 'SUSTAINABILITY.MAIN_MATERIAL' | translate }}</label>
-        <input id="main" name="main" class="input" maxlength="120" [(ngModel)]="form.materials.mainMaterial" />
+        <input id="main" name="main" class="input" maxlength="80" [(ngModel)]="form.materials.mainMaterial" />
+        @if (err('materials.mainMaterial')) { <p class="field-error">{{ err('materials.mainMaterial') | say }}</p> }
       </div>
       <div>
         <label class="label" for="raw">{{ 'SUSTAINABILITY.RAW_SOURCE' | translate }}</label>
@@ -88,6 +89,7 @@
         <label class="label" for="water">{{ 'SUSTAINABILITY.WATER_USED' | translate }}</label>
         <input id="water" name="water" type="number" min="0" max="1000000" class="input" [(ngModel)]="form.production.waterUsageLiters" />
         <p class="hint">{{ 'SUSTAINABILITY.WATER_HINT' | translate }}</p>
+        @if (err('production.waterUsageLiters')) { <p class="field-error">{{ err('production.waterUsageLiters') | say }}</p> }
       </div>
       <div>
         <label class="label" for="waste">{{ 'SUSTAINABILITY.WASTE_PERCENT' | translate }}</label>

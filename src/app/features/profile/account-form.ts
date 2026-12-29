@@ -31,6 +31,7 @@ import { Message } from '@shared/utils/message';
         <div>
           <label class="label" for="phone">{{ 'ACCOUNT.PHONE' | translate }}</label>
           <input id="phone" name="phone" type="tel" class="input" maxlength="30" autocomplete="tel" [(ngModel)]="form.phone" />
+          <p class="hint">{{ 'ACCOUNT.PHONE_HINT' | translate }}</p>
           @if (err('phone')) { <p class="field-error">{{ err('phone') | say }}</p> }
         </div>
         <div>

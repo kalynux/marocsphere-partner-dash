@@ -5,7 +5,8 @@
     "LANGUAGE_HINT": "La langue des messages que MarocSphere vous envoie.",
     "LAST_NAME": "Nom",
     "NATIONALITY": "Nationalité",
-    "PHONE": "Téléphone"
+    "PHONE": "Téléphone",
+    "PHONE_HINT": "Un client le voit une fois sa réservation confirmée."
   },
   "ADDRESS": {
     "CITY": "Ville",
@@ -107,6 +108,7 @@
   "COMMON": {
     "AMOUNT_INVALID": "Indiquez un montant en dirhams, par exemple 450 ou 450,50.",
     "BACK": "Retour",
+    "CLOSE": "Fermer",
     "CLOSED_ACCOUNT": "Compte fermé",
     "DELETE": "Supprimer",
     "LOADING": "Chargement…",
@@ -278,8 +280,10 @@
     "TITLE": "Espace partenaires"
   },
   "MESSAGES": {
+    "CLIENT_CLOSED": "Ce client a fermé son compte : vous ne pouvez plus lui écrire.",
     "EMPTY": "Aucune conversation. Les clients peuvent vous écrire depuis votre page ; vous pouvez écrire à un client depuis sa réservation.",
     "ERROR_NOT_ALLOWED": "Vous pouvez écrire en premier seulement à un client qui vous a réservé ou commandé.",
+    "NOT_FOUND": "Cette conversation est introuvable.",
     "NO_MESSAGE": "Pas encore de message",
     "PICK": "Choisissez une conversation.",
     "SUBTITLE": "Vos échanges avec les clients.",
@@ -461,6 +465,7 @@
   "OVERVIEW": {
     "ANSWER_BY": "Avant le {{date}}",
     "AVAILABLE": "Prochain virement",
+    "ERROR": "Une partie de cette page n’a pas pu être chargée.",
     "HELD": "+ {{amount}} en attente",
     "HELLO": "Bonjour {{name}}",
     "NOTHING_TO_ANSWER": "Aucune réservation en attente de votre réponse.",
@@ -477,6 +482,7 @@
     "SUBTITLE": "Ce qui vous attend aujourd’hui.",
     "TO_ANSWER": "À confirmer",
     "TO_ANSWER_TITLE": "Réservations à confirmer",
+    "TO_CLOSE": "Terminée : a-t-elle eu lieu ?",
     "TO_SHIP": "À expédier",
     "TO_SHIP_TITLE": "Commandes à expédier",
     "UPCOMING_COUNT": "Séances confirmées",
@@ -652,7 +658,7 @@
   },
   "RESERVATION": {
     "ACCEPT": "Accepter",
-    "ACCEPT_TEXT": "Le client est débité et reçoit la confirmation, avec l’adresse complète pour un atelier.",
+    "ACCEPT_TEXT": "Le client est débité et reçoit la confirmation, avec le numéro de téléphone de votre compte et, pour un atelier, l’adresse complète.",
     "ACCEPT_TITLE": "Accepter cette réservation ?",
     "AFTER_END": "La séance est passée. A-t-elle eu lieu ? Sans réponse, elle sera marquée terminée 48 h après.",
     "AMOUNT": "Payé par le client",
@@ -679,6 +685,7 @@
     "DONE_REJECT": "Réservation refusée, rien n’a été débité",
     "END": "Fin",
     "ERROR_STATUS": "Cette réservation a changé entre-temps (ou le délai est passé). La page est rechargée.",
+    "EXPIRED_TEXT": "Cette réservation a expiré : elle n’a pas été payée, ou n’a pas eu de réponse à temps. Le client n’est pas débité.",
     "LENGTH": "Durée",
     "MONEY": "Montants",
     "MONEY_HINT": "Votre part vous est versée après la séance, une fois le délai de réclamation passé.",
@@ -688,6 +695,7 @@
     "NO_SHOW_TEXT": "Le client n'est pas remboursé.",
     "NO_SHOW_TITLE": "Le client n'est pas venu ?",
     "PARTICIPANTS": "Participants",
+    "PENDING_TEXT": "Le client n’a pas encore payé. Rien à faire : sans paiement, la réservation expire toute seule.",
     "PHONE_AFTER_CONFIRM": "Le téléphone du client apparaît une fois la réservation confirmée.",
     "REFUNDED": "Remboursé",
     "REJECT": "Refuser",
@@ -722,6 +730,7 @@
   },
   "REVIEWS": {
     "EMPTY": "Aucun avis pour le moment. Les clients peuvent vous noter après une séance ou une livraison.",
+    "FORMER_CLIENT": "Un ancien client",
     "RATING": "{{rating}} sur 5",
     "SORT_NEWEST": "Les plus récents",
     "SORT_RATING_ASC": "Les moins bien notés",
@@ -757,6 +766,8 @@
   },
   "SUPPORT": {
     "CLOSED": "Cette demande est close.",
+    "CLOSED_DRAFT": "L’équipe a clos cette demande avant votre message. Votre texte est gardé : ouvrez une nouvelle demande pour l’envoyer.",
+    "CLOSED_TEXT": "L’équipe a clos cette demande. Encore une question ? Ouvrez-en une nouvelle.",
     "EMPTY": "Posez votre question : l'équipe MarocSphere vous répond ici.",
     "NEW": "Nouvelle demande",
     "SUBTITLE": "Une question sur une réservation, une commande, un virement ? Écrivez à l'équipe.",
@@ -963,5 +974,34 @@
     "WINDOW_ORDER": "la fin doit venir après le début.",
     "WINDOW_OVERLAPS": "chevauche un autre créneau du même jour.",
     "WINDOW_SHORT": "plus court qu’une séance ({{min}} min)."
+  },
+  "REPORT": {
+    "ACTION": "Signaler",
+    "CONVERSATION_READ": "Pour comprendre, l’équipe pourra lire toute la conversation.",
+    "ERROR_ALREADY_OPEN": "Vous l’avez déjà signalé : nous sommes en train de regarder.",
+    "ERROR_CONFLICT": "L’envoi n’est pas passé. Réessayez.",
+    "ERROR_GONE": "Ce contenu n’est plus en ligne.",
+    "ERROR_LIMIT_REACHED": "Nous sommes déjà en train de regarder.",
+    "ERROR_NOT_ALLOWED": "Vous ne pouvez pas signaler ce qui est à vous.",
+    "ERROR_TOO_MANY": "Trop de signalements en peu de temps. Votre texte est gardé : réessayez dans {{wait}}.",
+    "NOTE": "Précisions (facultatif)",
+    "NOTE_REQUIRED": "Expliquez ce qui ne va pas",
+    "REASON": {
+      "COUNTERFEIT": "C’est une contrefaçon, ou la copie du travail d’un autre",
+      "FALSE_INFORMATION": "Ce qui est dit est faux ou trompeur",
+      "OFFENSIVE": "Insultes, haine ou harcèlement",
+      "OTHER": "Autre chose",
+      "PAYMENT_OUTSIDE": "On me demande de payer ou d’être payé hors de MarocSphere",
+      "SCAM": "C’est une arnaque",
+      "SEXUAL_OR_VIOLENT": "Contenu sexuel ou violent",
+      "SPAM": "Publicité ou spam"
+    },
+    "REASON_LABEL": "Que se passe-t-il ?",
+    "SEND": "Envoyer",
+    "SENDING": "Envoi…",
+    "SENT": "Merci, nous allons regarder et vous répondre dans vos notifications.",
+    "TEXT": "Dites-nous ce qui ne va pas. L’équipe MarocSphere regarde, et la personne ne saura pas que c’est vous.",
+    "TITLE_MESSAGE": "Signaler ce message",
+    "TITLE_REVIEW": "Signaler cet avis"
   }
 }

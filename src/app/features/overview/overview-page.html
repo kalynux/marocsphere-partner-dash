@@ -13,6 +13,10 @@
   </div>
 }
 
+@if (failed()) {
+  <div class="mt-5"><app-state kind="error" message="OVERVIEW.ERROR" (retry)="retry()" /></div>
+}
+
 <!-- Figures -->
 <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
   <a routerLink="/reservations" [queryParams]="{ status: 'AWAITING_CONFIRMATION' }" class="card hover:border-primary">
@@ -40,7 +44,7 @@
   <a routerLink="/reviews" class="card hover:border-primary">
     <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'OVERVIEW.RATING' | translate }}</p>
     @if (rating(); as r) {
-      <p class="mt-2 text-3xl font-bold">{{ r.count ? r.average : '–' }}</p>
+      <p class="mt-2 text-3xl font-bold">{{ r.count ? (r.average | num: 1) : '–' }}</p>
       <p class="mt-1 text-xs text-muted-foreground">{{ 'OVERVIEW.REVIEW_COUNT' | translate: { count: r.count } }}</p>
     } @else {
       <p class="mt-2 text-3xl font-bold">–</p>
@@ -63,7 +67,7 @@
               <a [routerLink]="['/reservations', r.id]" class="flex items-center gap-3 py-3 hover:text-primary">
                 <div class="min-w-0 flex-1">
                   <p class="truncate text-sm font-semibold">{{ r.title }}</p>
-                  <p class="text-xs text-muted-foreground">{{ r.startAt | when: r.timezone }} · {{ fullName(r.client.firstName, r.client.lastName) }}</p>
+                  <p class="text-xs text-muted-foreground">{{ r.startAt | when: r.timezone }} · {{ fullName(r.client.firstName, r.client.lastName) || ('COMMON.CLOSED_ACCOUNT' | translate) }}</p>
                 </div>
                 @if (r.confirmBy) {
                   <span class="text-xs font-medium text-amber-700">{{ 'OVERVIEW.ANSWER_BY' | translate: { date: (r.confirmBy | when) } }}</span>
@@ -125,7 +129,11 @@
                   <p class="truncate text-sm font-semibold">{{ r.title }}</p>
                   <p class="text-xs text-muted-foreground">{{ r.startAt | when: r.timezone }} · {{ 'RESERVATIONS.PEOPLE' | translate: { count: r.participants } }}</p>
                 </div>
-                <app-badge [tone]="statusClasses(r.status)">{{ 'BOOKING_STATUS.' + r.status | translate }}</app-badge>
+                @if (over(r)) {
+                  <span class="text-xs font-medium text-amber-700">{{ 'OVERVIEW.TO_CLOSE' | translate }}</span>
+                } @else {
+                  <app-badge [tone]="statusClasses(r.status)">{{ 'BOOKING_STATUS.' + r.status | translate }}</app-badge>
+                }
               </a>
             </li>
           }

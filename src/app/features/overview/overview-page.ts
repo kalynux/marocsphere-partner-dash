@@ -4,11 +4,13 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { Session } from '@core/auth/session';
+import { ProviderReservation } from '@core/models/partner';
 import { ArtisanService } from '@core/services/artisan.service';
 import { GuideService } from '@core/services/guide.service';
 import { ProviderService } from '@core/services/provider.service';
 import { Icon } from '@shared/ui/icon';
-import { MadPipe, WhenPipe } from '@shared/ui/pipes';
+import { MadPipe, NumPipe, WhenPipe } from '@shared/ui/pipes';
+import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
 import { valueOf } from '@shared/utils/resource';
 import { bookingStatusClasses } from '@shared/utils/status-styles';
@@ -20,7 +22,7 @@ import { fullName } from '@shared/utils/format';
  */
 @Component({
   selector: 'app-overview-page',
-  imports: [RouterLink, TranslatePipe, Icon, MadPipe, WhenPipe, StatusBadge],
+  imports: [RouterLink, TranslatePipe, Icon, MadPipe, NumPipe, WhenPipe, StateView, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './overview-page.html',
 })
@@ -55,6 +57,9 @@ export class OverviewPage {
     stream: ({ params }) => (params ? this.guides.me() : of(null)),
   });
 
+  private readonly all = [this.toAnswerRes, this.upcomingRes, this.summaryRes, this.accountRes, this.toShipRes, this.artisanRes, this.guideRes];
+  /** Something could not be read: said once, with one retry for all that failed. */
+  protected readonly failed = computed(() => this.all.some((r) => r.error()));
   protected readonly toAnswer = computed(() => valueOf(this.toAnswerRes));
   protected readonly upcoming = computed(() => valueOf(this.upcomingRes));
   protected readonly toShip = computed(() => valueOf(this.toShipRes) ?? null);
@@ -65,6 +70,15 @@ export class OverviewPage {
     const p = this.artisan() ?? this.guide();
     return p ? { average: p.ratingAverage, count: p.ratingCount } : null;
   });
+
+  protected retry(): void {
+    for (const r of this.all) if (r.error()) r.reload();
+  }
+
+  /** Confirmed and over: I still have to say whether it took place. */
+  protected over(r: ProviderReservation): boolean {
+    return new Date(r.endAt).getTime() <= Date.now();
+  }
 
   /** Things to set up before partners can work: shown at the top until done. */
   protected readonly setup = computed(() => {

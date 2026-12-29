@@ -162,7 +162,7 @@
   </div>
 
   @if (cancelling()) {
-    <app-reason-dialog title="ORDER.CANCEL_TITLE" text="ORDER.CANCEL_TEXT" action="ORDER.CANCEL" [needsReason]="true" [danger]="true" [busy]="busy()" (confirm)="cancel($event)" (cancel)="cancelling.set(false)" />
+    <app-reason-dialog title="ORDER.CANCEL_TITLE" text="ORDER.CANCEL_TEXT" action="ORDER.CANCEL" [needsReason]="true" [danger]="true" [busy]="busy()" [error]="cancelFailure()" (confirm)="cancel($event)" (cancel)="cancelling.set(false); cancelFailure.set('')" />
   }
 } @else if (missing()) {
   <app-state kind="empty" message="ORDER.NOT_FOUND" />

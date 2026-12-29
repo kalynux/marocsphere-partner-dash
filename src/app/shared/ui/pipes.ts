@@ -20,6 +20,14 @@ export class MadPipe extends LocalePipe implements PipeTransform {
   }
 }
 
+/** A number with at most `digits` decimals: `{{ 1234.56 | num: 1 }}` → `1 234,6`. */
+@Pipe({ name: 'num', pure: false })
+export class NumPipe extends LocalePipe implements PipeTransform {
+  transform(value: number | null | undefined, digits = 0): string {
+    return value === null || value === undefined ? '' : new Intl.NumberFormat(this.locale, { maximumFractionDigits: digits }).format(value);
+  }
+}
+
 /** A date and time in Morocco: `{{ r.startAt | when }}`. */
 @Pipe({ name: 'when', pure: false })
 export class WhenPipe extends LocalePipe implements PipeTransform {

@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BADGES } from '@core/models/partner';
 import { ArtisanService } from '@core/services/artisan.service';
+import { NumPipe } from '@shared/ui/pipes';
 import { StateView } from '@shared/ui/state';
 import { valueOf } from '@shared/utils/resource';
 
 /** My sustainability totals over every assessed product, drafts included (computed on each call). */
 @Component({
   selector: 'app-sustainability-page',
-  imports: [RouterLink, TranslatePipe, DecimalPipe, StateView],
+  imports: [RouterLink, TranslatePipe, NumPipe, StateView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="page-title">{{ 'SUSTAINABILITY.PAGE_TITLE' | translate }}</h1>
@@ -27,7 +27,7 @@ import { valueOf } from '@shared/utils/resource';
         <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div class="card">
             <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.AVERAGE' | translate }}</p>
-            <p class="mt-2 text-3xl font-bold text-secondary">{{ d.summary.averageScore | number: '1.0-1' }}<span class="text-base text-muted-foreground">/100</span></p>
+            <p class="mt-2 text-3xl font-bold text-secondary">{{ d.summary.averageScore | num: 1 }}<span class="text-base text-muted-foreground">/100</span></p>
             <p class="mt-1 text-sm">{{ 'BADGE.' + d.summary.overallBadge | translate }}</p>
           </div>
           <div class="card">
@@ -37,12 +37,12 @@ import { valueOf } from '@shared/utils/resource';
           </div>
           <div class="card">
             <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.CARBON_SAVED' | translate }}</p>
-            <p class="mt-2 text-3xl font-bold">{{ d.summary.totalCarbonSavedKg | number: '1.0-1' }} <span class="text-base">kg</span></p>
-            <p class="mt-1 text-sm">{{ 'SUSTAINABILITY.AVG_CO2' | translate: { kg: (d.summary.avgCo2PerProduct | number: '1.0-1') } }}</p>
+            <p class="mt-2 text-3xl font-bold">{{ d.summary.totalCarbonSavedKg | num: 1 }} <span class="text-base">kg</span></p>
+            <p class="mt-1 text-sm">{{ 'SUSTAINABILITY.AVG_CO2' | translate: { kg: (d.summary.avgCo2PerProduct | num: 1) } }}</p>
           </div>
           <div class="card">
             <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{{ 'SUSTAINABILITY.WATER_SAVED' | translate }}</p>
-            <p class="mt-2 text-3xl font-bold">{{ d.summary.totalWaterSavedLiters | number: '1.0-0' }} <span class="text-base">L</span></p>
+            <p class="mt-2 text-3xl font-bold">{{ d.summary.totalWaterSavedLiters | num }} <span class="text-base">L</span></p>
           </div>
         </div>
 
@@ -52,7 +52,7 @@ import { valueOf } from '@shared/utils/resource';
             <dl class="mt-4 space-y-3 text-sm">
               @for (row of practices(); track row.key) {
                 <div>
-                  <div class="flex justify-between"><dt>{{ row.key | translate }}</dt><dd class="font-semibold">{{ row.value }} %</dd></div>
+                  <div class="flex justify-between"><dt>{{ row.key | translate }}</dt><dd class="font-semibold">{{ row.value | num }} %</dd></div>
                   <div class="mt-1 h-2 rounded-full bg-muted"><div class="h-2 rounded-full bg-secondary" [style.width.%]="row.value"></div></div>
                 </div>
               }

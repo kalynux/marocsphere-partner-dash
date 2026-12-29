@@ -3,11 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ChatThread } from '../utils/chat-thread';
 import { SayPipe, WhenPipe } from './pipes';
+import { ReportDialog } from './report-dialog';
 
 /** One conversation's messages and the box to write in. Sticks to the bottom as messages arrive. */
 @Component({
   selector: 'app-chat-view',
-  imports: [FormsModule, TranslatePipe, SayPipe, WhenPipe],
+  imports: [FormsModule, TranslatePipe, ReportDialog, SayPipe, WhenPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div #scroller class="flex-1 space-y-3 overflow-y-auto p-4">
@@ -24,17 +25,25 @@ import { SayPipe, WhenPipe } from './pipes';
               <p class="text-xs font-semibold opacity-80">{{ m.senderName || (m.senderRole === 'SUPPORT' ? ('CHAT.SUPPORT_NAME' | translate) : ('COMMON.CLOSED_ACCOUNT' | translate)) }}</p>
             }
             <p class="whitespace-pre-line break-words">{{ m.body }}</p>
-            <p class="mt-1 text-[11px] opacity-70">{{ m.createdAt | when }}</p>
+            <p class="mt-1 flex justify-between gap-3 text-[11px]">
+              <span class="opacity-70">{{ m.createdAt | when }}</span>
+              @if (reportable() && !m.mine) {
+                <button type="button" class="opacity-70 underline hover:opacity-100" (click)="reporting.set(m.id)">{{ 'REPORT.ACTION' | translate }}</button>
+              }
+            </p>
           </div>
         </div>
       } @empty {
-        @if (!thread().loading()) {
+        @if (!thread().loading() && !thread().unread()) {
           <p class="py-8 text-center text-sm text-muted-foreground">{{ empty() | translate }}</p>
         }
       }
     </div>
     @if (thread().error()) {
-      <p class="px-4 text-sm text-destructive" role="alert">{{ thread().error() | say }}</p>
+      <p class="px-4 pb-2 text-sm text-destructive" role="alert">
+        {{ thread().error() | say }}
+        @if (thread().unread()) { <button type="button" class="font-semibold underline" (click)="thread().retry()">{{ 'COMMON.RETRY' | translate }}</button> }
+      </p>
     }
     @if (closed()) {
       <p class="border-t border-border p-4 text-center text-sm text-muted-foreground">{{ closed() | translate }}</p>
@@ -46,12 +55,16 @@ import { SayPipe, WhenPipe } from './pipes';
           rows="1"
           maxlength="4000"
           [placeholder]="'CHAT.PLACEHOLDER' | translate"
-          [ngModel]="text()"
-          (ngModelChange)="text.set($event)"
+          [attr.aria-label]="'CHAT.PLACEHOLDER' | translate"
+          [ngModel]="thread().draft()"
+          (ngModelChange)="thread().draft.set($event)"
           (keydown.enter)="enter($any($event))"
         ></textarea>
-        <button type="submit" class="btn-primary" [disabled]="thread().sending() || !text().trim()">{{ 'CHAT.SEND' | translate }}</button>
+        <button type="submit" class="btn-primary" [disabled]="thread().sending() || !thread().draft().trim()">{{ 'CHAT.SEND' | translate }}</button>
       </form>
+    }
+    @if (reporting(); as id) {
+      <app-report-dialog itemType="MESSAGE" [itemId]="id" (closed)="reporting.set(null)" />
     }
   `,
   host: { class: 'flex min-h-0 flex-1 flex-col' },
@@ -61,8 +74,10 @@ export class ChatView implements AfterViewChecked {
   /** The text shown instead of the box when nobody can write any more. */
   readonly closed = input('');
   readonly empty = input('CHAT.EMPTY');
+  /** Whether a message received may be reported: not in the chat with support. */
+  readonly reportable = input(false);
 
-  protected readonly text = signal('');
+  protected readonly reporting = signal<string | null>(null);
   private readonly scroller = viewChild<ElementRef<HTMLElement>>('scroller');
   private lastCount = 0;
 
@@ -85,7 +100,7 @@ export class ChatView implements AfterViewChecked {
     this.send();
   }
 
-  protected async send(): Promise<void> {
-    if (await this.thread().send(this.text())) this.text.set('');
+  protected send(): void {
+    this.thread().send();
   }
 }

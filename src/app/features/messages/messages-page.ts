@@ -1,13 +1,18 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ApiError } from '@core/api/api-error';
 import { Conversation } from '@core/models/partner';
 import { ProviderService } from '@core/services/provider.service';
 import { ChatView } from '@shared/ui/chat-view';
 import { Icon } from '@shared/ui/icon';
+import { Pager } from '@shared/ui/pager';
 import { WhenPipe } from '@shared/ui/pipes';
 import { StateView } from '@shared/ui/state';
+import { Toasts } from '@shared/ui/toast';
 import { ChatThread } from '@shared/utils/chat-thread';
+import { errorKey } from '@shared/utils/errors';
+import { Message } from '@shared/utils/message';
 import { PagedList } from '@shared/utils/paged-list';
 
 const POLL_MS = 10_000;
@@ -18,7 +23,7 @@ const POLL_MS = 10_000;
  */
 @Component({
   selector: 'app-messages-page',
-  imports: [TranslatePipe, ChatView, Icon, WhenPipe, StateView],
+  imports: [TranslatePipe, ChatView, Icon, Pager, WhenPipe, StateView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="page-title">{{ 'MESSAGES.TITLE' | translate }}</h1>
@@ -56,6 +61,7 @@ const POLL_MS = 10_000;
               </li>
             }
           </ul>
+          <div class="px-3 pb-3"><app-pager [meta]="list.meta()" (go)="list.load($event)" /></div>
         }
       </aside>
 
@@ -67,7 +73,11 @@ const POLL_MS = 10_000;
             </button>
             <p class="font-semibold">{{ c.with.name || ('COMMON.CLOSED_ACCOUNT' | translate) }}</p>
           </header>
-          <app-chat-view [thread]="thread" />
+          <app-chat-view [thread]="thread" [reportable]="true" [closed]="clientGone() ? 'MESSAGES.CLIENT_CLOSED' : ''" />
+        } @else if (openId() && failure()) {
+          <div class="m-auto p-4"><app-state kind="error" [message]="failure()" (retry)="show(openId())" /></div>
+        } @else if (openId()) {
+          <div class="m-auto"><app-state kind="loading" /></div>
         } @else {
           <p class="m-auto p-6 text-sm text-muted-foreground">{{ 'MESSAGES.PICK' | translate }}</p>
         }
@@ -78,6 +88,7 @@ const POLL_MS = 10_000;
 export class MessagesPage implements OnInit {
   private readonly provider = inject(ProviderService);
   private readonly router = inject(Router);
+  private readonly toasts = inject(Toasts);
 
   readonly conversation = input<string>();
 
@@ -89,6 +100,10 @@ export class MessagesPage implements OnInit {
     const id = this.openId();
     return this.list.items().find((c) => c.id === id) ?? (this.fetched()?.id === id ? this.fetched() : null);
   });
+  /** Why the open conversation, when it is not in the list, could not be read. */
+  protected readonly failure = signal<Message>('');
+  /** Their account is closed: nobody reads an answer any more. */
+  protected readonly clientGone = computed(() => this.open()?.with.name === null || this.thread.refusal() === 'ACCOUNT_CLOSED');
   protected readonly thread = new ChatThread(
     (id, q) => this.provider.messages(id, q),
     (id, body) => this.provider.send(id, body),
@@ -97,12 +112,12 @@ export class MessagesPage implements OnInit {
   constructor() {
     effect(() => {
       const id = this.conversation() ?? null;
-      if (id !== this.openId()) this.show(id);
+      untracked(() => id !== this.openId() && this.show(id));
     });
     const timer = setInterval(() => {
       if (document.visibilityState !== 'visible') return;
       this.thread.poll();
-      this.list.reload();
+      this.list.refresh();
     }, POLL_MS);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
@@ -115,17 +130,26 @@ export class MessagesPage implements OnInit {
     void this.router.navigate([], { queryParams: { conversation: id }, replaceUrl: true });
   }
 
-  private show(id: string | null): void {
+  protected show(id: string | null): void {
     this.openId.set(id);
+    this.failure.set('');
     if (!id) {
       this.thread.close();
       return;
     }
     this.thread.open(id);
     if (!this.list.items().some((c) => c.id === id)) {
-      this.provider.conversation(id).subscribe({ next: (c) => this.fetched.set(c), error: () => undefined });
+      this.provider.conversation(id).subscribe({
+        next: (c) => this.fetched.set(c),
+        error: (e: unknown) => {
+          if (id !== this.openId()) return;
+          if (ApiError.from(e).status !== 404) return this.failure.set(errorKey(e));
+          this.toasts.error('MESSAGES.NOT_FOUND');
+          this.select(null);
+        },
+      });
     }
     // Reading marks it read: show the new count.
-    setTimeout(() => this.list.reload(), 1000);
+    setTimeout(() => this.list.refresh(), 1000);
   }
 }

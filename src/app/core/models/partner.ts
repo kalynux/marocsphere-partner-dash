@@ -452,6 +452,17 @@ export interface ProviderReview {
   updatedAt: string;
 }
 
+/** What a report may say of a review or a message received. `OTHER` needs a note. */
+export const REPORT_REASONS = ['SCAM', 'FALSE_INFORMATION', 'COUNTERFEIT', 'OFFENSIVE', 'SEXUAL_OR_VIOLENT', 'PAYMENT_OUTSIDE', 'SPAM', 'OTHER'] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
+
+export interface Report {
+  itemType: 'REVIEW' | 'MESSAGE';
+  itemId: string;
+  reason: ReportReason;
+  note: string | null;
+}
+
 export interface OwnPlatformReview {
   id: string;
   rating: number;

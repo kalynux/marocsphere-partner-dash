@@ -7,6 +7,7 @@ import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey } from '@shared/utils/errors';
+import { ApiError } from '@core/api/api-error';
 
 /** My review of MarocSphere: shown on the public site once the team approves it. */
 @Component({
@@ -104,6 +105,8 @@ export class PlatformReviewForm implements OnInit {
       },
       error: (e: unknown) => {
         this.saving.set(false);
+        // Deleted already, in another tab.
+        if (ApiError.from(e).status === 404) return this.apply(null);
         this.toasts.error(errorKey(e));
       },
     });

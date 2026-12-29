@@ -43,6 +43,20 @@ export class PagedList<T> {
     this.load(this.meta()?.page ?? 1);
   }
 
+  /** The same page again without a sign of it, for a list read on a timer: a failure leaves what is shown. */
+  refresh(): void {
+    if (this.loading()) return;
+    if (this.error()) return this.reload();
+    this.running?.unsubscribe();
+    this.running = this.fetch({ ...this.query(), page: this.meta()?.page ?? 1, limit: this.limit }).subscribe({
+      next: (p) => {
+        this.items.set(p.items);
+        this.meta.set(p.meta);
+      },
+      error: () => undefined,
+    });
+  }
+
   /** Puts a changed item in place without reloading. */
   replace(item: T, same: (a: T, b: T) => boolean): void {
     this.items.update((list) => list.map((x) => (same(x, item) ? item : x)));

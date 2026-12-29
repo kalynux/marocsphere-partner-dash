@@ -5,13 +5,14 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { ProviderReservation } from '@core/models/partner';
 import { ProviderService } from '@core/services/provider.service';
 import { Icon } from '@shared/ui/icon';
-import { MadPipe, WhenPipe } from '@shared/ui/pipes';
+import { LeftPipe, MadPipe, WhenPipe } from '@shared/ui/pipes';
 import { ReasonDialog } from '@shared/ui/reason-dialog';
 import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey } from '@shared/utils/errors';
 import { fullName } from '@shared/utils/format';
+import { Message } from '@shared/utils/message';
 import { valueOf } from '@shared/utils/resource';
 import { bookingStatusClasses } from '@shared/utils/status-styles';
 import { ApiError } from '@core/api/api-error';
@@ -29,7 +30,7 @@ const DIALOGS: Record<Action, { title: string; text: string; button: string; rea
 
 @Component({
   selector: 'app-reservation-page',
-  imports: [RouterLink, TranslatePipe, Icon, MadPipe, WhenPipe, ReasonDialog, StateView, StatusBadge],
+  imports: [RouterLink, TranslatePipe, Icon, LeftPipe, MadPipe, WhenPipe, ReasonDialog, StateView, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './reservation-page.html',
 })
@@ -58,6 +59,7 @@ export class ReservationPage {
   protected readonly dialog = signal<Action | null>(null);
   protected readonly dialogs = DIALOGS;
   protected readonly busy = signal(false);
+  protected readonly failure = signal<Message>('');
   protected readonly writing = signal(false);
 
   /** Before the end, a confirmed booking can be cancelled; after it, marked done or no-show. */
@@ -65,18 +67,32 @@ export class ReservationPage {
     const r = this.r();
     return !!r && new Date(r.endAt).getTime() <= Date.now();
   });
-  /** What I am paid for it: the amount less the commission recorded at booking. */
-  protected readonly net = computed(() => {
-    const r = this.r();
-    if (!r) return null;
-    const percent = r.commissionPercent ?? 0;
-    return r.amount - Math.round((r.amount * percent) / 100);
+  /** The time to answer has passed: the API expires it within minutes. */
+  protected readonly tooLate = computed(() => {
+    const by = this.r()?.confirmBy;
+    return !!by && new Date(by).getTime() <= Date.now();
   });
+  /** What I am paid for it: what the client is not given back, less the commission recorded at booking. Null when nothing is due. */
+  protected readonly share = computed(() => {
+    const r = this.r();
+    if (!r || r.commissionPercent === null || r.status === 'REJECTED' || r.status === 'EXPIRED') return null;
+    if (r.status === 'CANCELLED' && r.refundAmount === null) return null;
+    const kept = r.amount - (r.refundAmount ?? 0);
+    if (kept <= 0) return null;
+    const commission = Math.round((kept * r.commissionPercent) / 100);
+    return { commission, net: kept - commission };
+  });
+
+  protected ask(action: Action | null): void {
+    this.failure.set('');
+    this.dialog.set(action);
+  }
 
   protected run(action: Action, reason: string): void {
     const r = this.r();
     if (!r || this.busy()) return;
     this.busy.set(true);
+    this.failure.set('');
     this.provider.act(r.id, action, DIALOGS[action].reason ? reason : undefined).subscribe({
       next: (updated) => {
         this.changed.set(updated);
@@ -86,10 +102,17 @@ export class ReservationPage {
       },
       error: (e: unknown) => {
         this.busy.set(false);
-        this.dialog.set(null);
-        this.toasts.error(errorKey(e, { BOOKING_INVALID_STATUS: 'RESERVATION.ERROR_STATUS' }));
-        this.res.reload();
-        this.changed.set(null);
+        const { code } = ApiError.from(e);
+        // Worth another try: the window stays, with the reason typed.
+        if (code !== 'BOOKING_INVALID_STATUS' && code !== 'NOT_FOUND') this.failure.set(errorKey(e));
+        else {
+          this.dialog.set(null);
+          this.toasts.error(errorKey(e, { BOOKING_INVALID_STATUS: 'RESERVATION.ERROR_STATUS' }));
+        }
+        if (code === 'BOOKING_INVALID_STATUS' || code === 'NOT_FOUND' || code === 'CONFLICT') {
+          this.res.reload();
+          this.changed.set(null);
+        }
       },
     });
   }
