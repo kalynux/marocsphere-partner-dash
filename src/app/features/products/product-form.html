@@ -2,7 +2,7 @@
   @if (problems().length) {
     <ul class="list-disc space-y-1 rounded-lg bg-amber-50 px-8 py-3 text-sm text-amber-900">
       @for (p of problems(); track $index) {
-        <li>{{ p }}</li>
+        <li>{{ p | translate }}</li>
       }
     </ul>
   }
@@ -82,23 +82,35 @@
     </div>
     <fieldset class="space-y-3" [class.opacity-60]="!draft.sale.enabled">
       <legend class="font-medium">{{ 'PRODUCT.CUSTOMS_TITLE' | translate }}</legend>
+      @if (shipsAbroad()) {
+        <p class="text-sm font-medium text-amber-800">{{ 'PRODUCT.CUSTOMS_REQUIRED' | translate }}</p>
+      }
       <p class="hint">{{ 'PRODUCT.CUSTOMS_HINT' | translate }}</p>
-      <div class="grid gap-4 sm:grid-cols-3">
+      <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label class="label" for="customs-hsCode">{{ 'PRODUCT.HS_CODE' | translate }}</label>
-          <input id="customs-hsCode" name="customs-hsCode" class="input" dir="ltr" maxlength="20" inputmode="numeric" [(ngModel)]="draft.sale.hsCode" />
+          <input id="customs-hsCode" name="customs-hsCode" class="input" [placeholder]="example('hsCode')" [required]="shipsAbroad() && draft.sale.enabled" dir="ltr" maxlength="20" inputmode="numeric" [(ngModel)]="draft.sale.hsCode" />
           <p class="hint">{{ 'PRODUCT.HS_CODE_HINT' | translate }}</p>
           @if (err('sale.customs.hsCode')) { <p class="field-error">{{ err('sale.customs.hsCode') }}</p> }
         </div>
         <div>
           <label class="label" for="customs-description">{{ 'PRODUCT.CUSTOMS_DESCRIPTION' | translate }}</label>
-          <input id="customs-description" name="customs-description" class="input" dir="ltr" maxlength="150" [(ngModel)]="draft.sale.customsDescription" />
+          <input id="customs-description" name="customs-description" class="input" [placeholder]="example('description')" [required]="shipsAbroad() && draft.sale.enabled" dir="ltr" maxlength="150" [(ngModel)]="draft.sale.customsDescription" />
           @if (err('sale.customs.description')) { <p class="field-error">{{ err('sale.customs.description') }}</p> }
         </div>
         <div>
           <label class="label" for="customs-material">{{ 'PRODUCT.CUSTOMS_MATERIAL' | translate }}</label>
-          <input id="customs-material" name="customs-material" class="input" dir="ltr" maxlength="60" [(ngModel)]="draft.sale.customsMaterial" />
+          <input id="customs-material" name="customs-material" class="input" [placeholder]="example('material')" [required]="shipsAbroad() && draft.sale.enabled" dir="ltr" maxlength="60" [(ngModel)]="draft.sale.customsMaterial" />
           @if (err('sale.customs.material')) { <p class="field-error">{{ err('sale.customs.material') }}</p> }
+        </div>
+        <div>
+          <label class="label" for="customs-country">{{ 'PRODUCT.CUSTOMS_COUNTRY' | translate }}</label>
+          <div class="flex items-center gap-3">
+            <input id="customs-country" name="customs-country" class="input w-20 uppercase" dir="ltr" maxlength="2" [(ngModel)]="draft.sale.countryOfOrigin" />
+            <span class="text-sm text-muted-foreground">{{ draft.sale.countryOfOrigin | country }}</span>
+          </div>
+          <p class="hint">{{ 'PRODUCT.CUSTOMS_COUNTRY_HINT' | translate }}</p>
+          @if (err('sale.customs.countryOfOrigin')) { <p class="field-error">{{ err('sale.customs.countryOfOrigin') }}</p> }
         </div>
       </div>
     </fieldset>

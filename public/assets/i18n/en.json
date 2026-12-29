@@ -42,6 +42,7 @@
     "CLOSED": "Closed",
     "FROM": "From",
     "HINT": "Opening hours for every week, Morocco time, on the quarter hour. An empty week closes bookings.",
+    "NOBODY_CAN_BOOK": "No opening hours yet: nobody can book.",
     "REMOVE": "Remove this window",
     "SAVE": "Save the hours",
     "SAVED": "Hours saved",
@@ -200,6 +201,7 @@
     "PROGRAM": "Programme",
     "PROGRAM_HINT": "One step per line: each line becomes a step on the page.",
     "SESSIONS_DONE": "{{count}} session(s) held",
+    "TAB_AVAILABILITY": "Opening hours",
     "TITLE_FIELD": "Title"
   },
   "EXPERIENCES": {
@@ -239,16 +241,23 @@
   "IMAGES": {
     "ADD": "Add photos",
     "COVER": "Cover",
+    "ERROR_BUSY": "Many photos are being sent. Try again in a minute.",
     "ERROR_LIMIT": "10 photos at most.",
-    "ERROR_NOT_IMAGE": "Only JPEG, PNG or WebP photos are accepted.",
-    "ERROR_TOO_LARGE": "A photo must not exceed 10 MB.",
+    "ERROR_NOT_IMAGE": "only JPEG, PNG or WebP photos are accepted.",
+    "ERROR_TOO_LARGE": "a photo must be 10 MB at most.",
+    "ERROR_TOO_MANY_PIXELS": "this photo is too large ({{width}} × {{height}} pixels). Make it smaller, or choose another one.",
+    "ERROR_UNREADABLE": "this photo cannot be read. Save it again as a JPEG, or choose another one.",
     "HINT": "{{count}} of {{max}}. The cover photo is shown on the site’s cards.",
     "MAKE_COVER": "Make cover",
     "MOVE_AFTER": "Move later",
     "MOVE_BEFORE": "Move earlier",
     "NONE": "No photos yet.",
+    "NUMBER": "Photo {{number}}",
     "REMOVE": "Remove the photo",
-    "REPLACE": "Replace the photo"
+    "REMOVE_TEXT": "It leaves the site at once. This cannot be undone.",
+    "REMOVE_TITLE": "Delete this photo?",
+    "REPLACE": "Replace the photo",
+    "SENDING": "Sending photo {{number}} of {{count}}… A few seconds each."
   },
   "LOGIN": {
     "EMAIL": "Email",
@@ -510,9 +519,12 @@
     "BACK": "My products",
     "CATEGORY": "Category",
     "CREATED": "Draft created. Now add some photos.",
+    "CUSTOMS_COUNTRY": "Country it is made in",
+    "CUSTOMS_COUNTRY_HINT": "The country’s 2-letter code: MA for Morocco.",
     "CUSTOMS_DESCRIPTION": "Description in English",
     "CUSTOMS_HINT": "Required to publish if you ship abroad. Write in English: these lines are printed on the parcel’s invoice.",
     "CUSTOMS_MATERIAL": "Main material in English",
+    "CUSTOMS_REQUIRED": "Required: you ship abroad.",
     "CUSTOMS_TITLE": "Customs, for parcels abroad",
     "DELETED": "Product deleted",
     "DELETE_TEXT": "It leaves every list and its photos are erased. Past orders stay. This cannot be undone.",
@@ -520,7 +532,7 @@
     "DESCRIPTION": "Description",
     "DESCRIPTION_SECTION": "The product",
     "DURATION": "Length (minutes)",
-    "ERROR_MUST_STAY_PUBLISHABLE": "A published product must keep the sale or the workshop on. Unpublish it first.",
+    "ERROR_MUST_STAY_PUBLISHABLE": "This product is published: it must stay complete. Fill in what is missing, or take it off the site first.",
     "ERROR_NOT_PUBLISHABLE": "Some details are still missing to publish.",
     "HEIGHT": "Height (cm)",
     "HS_CODE": "Customs code (HS)",
@@ -866,5 +878,23 @@
     "REVIEWS": "Reviews",
     "REVIEWS_HINT": "When a client reviewed you.",
     "TITLE": "The emails I receive"
+  },
+  "LISTING": {
+    "ERROR_HIDDEN": "MarocSphere has hidden this offer: it cannot be published.",
+    "HIDDEN": "Hidden by MarocSphere",
+    "HIDDEN_SINCE": "MarocSphere has hidden this offer since {{date}}",
+    "HIDDEN_TEXT": "Visitors no longer see it. You can edit it, but only MarocSphere can show it again.",
+    "NOT_SOLD_ABROAD": "Not sold abroad: customs data missing"
+  },
+  "PUBLISH_PROBLEM": {
+    "CITY": "Give the city",
+    "CUSTOMS_DESCRIPTION": "Describe the product for customs, in English",
+    "CUSTOMS_MATERIAL": "Give the main material for customs, in English",
+    "DURATION": "Give the duration",
+    "HS_CODE": "Give the customs code, to ship abroad",
+    "MAX_PARTICIPANTS": "Give the number of seats per session",
+    "MEETING_POINT": "Give the meeting point",
+    "NO_OPTION": "Turn on the sale, the workshop, or both",
+    "PRICE_PER_PERSON": "Give the price per person"
   }
 }

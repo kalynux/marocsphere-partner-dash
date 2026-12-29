@@ -6,6 +6,7 @@ import { GuideService } from '@core/services/guide.service';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors, problemsOf } from '@shared/utils/errors';
 import { fromCentimes, numberOrNull, splitList, textOrNull, toCentimes } from '@shared/utils/format';
+import { problemKeys } from '@shared/utils/publish-problems';
 
 interface Draft {
   title: string;
@@ -107,7 +108,7 @@ export class ExperienceForm implements OnInit {
       error: (err: unknown) => {
         this.saving.set(false);
         this.errors.set(fieldErrors(err));
-        this.problems.set(problemsOf(err));
+        this.problems.set(problemKeys(problemsOf(err)));
         this.toasts.error(errorKey(err, { EXPERIENCE_NOT_PUBLISHABLE: 'EXPERIENCE.ERROR_MUST_STAY_PUBLISHABLE' }));
       },
     });

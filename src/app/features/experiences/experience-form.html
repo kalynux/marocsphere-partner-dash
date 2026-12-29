@@ -2,7 +2,7 @@
   @if (problems().length) {
     <ul class="list-disc space-y-1 rounded-lg bg-amber-50 px-8 py-3 text-sm text-amber-900">
       @for (p of problems(); track $index) {
-        <li>{{ p }}</li>
+        <li>{{ p | translate }}</li>
       }
     </ul>
   }

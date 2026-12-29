@@ -65,10 +65,13 @@ export function partner(over: Partial<Account> = {}): Account {
 @Component({ template: 'elsewhere' })
 class Elsewhere {}
 
-/** A page opened by the router at `url`, signed in as `user` (or signed out). Texts are their keys. */
-export async function openPage(page: Type<unknown>, url: string, answers: Record<string, unknown>, user: Account | null = partner()) {
+/**
+ * A page opened by the router at `url`, signed in as `user` (or signed out). Texts are their keys.
+ * `route` is its route when it has a parameter (`products/:id`).
+ */
+export async function openPage(page: Type<unknown>, url: string, answers: Record<string, unknown>, user: Account | null = partner(), route = '') {
   const api = new FakeApi({ 'GET /account/me': user ?? new ApiError('AUTH_MISSING_TOKEN', '', 401), ...answers });
-  const path = url.replace(/^\//, '').replace(/[?#].*/, '');
+  const path = route || url.replace(/^\//, '').replace(/[?#].*/, '');
   TestBed.configureTestingModule({
     providers: [
       provideTranslateService(),

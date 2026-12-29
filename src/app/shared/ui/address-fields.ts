@@ -20,31 +20,31 @@ export function emptyAddress(): Address {
     <div class="grid gap-4 sm:grid-cols-2">
       <div>
         <label class="label" [for]="id('name')">{{ 'ADDRESS.FULL_NAME' | translate }}</label>
-        <input class="input" [id]="id('name')" maxlength="120" [ngModel]="value().fullName" (ngModelChange)="set('fullName', $event)" />
+        <input class="input" [id]="id('name')" maxlength="100" [ngModelOptions]="{ standalone: true }" [ngModel]="value().fullName" (ngModelChange)="set('fullName', $event)" />
         @if (err('fullName')) { <p class="field-error">{{ err('fullName') }}</p> }
       </div>
       <div>
         <label class="label" [for]="id('phone')">{{ 'ADDRESS.PHONE' | translate }}</label>
-        <input class="input" [id]="id('phone')" type="tel" maxlength="30" [ngModel]="value().phone" (ngModelChange)="set('phone', $event)" />
+        <input class="input" [id]="id('phone')" type="tel" maxlength="30" [ngModelOptions]="{ standalone: true }" [ngModel]="value().phone" (ngModelChange)="set('phone', $event)" />
         @if (err('phone')) { <p class="field-error">{{ err('phone') }}</p> }
       </div>
       <div class="sm:col-span-2">
         <label class="label" [for]="id('line1')">{{ 'ADDRESS.LINE1' | translate }}</label>
-        <input class="input" [id]="id('line1')" maxlength="200" [ngModel]="value().line1" (ngModelChange)="set('line1', $event)" />
+        <input class="input" [id]="id('line1')" maxlength="200" [ngModelOptions]="{ standalone: true }" [ngModel]="value().line1" (ngModelChange)="set('line1', $event)" />
         @if (err('line1')) { <p class="field-error">{{ err('line1') }}</p> }
       </div>
       <div class="sm:col-span-2">
         <label class="label" [for]="id('line2')">{{ 'ADDRESS.LINE2' | translate }}</label>
-        <input class="input" [id]="id('line2')" maxlength="200" [ngModel]="value().line2 ?? ''" (ngModelChange)="set('line2', $event || null)" />
+        <input class="input" [id]="id('line2')" maxlength="200" [ngModelOptions]="{ standalone: true }" [ngModel]="value().line2 ?? ''" (ngModelChange)="set('line2', $event || null)" />
       </div>
       <div>
         <label class="label" [for]="id('city')">{{ 'ADDRESS.CITY' | translate }}</label>
-        <input class="input" [id]="id('city')" maxlength="80" [ngModel]="value().city" (ngModelChange)="set('city', $event)" />
+        <input class="input" [id]="id('city')" maxlength="100" [ngModelOptions]="{ standalone: true }" [ngModel]="value().city" (ngModelChange)="set('city', $event)" />
         @if (err('city')) { <p class="field-error">{{ err('city') }}</p> }
       </div>
       <div>
         <label class="label" [for]="id('postal')">{{ 'ADDRESS.POSTAL_CODE' | translate }}</label>
-        <input class="input" [id]="id('postal')" maxlength="20" [ngModel]="value().postalCode ?? ''" (ngModelChange)="set('postalCode', $event || null)" />
+        <input class="input" [id]="id('postal')" maxlength="20" [ngModelOptions]="{ standalone: true }" [ngModel]="value().postalCode ?? ''" (ngModelChange)="set('postalCode', $event || null)" />
         @if (err('postalCode')) { <p class="field-error">{{ err('postalCode') }}</p> }
       </div>
     </div>

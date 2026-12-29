@@ -32,6 +32,12 @@ export function errorKey(e: unknown, known: Record<string, string> = {}): Messag
       return 'IMAGES.ERROR_NOT_IMAGE';
     case 'UPLOAD_TOO_LARGE':
       return 'IMAGES.ERROR_TOO_LARGE';
+    case 'UPLOAD_IMAGE_UNREADABLE':
+      return 'IMAGES.ERROR_UNREADABLE';
+    case 'UPLOAD_IMAGE_TOO_MANY_PIXELS':
+      return { key: 'IMAGES.ERROR_TOO_MANY_PIXELS', params: error.details ?? {} };
+    case 'UPLOAD_BUSY':
+      return 'IMAGES.ERROR_BUSY';
     case 'PRODUCT_IMAGE_LIMIT_REACHED':
     case 'EXPERIENCE_IMAGE_LIMIT_REACHED':
       return 'IMAGES.ERROR_LIMIT';

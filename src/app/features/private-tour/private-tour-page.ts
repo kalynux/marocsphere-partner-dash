@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ApiError } from '@core/api/api-error';
 import { Availability, PrivateTour } from '@core/models/partner';
 import { GuideService } from '@core/services/guide.service';
 import { AvailabilityEditor } from '@shared/ui/availability-editor';
+import { ResendVerification } from '@shared/ui/resend-verification';
 import { StateView } from '@shared/ui/state';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
@@ -12,7 +14,7 @@ import { fromCentimes, numberOrNull, toCentimes } from '@shared/utils/format';
 /** The private tour: the guide's own offer, booked by the hour, and its weekly times. */
 @Component({
   selector: 'app-private-tour-page',
-  imports: [FormsModule, TranslatePipe, AvailabilityEditor, StateView],
+  imports: [FormsModule, TranslatePipe, AvailabilityEditor, ResendVerification, StateView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="page-title">{{ 'PRIVATE_TOUR.TITLE' | translate }}</h1>
@@ -53,6 +55,12 @@ import { fromCentimes, numberOrNull, toCentimes } from '@shared/utils/format';
             @if (err('minNoticeHours')) { <p class="field-error">{{ err('minNoticeHours') }}</p> }
           </div>
         </div>
+        @if (unconfirmed()) {
+          <div class="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" role="alert">
+            <p class="font-semibold">{{ 'EMAIL_VERIFICATION.REFUSED' | translate }}</p>
+            <app-resend-verification />
+          </div>
+        }
         <div class="flex justify-end">
           <button type="submit" class="btn-primary" [disabled]="saving()">{{ (saving() ? 'COMMON.SAVING' : 'COMMON.SAVE') | translate }}</button>
         </div>
@@ -73,6 +81,8 @@ export class PrivateTourPage implements OnInit {
   protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly saving = signal(false);
   protected readonly errors = signal<Record<string, string>>({});
+  /** Switching the tour on was refused: the address waits for its confirmation. */
+  protected readonly unconfirmed = signal(false);
   protected readonly numberOrNull = numberOrNull;
   protected readonly loadAvailability = () => this.guides.privateTourAvailability();
   protected readonly saveAvailability = (a: Availability) => this.guides.savePrivateTourAvailability(a);
@@ -112,6 +122,7 @@ export class PrivateTourPage implements OnInit {
     };
     this.saving.set(true);
     this.errors.set({});
+    this.unconfirmed.set(false);
     this.guides.savePrivateTour(body).subscribe({
       next: (t) => {
         this.saving.set(false);
@@ -121,6 +132,7 @@ export class PrivateTourPage implements OnInit {
       error: (e: unknown) => {
         this.saving.set(false);
         this.errors.set(fieldErrors(e));
+        this.unconfirmed.set(ApiError.from(e).code === 'EMAIL_NOT_VERIFIED');
         this.toasts.error(errorKey(e));
       },
     });

@@ -90,7 +90,7 @@ body {
   @apply text-base font-semibold;
 }
 @utility tab {
-  @apply border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground;
+  @apply shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground;
 }
 @utility tab-active {
   @apply border-primary text-foreground;

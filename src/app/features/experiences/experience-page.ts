@@ -11,11 +11,13 @@ import { GuideService } from '@core/services/guide.service';
 import { AvailabilityEditor } from '@shared/ui/availability-editor';
 import { Icon } from '@shared/ui/icon';
 import { ImageManager } from '@shared/ui/image-manager';
+import { ListingNotices } from '@shared/ui/listing-notices';
+import { Photo } from '@shared/ui/photo';
 import { ReasonDialog } from '@shared/ui/reason-dialog';
 import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
 import { Toasts } from '@shared/ui/toast';
-import { errorKey, problemsOf } from '@shared/utils/errors';
+import { errorKey } from '@shared/utils/errors';
 import { valueOf } from '@shared/utils/resource';
 import { publishStatusClasses } from '@shared/utils/status-styles';
 import { environment } from '@env/environment';
@@ -27,7 +29,7 @@ const TABS: Tab[] = ['details', 'images', 'availability'];
 /** One experience (`/experiences/new` creates one): details, photos, session times. */
 @Component({
   selector: 'app-experience-page',
-  imports: [RouterLink, TranslatePipe, AvailabilityEditor, ExperienceForm, Icon, ImageManager, ReasonDialog, StateView, StatusBadge],
+  imports: [RouterLink, TranslatePipe, AvailabilityEditor, ExperienceForm, Icon, ImageManager, ListingNotices, Photo, ReasonDialog, StateView, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience-page.html',
 })
@@ -57,7 +59,8 @@ export class ExperiencePage {
   protected readonly statusClasses = publishStatusClasses;
   protected readonly busy = signal(false);
   protected readonly confirmDelete = signal(false);
-  protected readonly publishProblems = signal<string[]>([]);
+  /** What the last "Publish" was refused with. */
+  protected readonly refused = signal<ApiError | null>(null);
   protected readonly images = computed(() => imageRoutes(this.api, `/guide/experiences/${this.id()}`));
   protected readonly loadAvailability = () => this.guides.availability(this.id());
   protected readonly saveAvailability = (a: Availability) => this.guides.saveAvailability(this.id(), a);
@@ -78,14 +81,15 @@ export class ExperiencePage {
 
   protected imagesChanged(list: ImageRef[]): void {
     const e = this.latest();
-    if (e) this.latest.set({ ...e, images: list, coverUrl: list.find((i) => i.cover)?.url ?? null });
+    const cover = list.find((i) => i.cover);
+    if (e) this.latest.set({ ...e, images: list, coverUrl: cover?.url ?? null, coverSizes: cover?.sizes ?? null });
   }
 
   protected publish(publish: boolean): void {
     const e = this.experience();
     if (!e || this.busy()) return;
     this.busy.set(true);
-    this.publishProblems.set([]);
+    this.refused.set(null);
     this.guides.publish(e.id, publish).subscribe({
       next: (updated) => {
         this.busy.set(false);
@@ -94,8 +98,10 @@ export class ExperiencePage {
       },
       error: (err: unknown) => {
         this.busy.set(false);
-        this.publishProblems.set(problemsOf(err));
-        this.toasts.error(errorKey(err, { EXPERIENCE_NOT_PUBLISHABLE: 'PRODUCT.ERROR_NOT_PUBLISHABLE' }));
+        this.refused.set(ApiError.from(err));
+        // Hidden since this page was opened: the reason is in the experience.
+        if (this.refused()?.code === 'EXPERIENCE_HIDDEN') this.res.reload();
+        this.toasts.error(errorKey(err, { EXPERIENCE_NOT_PUBLISHABLE: 'PRODUCT.ERROR_NOT_PUBLISHABLE', EXPERIENCE_HIDDEN: 'LISTING.ERROR_HIDDEN' }));
       },
     });
   }

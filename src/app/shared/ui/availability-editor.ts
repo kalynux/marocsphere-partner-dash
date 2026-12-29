@@ -44,7 +44,8 @@ export class AvailabilityEditor implements OnInit {
   protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly saving = signal(false);
   protected readonly problems = signal<string[]>([]);
-  protected readonly updatedAt = signal<string | null>(null);
+  /** No opening hours at all: nothing can be booked. */
+  protected readonly closed = computed(() => DAYS.every((day) => !this.week()[day].length));
   protected readonly today = new Date().toISOString().slice(0, 10);
 
   protected readonly dayNames = computed(() => {
@@ -128,7 +129,6 @@ export class AvailabilityEditor implements OnInit {
     for (const w of a.weekly) week[w.dayOfWeek].push({ start: w.start, end: w.end });
     this.week.set(week);
     this.blocked.set([...a.blockedDates].sort());
-    this.updatedAt.set(a.updatedAt ?? null);
   }
 
   private setRows(day: number, rows: Row[]): void {

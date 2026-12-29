@@ -5,6 +5,7 @@ import { Product } from '@core/models/partner';
 import { ArtisanService } from '@core/services/artisan.service';
 import { Icon } from '@shared/ui/icon';
 import { Pager } from '@shared/ui/pager';
+import { Photo } from '@shared/ui/photo';
 import { MadPipe } from '@shared/ui/pipes';
 import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
@@ -14,7 +15,7 @@ import { publishStatusClasses } from '@shared/utils/status-styles';
 /** My products, drafts included, newest first. */
 @Component({
   selector: 'app-products-page',
-  imports: [RouterLink, TranslatePipe, Icon, Pager, MadPipe, StateView, StatusBadge],
+  imports: [RouterLink, TranslatePipe, Icon, Pager, Photo, MadPipe, StateView, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -43,12 +44,8 @@ import { publishStatusClasses } from '@shared/utils/status-styles';
           @for (p of list.items(); track p.id) {
             <li>
               <a [routerLink]="['/products', p.id]" class="card flex h-full flex-col p-0 hover:border-primary">
-                <div class="aspect-[4/3] overflow-hidden rounded-t-xl bg-muted">
-                  @if (p.coverUrl) {
-                    <img [src]="p.coverUrl" alt="" class="h-full w-full object-cover" loading="lazy" />
-                  } @else {
-                    <div class="flex h-full items-center justify-center text-muted-foreground"><app-icon name="image" [size]="32" /></div>
-                  }
+                <div class="aspect-[4/3] overflow-hidden rounded-t-xl">
+                  <app-photo [url]="p.coverUrl" [sizes]="p.coverSizes" at="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" [first]="$first" [icon]="32" />
                 </div>
                 <div class="flex flex-1 flex-col gap-2 p-4">
                   <div class="flex items-start justify-between gap-2">
@@ -64,8 +61,11 @@ import { publishStatusClasses } from '@shared/utils/status-styles';
                       <span class="rounded bg-muted px-2 py-1">{{ 'PRODUCTS.WORKSHOP' | translate }} · {{ p.workshop!.pricePerPerson | mad }}</span>
                     }
                   </div>
-                  @if (p.publishProblems.length && p.status !== 'PUBLISHED') {
-                    <p class="text-xs text-amber-700">{{ 'PRODUCTS.NOT_READY' | translate }}</p>
+                  @if (p.hiddenAt) {
+                    <p class="text-xs font-semibold text-red-700">{{ 'LISTING.HIDDEN' | translate }}</p>
+                  }
+                  @if (p.publishProblems.length) {
+                    <p class="text-xs text-amber-700">{{ (p.status === 'PUBLISHED' ? 'LISTING.NOT_SOLD_ABROAD' : 'PRODUCTS.NOT_READY') | translate }}</p>
                   }
                 </div>
               </a>

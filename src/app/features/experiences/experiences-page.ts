@@ -5,6 +5,7 @@ import { Experience } from '@core/models/partner';
 import { GuideService } from '@core/services/guide.service';
 import { Icon } from '@shared/ui/icon';
 import { Pager } from '@shared/ui/pager';
+import { Photo } from '@shared/ui/photo';
 import { DurationPipe, MadPipe } from '@shared/ui/pipes';
 import { StateView } from '@shared/ui/state';
 import { StatusBadge } from '@shared/ui/status-badge';
@@ -14,7 +15,7 @@ import { publishStatusClasses } from '@shared/utils/status-styles';
 /** My experiences, drafts included, newest first. */
 @Component({
   selector: 'app-experiences-page',
-  imports: [RouterLink, TranslatePipe, Icon, Pager, DurationPipe, MadPipe, StateView, StatusBadge],
+  imports: [RouterLink, TranslatePipe, Icon, Pager, Photo, DurationPipe, MadPipe, StateView, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -43,12 +44,8 @@ import { publishStatusClasses } from '@shared/utils/status-styles';
           @for (e of list.items(); track e.id) {
             <li>
               <a [routerLink]="['/experiences', e.id]" class="card flex h-full flex-col p-0 hover:border-primary">
-                <div class="aspect-[4/3] overflow-hidden rounded-t-xl bg-muted">
-                  @if (e.coverUrl) {
-                    <img [src]="e.coverUrl" alt="" class="h-full w-full object-cover" loading="lazy" />
-                  } @else {
-                    <div class="flex h-full items-center justify-center text-muted-foreground"><app-icon name="image" [size]="32" /></div>
-                  }
+                <div class="aspect-[4/3] overflow-hidden rounded-t-xl">
+                  <app-photo [url]="e.coverUrl" [sizes]="e.coverSizes" at="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" [first]="$first" [icon]="32" />
                 </div>
                 <div class="flex flex-1 flex-col gap-2 p-4">
                   <div class="flex items-start justify-between gap-2">
@@ -60,7 +57,11 @@ import { publishStatusClasses } from '@shared/utils/status-styles';
                     @if (e.pricePerPerson) { {{ e.pricePerPerson | mad }} · }
                     {{ e.durationMinutes | duration }}
                   </p>
-                  @if (e.status === 'PUBLISHED' && !e.onMarketplace) {
+                  @if (e.hiddenAt) {
+                    <p class="text-xs font-semibold text-red-700">{{ 'LISTING.HIDDEN' | translate }}</p>
+                  } @else if (e.publishProblems.length) {
+                    <p class="text-xs text-amber-700">{{ 'PRODUCTS.NOT_READY' | translate }}</p>
+                  } @else if (e.status === 'PUBLISHED' && !e.onMarketplace) {
                     <p class="text-xs text-amber-700">{{ 'EXPERIENCES.NOT_VISIBLE' | translate }}</p>
                   }
                 </div>

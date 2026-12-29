@@ -5,9 +5,11 @@ import { Address } from '@core/models/account';
 import { PRODUCT_CATEGORIES, Product, ProductCategory, ProductRequest } from '@core/models/partner';
 import { ArtisanService } from '@core/services/artisan.service';
 import { AddressFields, emptyAddress } from '@shared/ui/address-fields';
+import { CountryPipe } from '@shared/ui/pipes';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors, problemsOf } from '@shared/utils/errors';
 import { fromCentimes, numberOrNull, splitList, textOrNull, toCentimes } from '@shared/utils/format';
+import { problemKeys } from '@shared/utils/publish-problems';
 
 /** The form's own state: amounts as typed (MAD), lists as text. */
 interface Draft {
@@ -60,6 +62,23 @@ function draftOf(p: Product | null): Draft {
   };
 }
 
+/** What to write for customs, as an example per category. In English on every screen: so are the lines themselves. */
+const CUSTOMS_EXAMPLES: Record<ProductCategory, { hsCode: string; description: string; material: string } | null> = {
+  TEXTILES: { hsCode: '6304.92', description: 'Handwoven cotton cushion cover', material: 'Cotton' },
+  HOME_DECOR: { hsCode: '8306.29', description: 'Decorative brass ornament', material: 'Brass' },
+  JEWELRY: { hsCode: '7113.11', description: 'Handmade silver necklace', material: 'Silver' },
+  POTTERY_CERAMICS: { hsCode: '6912.00', description: 'Glazed earthenware cooking pot', material: 'Clay' },
+  LEATHERWORK: { hsCode: '4202.21', description: 'Handmade leather handbag', material: 'Leather' },
+  METALWORK: { hsCode: '7418.10', description: 'Hammered copper tray', material: 'Copper' },
+  WOODWORK: { hsCode: '4420.90', description: 'Thuya wood jewellery box', material: 'Wood' },
+  BEAUTY_WELLNESS: { hsCode: '3304.99', description: 'Skin care cream with argan oil', material: 'Argan oil' },
+  FOOD_SPICES: { hsCode: '0910.91', description: 'Mixed ground spices', material: 'Spices' },
+  MUSICAL_INSTRUMENTS: { hsCode: '9206.00', description: 'Handmade goatskin drum', material: 'Wood and goatskin' },
+  CARPETS_RUGS: { hsCode: '5701.10', description: 'Hand-knotted wool carpet', material: 'Wool' },
+  BASKETRY: { hsCode: '4602.19', description: 'Handwoven palm leaf basket', material: 'Palm leaves' },
+  OTHER: null,
+};
+
 /** A filled-in address, or `null` when the partner left it all blank. */
 function addressOrNull(a: Address): Address | null {
   return a.fullName.trim() || a.phone.trim() || a.line1.trim() || a.city.trim() ? a : null;
@@ -71,7 +90,7 @@ function addressOrNull(a: Address): Address | null {
  */
 @Component({
   selector: 'app-product-form',
-  imports: [FormsModule, TranslatePipe, AddressFields],
+  imports: [FormsModule, TranslatePipe, AddressFields, CountryPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-form.html',
 })
@@ -87,9 +106,16 @@ export class ProductForm implements OnInit {
   protected readonly errors = signal<Record<string, string>>({});
   protected readonly problems = signal<string[]>([]);
   protected readonly saving = signal(false);
+  /** An artisan who ships abroad cannot publish without the customs data. */
+  protected readonly shipsAbroad = signal(false);
 
   ngOnInit(): void {
     this.draft = draftOf(this.product());
+    this.artisans.me().subscribe({ next: (me) => this.shipsAbroad.set(me.exportEligible), error: () => undefined });
+  }
+
+  protected example(part: 'hsCode' | 'description' | 'material'): string {
+    return CUSTOMS_EXAMPLES[this.draft.category]?.[part] ?? '';
   }
 
   protected err(field: string): string {
@@ -130,7 +156,7 @@ export class ProductForm implements OnInit {
           hsCode: textOrNull(d.sale.hsCode),
           description: textOrNull(d.sale.customsDescription),
           material: textOrNull(d.sale.customsMaterial),
-          countryOfOrigin: d.sale.countryOfOrigin,
+          countryOfOrigin: d.sale.countryOfOrigin.trim().toUpperCase(),
         },
       },
       workshop: {
@@ -156,7 +182,7 @@ export class ProductForm implements OnInit {
       error: (e: unknown) => {
         this.saving.set(false);
         this.errors.set(fieldErrors(e));
-        this.problems.set(problemsOf(e));
+        this.problems.set(problemKeys(problemsOf(e)));
         this.toasts.error(errorKey(e, { PRODUCT_NOT_PUBLISHABLE: 'PRODUCT.ERROR_MUST_STAY_PUBLISHABLE' }));
       },
     });

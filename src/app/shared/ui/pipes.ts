@@ -36,6 +36,15 @@ export class DayPipe extends LocalePipe implements PipeTransform {
   }
 }
 
+/** A country's name from its 2-letter code; `''` when the code is none. */
+@Pipe({ name: 'country', pure: false })
+export class CountryPipe extends LocalePipe implements PipeTransform {
+  transform(code: string | null | undefined): string {
+    if (!/^[a-z]{2}$/i.test(code ?? '')) return '';
+    return new Intl.DisplayNames(this.locale, { type: 'region', fallback: 'none' }).of(code!.toUpperCase()) ?? '';
+  }
+}
+
 @Pipe({ name: 'duration' })
 export class DurationPipe implements PipeTransform {
   transform(minutes: number | null | undefined): string {

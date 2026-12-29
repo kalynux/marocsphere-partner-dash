@@ -42,6 +42,7 @@
     "CLOSED": "Fermé",
     "FROM": "De",
     "HINT": "Les heures d'ouverture de chaque semaine, à l'heure du Maroc, au quart d'heure. Une semaine vide ferme les réservations.",
+    "NOBODY_CAN_BOOK": "Aucun horaire : personne ne peut réserver pour le moment.",
     "REMOVE": "Retirer ce créneau",
     "SAVE": "Enregistrer les horaires",
     "SAVED": "Horaires enregistrés",
@@ -200,6 +201,7 @@
     "PROGRAM": "Programme",
     "PROGRAM_HINT": "Une étape par ligne : chaque ligne devient une étape sur la page.",
     "SESSIONS_DONE": "{{count}} séance(s) réalisée(s)",
+    "TAB_AVAILABILITY": "Horaires",
     "TITLE_FIELD": "Titre"
   },
   "EXPERIENCES": {
@@ -239,16 +241,23 @@
   "IMAGES": {
     "ADD": "Ajouter des photos",
     "COVER": "Couverture",
+    "ERROR_BUSY": "Beaucoup de photos arrivent en ce moment. Réessayez dans une minute.",
     "ERROR_LIMIT": "10 photos au maximum.",
-    "ERROR_NOT_IMAGE": "Seules les photos JPEG, PNG ou WebP sont acceptées.",
-    "ERROR_TOO_LARGE": "Une photo ne doit pas dépasser 10 Mo.",
+    "ERROR_NOT_IMAGE": "seules les photos JPEG, PNG ou WebP sont acceptées.",
+    "ERROR_TOO_LARGE": "une photo ne doit pas dépasser 10 Mo.",
+    "ERROR_TOO_MANY_PIXELS": "cette photo est trop grande ({{width}} × {{height}} pixels). Réduisez-la, ou choisissez-en une autre.",
+    "ERROR_UNREADABLE": "cette photo est illisible. Enregistrez-la à nouveau en JPEG, ou choisissez-en une autre.",
     "HINT": "{{count}} sur {{max}}. La photo de couverture apparaît sur les cartes du site.",
     "MAKE_COVER": "Couverture",
     "MOVE_AFTER": "Déplacer après",
     "MOVE_BEFORE": "Déplacer avant",
     "NONE": "Aucune photo pour le moment.",
+    "NUMBER": "Photo {{number}}",
     "REMOVE": "Supprimer la photo",
-    "REPLACE": "Remplacer la photo"
+    "REMOVE_TEXT": "Elle disparaît du site tout de suite. Cette action est définitive.",
+    "REMOVE_TITLE": "Supprimer cette photo ?",
+    "REPLACE": "Remplacer la photo",
+    "SENDING": "Envoi de la photo {{number}} sur {{count}}… Quelques secondes par photo."
   },
   "LOGIN": {
     "EMAIL": "E-mail",
@@ -510,9 +519,12 @@
     "BACK": "Mes produits",
     "CATEGORY": "Catégorie",
     "CREATED": "Brouillon créé. Ajoutez maintenant des photos.",
+    "CUSTOMS_COUNTRY": "Pays de fabrication",
+    "CUSTOMS_COUNTRY_HINT": "Le code du pays, en 2 lettres : MA pour le Maroc.",
     "CUSTOMS_DESCRIPTION": "Description en anglais",
     "CUSTOMS_HINT": "Obligatoire pour publier si vous livrez à l’étranger. À remplir en anglais : ces lignes sont imprimées sur la facture du colis.",
     "CUSTOMS_MATERIAL": "Matière principale en anglais",
+    "CUSTOMS_REQUIRED": "Obligatoire : vous livrez à l’étranger.",
     "CUSTOMS_TITLE": "Douane, pour l’étranger",
     "DELETED": "Produit supprimé",
     "DELETE_TEXT": "Il disparaît de toutes les listes et ses photos sont effacées. Les commandes passées restent. Cette action est définitive.",
@@ -520,7 +532,7 @@
     "DESCRIPTION": "Description",
     "DESCRIPTION_SECTION": "Le produit",
     "DURATION": "Durée (minutes)",
-    "ERROR_MUST_STAY_PUBLISHABLE": "Un produit publié doit garder la vente ou l’atelier activé. Retirez-le d’abord du site.",
+    "ERROR_MUST_STAY_PUBLISHABLE": "Ce produit est publié : il doit rester complet. Complétez ce qui manque, ou retirez-le d’abord du site.",
     "ERROR_NOT_PUBLISHABLE": "Il manque encore des informations pour publier.",
     "HEIGHT": "Hauteur (cm)",
     "HS_CODE": "Code douanier (SH)",
@@ -866,5 +878,23 @@
     "REVIEWS": "Avis",
     "REVIEWS_HINT": "Quand un client vous a donné un avis.",
     "TITLE": "Les e-mails que je reçois"
+  },
+  "LISTING": {
+    "ERROR_HIDDEN": "MarocSphere a masqué cette offre : elle ne peut pas être publiée.",
+    "HIDDEN": "Masqué par MarocSphere",
+    "HIDDEN_SINCE": "MarocSphere a masqué cette offre le {{date}}",
+    "HIDDEN_TEXT": "Les visiteurs ne la voient plus. Vous pouvez la modifier, mais seul MarocSphere peut la remettre en ligne.",
+    "NOT_SOLD_ABROAD": "Pas vendu à l’étranger : il manque les données de douane"
+  },
+  "PUBLISH_PROBLEM": {
+    "CITY": "Indiquer la ville",
+    "CUSTOMS_DESCRIPTION": "Décrire le produit pour la douane, en anglais",
+    "CUSTOMS_MATERIAL": "Indiquer la matière principale pour la douane, en anglais",
+    "DURATION": "Indiquer la durée",
+    "HS_CODE": "Indiquer le code douanier, pour livrer à l’étranger",
+    "MAX_PARTICIPANTS": "Indiquer le nombre de places par séance",
+    "MEETING_POINT": "Indiquer le point de rendez-vous",
+    "NO_OPTION": "Activer la vente, l’atelier, ou les deux",
+    "PRICE_PER_PERSON": "Indiquer le prix par personne"
   }
 }

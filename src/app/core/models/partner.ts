@@ -103,10 +103,39 @@ export interface GuideProfileRequest {
 
 export type PublishStatus = 'DRAFT' | 'PUBLISHED' | 'UNPUBLISHED';
 
+interface PhotoSize {
+  url: string;
+  width: number;
+  height: number;
+}
+
+/** One photo in three sizes, 480, 960 and 1600 pixels wide at most (docs/partner/photos.md). */
+export interface PhotoSizes {
+  card: PhotoSize;
+  page: PhotoSize;
+  full: PhotoSize;
+}
+
 export interface ImageRef {
   id: string;
   url: string;
   cover: boolean;
+  /** `null` for a photo sent before the sizes existed. */
+  sizes: PhotoSizes | null;
+}
+
+/** What a product and an experience share about being on the site. */
+export interface Listing {
+  status: PublishStatus;
+  publishedAt: string | null;
+  /** What is missing to publish it, in English: see `problemKeys`. */
+  publishProblems: string[];
+  /** Since when MarocSphere hides it, whatever its status, and why, as staff wrote it. */
+  hiddenAt: string | null;
+  hiddenReason: string | null;
+  images: ImageRef[];
+  coverUrl: string | null;
+  coverSizes: PhotoSizes | null;
 }
 
 export const PRODUCT_CATEGORIES = [
@@ -185,14 +214,9 @@ export interface ProductRequest {
   workshop: WorkshopOption | null;
 }
 
-export interface Product extends ProductRequest {
+export interface Product extends ProductRequest, Listing {
   id: string;
-  status: PublishStatus;
-  publishedAt: string | null;
-  images: ImageRef[];
-  coverUrl: string | null;
   sustainability: Sustainability | null;
-  publishProblems: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -216,15 +240,10 @@ export interface ExperienceRequest {
   minNoticeHours: number | null;
 }
 
-export interface Experience extends ExperienceRequest {
+export interface Experience extends ExperienceRequest, Listing {
   id: string;
   currency: string;
-  status: PublishStatus;
-  publishedAt: string | null;
   onMarketplace: boolean;
-  publishProblems: string[];
-  images: ImageRef[];
-  coverUrl: string | null;
   bookingsCount: number;
   createdAt: string;
   updatedAt: string;
