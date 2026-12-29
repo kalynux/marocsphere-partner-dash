@@ -13,7 +13,7 @@
       <div class="sm:col-span-2">
         <label class="label" for="name">{{ 'PRODUCT.NAME' | translate }}</label>
         <input id="name" name="name" class="input" maxlength="120" required [(ngModel)]="draft.name" />
-        @if (err('name')) { <p class="field-error">{{ err('name') }}</p> }
+        @if (err('name')) { <p class="field-error">{{ err('name') | say }}</p> }
       </div>
       <div>
         <label class="label" for="category">{{ 'PRODUCT.CATEGORY' | translate }}</label>
@@ -27,7 +27,7 @@
         <label class="label" for="materials">{{ 'PRODUCT.MATERIALS' | translate }}</label>
         <input id="materials" name="materials" class="input" [(ngModel)]="draft.materials" [placeholder]="'PRODUCT.MATERIALS_PLACEHOLDER' | translate" />
         <p class="hint">{{ 'PRODUCT.MATERIALS_HINT' | translate }}</p>
-        @if (err('materials')) { <p class="field-error">{{ err('materials') }}</p> }
+        @if (err('materials')) { <p class="field-error">{{ err('materials') | say }}</p> }
       </div>
       <div class="sm:col-span-2">
         <label class="label" for="description">{{ 'PRODUCT.DESCRIPTION' | translate }}</label>
@@ -52,32 +52,32 @@
       <div>
         <label class="label" for="price">{{ 'PRODUCT.PRICE' | translate }}</label>
         <input id="price" name="price" class="input" inputmode="decimal" [(ngModel)]="draft.sale.price" />
-        @if (err('sale.price')) { <p class="field-error">{{ err('sale.price') === 'AMOUNT' ? ('COMMON.AMOUNT_INVALID' | translate) : err('sale.price') }}</p> }
+        @if (err('sale.price')) { <p class="field-error">{{ err('sale.price') | say }}</p> }
       </div>
       <div>
         <label class="label" for="stock">{{ 'PRODUCT.STOCK' | translate }}</label>
         <input id="stock" name="stock" type="number" min="0" max="100000" class="input" [(ngModel)]="draft.sale.stock" />
-        @if (err('sale.stock')) { <p class="field-error">{{ err('sale.stock') }}</p> }
+        @if (err('sale.stock')) { <p class="field-error">{{ err('sale.stock') | say }}</p> }
       </div>
       <div>
         <label class="label" for="weight">{{ 'PRODUCT.WEIGHT' | translate }}</label>
         <input id="weight" name="weight" type="number" min="1" max="70000" class="input" [(ngModel)]="draft.sale.weightGrams" />
-        @if (err('sale.weightGrams')) { <p class="field-error">{{ err('sale.weightGrams') }}</p> }
+        @if (err('sale.weightGrams')) { <p class="field-error">{{ err('sale.weightGrams') | say }}</p> }
       </div>
       <div>
         <label class="label" for="length">{{ 'PRODUCT.LENGTH' | translate }}</label>
         <input id="length" name="length" type="number" min="1" max="300" class="input" [(ngModel)]="draft.sale.lengthCm" />
-        @if (err('sale.lengthCm')) { <p class="field-error">{{ err('sale.lengthCm') }}</p> }
+        @if (err('sale.lengthCm')) { <p class="field-error">{{ err('sale.lengthCm') | say }}</p> }
       </div>
       <div>
         <label class="label" for="width">{{ 'PRODUCT.WIDTH' | translate }}</label>
         <input id="width" name="width" type="number" min="1" max="300" class="input" [(ngModel)]="draft.sale.widthCm" />
-        @if (err('sale.widthCm')) { <p class="field-error">{{ err('sale.widthCm') }}</p> }
+        @if (err('sale.widthCm')) { <p class="field-error">{{ err('sale.widthCm') | say }}</p> }
       </div>
       <div>
         <label class="label" for="height">{{ 'PRODUCT.HEIGHT' | translate }}</label>
         <input id="height" name="height" type="number" min="1" max="300" class="input" [(ngModel)]="draft.sale.heightCm" />
-        @if (err('sale.heightCm')) { <p class="field-error">{{ err('sale.heightCm') }}</p> }
+        @if (err('sale.heightCm')) { <p class="field-error">{{ err('sale.heightCm') | say }}</p> }
       </div>
     </div>
     <fieldset class="space-y-3" [class.opacity-60]="!draft.sale.enabled">
@@ -91,17 +91,17 @@
           <label class="label" for="customs-hsCode">{{ 'PRODUCT.HS_CODE' | translate }}</label>
           <input id="customs-hsCode" name="customs-hsCode" class="input" [placeholder]="example('hsCode')" [required]="shipsAbroad() && draft.sale.enabled" dir="ltr" maxlength="20" inputmode="numeric" [(ngModel)]="draft.sale.hsCode" />
           <p class="hint">{{ 'PRODUCT.HS_CODE_HINT' | translate }}</p>
-          @if (err('sale.customs.hsCode')) { <p class="field-error">{{ err('sale.customs.hsCode') }}</p> }
+          @if (err('sale.customs.hsCode')) { <p class="field-error">{{ err('sale.customs.hsCode') | say }}</p> }
         </div>
         <div>
           <label class="label" for="customs-description">{{ 'PRODUCT.CUSTOMS_DESCRIPTION' | translate }}</label>
           <input id="customs-description" name="customs-description" class="input" [placeholder]="example('description')" [required]="shipsAbroad() && draft.sale.enabled" dir="ltr" maxlength="150" [(ngModel)]="draft.sale.customsDescription" />
-          @if (err('sale.customs.description')) { <p class="field-error">{{ err('sale.customs.description') }}</p> }
+          @if (err('sale.customs.description')) { <p class="field-error">{{ err('sale.customs.description') | say }}</p> }
         </div>
         <div>
           <label class="label" for="customs-material">{{ 'PRODUCT.CUSTOMS_MATERIAL' | translate }}</label>
           <input id="customs-material" name="customs-material" class="input" [placeholder]="example('material')" [required]="shipsAbroad() && draft.sale.enabled" dir="ltr" maxlength="60" [(ngModel)]="draft.sale.customsMaterial" />
-          @if (err('sale.customs.material')) { <p class="field-error">{{ err('sale.customs.material') }}</p> }
+          @if (err('sale.customs.material')) { <p class="field-error">{{ err('sale.customs.material') | say }}</p> }
         </div>
         <div>
           <label class="label" for="customs-country">{{ 'PRODUCT.CUSTOMS_COUNTRY' | translate }}</label>
@@ -110,7 +110,7 @@
             <span class="text-sm text-muted-foreground">{{ draft.sale.countryOfOrigin | country }}</span>
           </div>
           <p class="hint">{{ 'PRODUCT.CUSTOMS_COUNTRY_HINT' | translate }}</p>
-          @if (err('sale.customs.countryOfOrigin')) { <p class="field-error">{{ err('sale.customs.countryOfOrigin') }}</p> }
+          @if (err('sale.customs.countryOfOrigin')) { <p class="field-error">{{ err('sale.customs.countryOfOrigin') | say }}</p> }
         </div>
       </div>
     </fieldset>
@@ -130,22 +130,22 @@
         <div>
           <label class="label" for="ppp">{{ 'PRODUCT.PRICE_PER_PERSON' | translate }}</label>
           <input id="ppp" name="ppp" class="input" inputmode="decimal" [(ngModel)]="draft.workshop.pricePerPerson" />
-          @if (err('workshop.pricePerPerson')) { <p class="field-error">{{ err('workshop.pricePerPerson') === 'AMOUNT' ? ('COMMON.AMOUNT_INVALID' | translate) : err('workshop.pricePerPerson') }}</p> }
+          @if (err('workshop.pricePerPerson')) { <p class="field-error">{{ err('workshop.pricePerPerson') | say }}</p> }
         </div>
         <div>
           <label class="label" for="duration">{{ 'PRODUCT.DURATION' | translate }}</label>
           <input id="duration" name="duration" type="number" min="15" max="720" step="15" class="input" [(ngModel)]="draft.workshop.durationMinutes" />
-          @if (err('workshop.durationMinutes')) { <p class="field-error">{{ err('workshop.durationMinutes') }}</p> }
+          @if (err('workshop.durationMinutes')) { <p class="field-error">{{ err('workshop.durationMinutes') | say }}</p> }
         </div>
         <div>
           <label class="label" for="max">{{ 'PRODUCT.MAX_PARTICIPANTS' | translate }}</label>
           <input id="max" name="max" type="number" min="1" max="50" class="input" [(ngModel)]="draft.workshop.maxParticipants" />
-          @if (err('workshop.maxParticipants')) { <p class="field-error">{{ err('workshop.maxParticipants') }}</p> }
+          @if (err('workshop.maxParticipants')) { <p class="field-error">{{ err('workshop.maxParticipants') | say }}</p> }
         </div>
         <div>
           <label class="label" for="notice">{{ 'PRODUCT.MIN_NOTICE' | translate }}</label>
           <input id="notice" name="notice" type="number" min="0" max="168" class="input" [(ngModel)]="draft.workshop.minNoticeHours" />
-          @if (err('workshop.minNoticeHours')) { <p class="field-error">{{ err('workshop.minNoticeHours') }}</p> }
+          @if (err('workshop.minNoticeHours')) { <p class="field-error">{{ err('workshop.minNoticeHours') | say }}</p> }
         </div>
       </div>
       <div>
@@ -156,7 +156,7 @@
         <p class="label">{{ 'PRODUCT.MEETING_ADDRESS' | translate }}</p>
         <p class="hint mb-3">{{ 'PRODUCT.MEETING_ADDRESS_HINT' | translate }}</p>
         <app-address-fields [value]="draft.workshop.meetingAddress" (valueChange)="setMeeting($event)" prefix="workshop.meetingAddress." [errors]="errors()" />
-        @if (err('workshop.meetingAddress')) { <p class="field-error">{{ err('workshop.meetingAddress') }}</p> }
+        @if (err('workshop.meetingAddress')) { <p class="field-error">{{ err('workshop.meetingAddress') | say }}</p> }
       </div>
     </div>
   </section>

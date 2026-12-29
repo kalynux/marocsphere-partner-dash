@@ -44,17 +44,17 @@
       <div>
         <label class="label" for="recycled">{{ 'SUSTAINABILITY.RECYCLED_PERCENT' | translate }}</label>
         <input id="recycled" name="recycled" type="number" min="0" max="100" class="input" [(ngModel)]="form.materials.recycledMaterialPercent" />
-        @if (err('materials.recycledMaterialPercent')) { <p class="field-error">{{ err('materials.recycledMaterialPercent') }}</p> }
+        @if (err('materials.recycledMaterialPercent')) { <p class="field-error">{{ err('materials.recycledMaterialPercent') | say }}</p> }
       </div>
       <div>
         <label class="label" for="local">{{ 'SUSTAINABILITY.LOCAL_PERCENT' | translate }}</label>
         <input id="local" name="local" type="number" min="0" max="100" class="input" [(ngModel)]="form.materials.localSourcingPercent" />
-        @if (err('materials.localSourcingPercent')) { <p class="field-error">{{ err('materials.localSourcingPercent') }}</p> }
+        @if (err('materials.localSourcingPercent')) { <p class="field-error">{{ err('materials.localSourcingPercent') | say }}</p> }
       </div>
       <div>
         <label class="label" for="kg">{{ 'SUSTAINABILITY.WEIGHT_KG' | translate }}</label>
         <input id="kg" name="kg" type="number" min="0" max="1000" step="0.1" class="input" [(ngModel)]="form.materials.productWeightKg" />
-        @if (err('materials.productWeightKg')) { <p class="field-error">{{ err('materials.productWeightKg') }}</p> }
+        @if (err('materials.productWeightKg')) { <p class="field-error">{{ err('materials.productWeightKg') | say }}</p> }
       </div>
     </div>
     <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -76,7 +76,7 @@
       <div>
         <label class="label" for="hours">{{ 'SUSTAINABILITY.HOURS' | translate }}</label>
         <input id="hours" name="hours" type="number" min="0" max="10000" class="input" [(ngModel)]="form.production.productionHours" />
-        @if (err('production.productionHours')) { <p class="field-error">{{ err('production.productionHours') }}</p> }
+        @if (err('production.productionHours')) { <p class="field-error">{{ err('production.productionHours') | say }}</p> }
       </div>
       <div>
         <label class="label" for="energy">{{ 'SUSTAINABILITY.ENERGY' | translate }}</label>
@@ -92,7 +92,7 @@
       <div>
         <label class="label" for="waste">{{ 'SUSTAINABILITY.WASTE_PERCENT' | translate }}</label>
         <input id="waste" name="waste" type="number" min="0" max="100" class="input" [(ngModel)]="form.production.wasteRecycledPercent" />
-        @if (err('production.wasteRecycledPercent')) { <p class="field-error">{{ err('production.wasteRecycledPercent') }}</p> }
+        @if (err('production.wasteRecycledPercent')) { <p class="field-error">{{ err('production.wasteRecycledPercent') | say }}</p> }
       </div>
     </div>
     <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -114,7 +114,7 @@
       <div>
         <label class="label" for="km">{{ 'SUSTAINABILITY.DISTANCE' | translate }}</label>
         <input id="km" name="km" type="number" min="0" max="50000" class="input" [(ngModel)]="form.logistics.transportDistanceKm" />
-        @if (err('logistics.transportDistanceKm')) { <p class="field-error">{{ err('logistics.transportDistanceKm') }}</p> }
+        @if (err('logistics.transportDistanceKm')) { <p class="field-error">{{ err('logistics.transportDistanceKm') | say }}</p> }
       </div>
     </div>
     <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">

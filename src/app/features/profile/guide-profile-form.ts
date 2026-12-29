@@ -8,6 +8,8 @@ import { StatusBadge } from '@shared/ui/status-badge';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
 import { numberOrNull, splitList, textOrNull } from '@shared/utils/format';
+import { SayPipe } from '@shared/ui/pipes';
+import { Message } from '@shared/utils/message';
 
 /**
  * The guide's public profile. Visitors see the guide only when certified by MarocSphere, switched
@@ -15,7 +17,7 @@ import { numberOrNull, splitList, textOrNull } from '@shared/utils/format';
  */
 @Component({
   selector: 'app-guide-profile-form',
-  imports: [FormsModule, TranslatePipe, StateView, StatusBadge],
+  imports: [FormsModule, TranslatePipe, SayPipe, StateView, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (state() === 'loading') {
@@ -49,19 +51,19 @@ import { numberOrNull, splitList, textOrNull } from '@shared/utils/format';
             <div>
               <label class="label" for="years">{{ 'GUIDE_PROFILE.YEARS' | translate }}</label>
               <input id="years" name="years" type="number" min="0" max="80" class="input" [(ngModel)]="form.yearsOfExperience" />
-              @if (err('yearsOfExperience')) { <p class="field-error">{{ err('yearsOfExperience') }}</p> }
+              @if (err('yearsOfExperience')) { <p class="field-error">{{ err('yearsOfExperience') | say }}</p> }
             </div>
             <div>
               <label class="label" for="languages">{{ 'GUIDE_PROFILE.LANGUAGES' | translate }}</label>
               <input id="languages" name="languages" class="input" [(ngModel)]="form.languages" placeholder="fr, en, ar" />
               <p class="hint">{{ 'EXPERIENCE.LANGUAGES_HINT' | translate }}</p>
-              @if (err('languages')) { <p class="field-error">{{ err('languages') }}</p> }
+              @if (err('languages')) { <p class="field-error">{{ err('languages') | say }}</p> }
             </div>
             <div>
               <label class="label" for="specialties">{{ 'GUIDE_PROFILE.SPECIALTIES' | translate }}</label>
               <input id="specialties" name="specialties" class="input" [(ngModel)]="form.specialties" />
               <p class="hint">{{ 'GUIDE_PROFILE.SPECIALTIES_HINT' | translate }}</p>
-              @if (err('specialties')) { <p class="field-error">{{ err('specialties') }}</p> }
+              @if (err('specialties')) { <p class="field-error">{{ err('specialties') | say }}</p> }
             </div>
             <div class="sm:col-span-2">
               <label class="label" for="bio">{{ 'ARTISAN_PROFILE.BIO' | translate }}</label>
@@ -89,7 +91,7 @@ export class GuideProfileForm implements OnInit {
   protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly profile = signal<GuideProfile | null>(null);
   protected readonly saving = signal(false);
-  protected readonly errors = signal<Record<string, string>>({});
+  protected readonly errors = signal<Record<string, Message>>({});
   protected form = { bio: '', city: '', languages: '', specialties: '', yearsOfExperience: null as number | null, licenseNumber: '', available: false };
 
   ngOnInit(): void {
@@ -108,7 +110,7 @@ export class GuideProfileForm implements OnInit {
   }
 
   /** The API names list entries `languages[1]`: shown under the list. */
-  protected err(field: string): string {
+  protected err(field: string): Message {
     const errors = this.errors();
     return errors[field] ?? Object.entries(errors).find(([k]) => k.startsWith(`${field}[`))?.[1] ?? '';
   }

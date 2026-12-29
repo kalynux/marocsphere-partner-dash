@@ -11,6 +11,7 @@ import { StatusBadge } from '@shared/ui/status-badge';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
 import { textOrNull } from '@shared/utils/format';
+import { Message } from '@shared/utils/message';
 
 interface Position {
   latitude: number;
@@ -98,7 +99,7 @@ export class VisitPointForm implements OnInit, OnDestroy {
   protected readonly locating = signal(false);
   protected readonly locationRefused = signal(false);
   protected readonly mapFailed = signal(false);
-  protected readonly errors = signal<Record<string, string>>({});
+  protected readonly errors = signal<Record<string, Message>>({});
   protected form = { directions: '', hours: '', shown: false };
 
   private readonly mapEl = viewChild<ElementRef<HTMLElement>>('map');

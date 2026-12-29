@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { Availability, Window } from '@core/models/partner';
 import { errorKey, fieldErrors } from '../utils/errors';
 import { localeOf } from '../utils/format';
+import { messageText } from '../utils/message';
 import { DayPipe } from './pipes';
 import { Icon } from './icon';
 import { StateView } from './state';
@@ -111,9 +112,10 @@ export class AvailabilityEditor implements OnInit {
       error: (e: unknown) => {
         this.saving.set(false);
         const fields = fieldErrors(e);
-        // `weekly[3].end` → "Wednesday 09:00–10:00: The window is shorter than one session".
+        // `weekly[3].end` → "Wednesday 09:00–10:00: shorter than one session (120 min)".
         this.problems.set(
-          Object.entries(fields).map(([path, message]) => {
+          Object.entries(fields).map(([path, wrong]) => {
+            const message = messageText(wrong, this.translate);
             const m = /^weekly\[(\d+)\]/.exec(path);
             const w = m ? weekly[Number(m[1])] : null;
             return w ? `${this.dayNames()[w.dayOfWeek]} ${w.start}–${w.end}: ${message}` : message;

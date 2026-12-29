@@ -7,6 +7,8 @@ import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors, problemsOf } from '@shared/utils/errors';
 import { fromCentimes, numberOrNull, splitList, textOrNull, toCentimes } from '@shared/utils/format';
 import { problemKeys } from '@shared/utils/publish-problems';
+import { SayPipe } from '@shared/ui/pipes';
+import { Message } from '@shared/utils/message';
 
 interface Draft {
   title: string;
@@ -45,7 +47,7 @@ function draftOf(e: Experience | null): Draft {
 /** An experience's description. A draft needs a title and a category only; publishing needs the rest. */
 @Component({
   selector: 'app-experience-form',
-  imports: [FormsModule, TranslatePipe],
+  imports: [FormsModule, TranslatePipe, SayPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience-form.html',
 })
@@ -58,7 +60,7 @@ export class ExperienceForm implements OnInit {
 
   protected readonly categories = EXPERIENCE_CATEGORIES;
   protected draft: Draft = draftOf(null);
-  protected readonly errors = signal<Record<string, string>>({});
+  protected readonly errors = signal<Record<string, Message>>({});
   protected readonly problems = signal<string[]>([]);
   protected readonly saving = signal(false);
 
@@ -67,7 +69,7 @@ export class ExperienceForm implements OnInit {
   }
 
   /** The API names list entries `included[2]`: shown under the list. */
-  protected err(field: string): string {
+  protected err(field: string): Message {
     const errors = this.errors();
     return errors[field] ?? Object.entries(errors).find(([k]) => k.startsWith(`${field}[`))?.[1] ?? '';
   }
@@ -77,7 +79,7 @@ export class ExperienceForm implements OnInit {
     const d = this.draft;
     const price = toCentimes(d.pricePerPerson);
     if (d.pricePerPerson.trim() && price === null) {
-      this.errors.set({ pricePerPerson: 'AMOUNT' });
+      this.errors.set({ pricePerPerson: 'COMMON.AMOUNT_INVALID' });
       return;
     }
     const body: ExperienceRequest = {

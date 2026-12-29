@@ -5,11 +5,12 @@ import { Address } from '@core/models/account';
 import { PRODUCT_CATEGORIES, Product, ProductCategory, ProductRequest } from '@core/models/partner';
 import { ArtisanService } from '@core/services/artisan.service';
 import { AddressFields, emptyAddress } from '@shared/ui/address-fields';
-import { CountryPipe } from '@shared/ui/pipes';
+import { CountryPipe, SayPipe } from '@shared/ui/pipes';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors, problemsOf } from '@shared/utils/errors';
 import { fromCentimes, numberOrNull, splitList, textOrNull, toCentimes } from '@shared/utils/format';
 import { problemKeys } from '@shared/utils/publish-problems';
+import { Message } from '@shared/utils/message';
 
 /** The form's own state: amounts as typed (MAD), lists as text. */
 interface Draft {
@@ -90,7 +91,7 @@ function addressOrNull(a: Address): Address | null {
  */
 @Component({
   selector: 'app-product-form',
-  imports: [FormsModule, TranslatePipe, AddressFields, CountryPipe],
+  imports: [FormsModule, TranslatePipe, SayPipe, AddressFields, CountryPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-form.html',
 })
@@ -103,7 +104,7 @@ export class ProductForm implements OnInit {
 
   protected readonly categories = PRODUCT_CATEGORIES;
   protected draft: Draft = draftOf(null);
-  protected readonly errors = signal<Record<string, string>>({});
+  protected readonly errors = signal<Record<string, Message>>({});
   protected readonly problems = signal<string[]>([]);
   protected readonly saving = signal(false);
   /** An artisan who ships abroad cannot publish without the customs data. */
@@ -118,7 +119,7 @@ export class ProductForm implements OnInit {
     return CUSTOMS_EXAMPLES[this.draft.category]?.[part] ?? '';
   }
 
-  protected err(field: string): string {
+  protected err(field: string): Message {
     return this.errors()[field] ?? '';
   }
 
@@ -129,11 +130,11 @@ export class ProductForm implements OnInit {
   protected submit(): void {
     if (this.saving()) return;
     const d = this.draft;
-    const local: Record<string, string> = {};
+    const local: Record<string, Message> = {};
     const price = toCentimes(d.sale.price);
     const perPerson = toCentimes(d.workshop.pricePerPerson);
-    if (d.sale.price.trim() && price === null) local['sale.price'] = 'AMOUNT';
-    if (d.workshop.pricePerPerson.trim() && perPerson === null) local['workshop.pricePerPerson'] = 'AMOUNT';
+    if (d.sale.price.trim() && price === null) local['sale.price'] = 'COMMON.AMOUNT_INVALID';
+    if (d.workshop.pricePerPerson.trim() && perPerson === null) local['workshop.pricePerPerson'] = 'COMMON.AMOUNT_INVALID';
     if (Object.keys(local).length) {
       this.errors.set(local);
       return;

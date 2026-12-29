@@ -26,8 +26,8 @@ describe('errorKey', () => {
 
 describe('fieldErrors and problemsOf', () => {
   it('reads field messages of a validation error only', () => {
-    expect(fieldErrors(apiError(400, 'VALIDATION_ERROR', { fields: { price: 'must be positive' } }))).toEqual({
-      price: 'must be positive',
+    expect(fieldErrors(apiError(400, 'VALIDATION_ERROR', { fields: { price: 'A price is required' } }))).toEqual({
+      price: 'FIELD.REQUIRED',
     });
     expect(fieldErrors(apiError(409, 'CONFLICT', { fields: { price: 'x' } }))).toEqual({});
   });

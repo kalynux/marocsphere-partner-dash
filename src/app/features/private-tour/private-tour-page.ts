@@ -10,11 +10,13 @@ import { StateView } from '@shared/ui/state';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
 import { fromCentimes, numberOrNull, toCentimes } from '@shared/utils/format';
+import { SayPipe } from '@shared/ui/pipes';
+import { Message } from '@shared/utils/message';
 
 /** The private tour: the guide's own offer, booked by the hour, and its weekly times. */
 @Component({
   selector: 'app-private-tour-page',
-  imports: [FormsModule, TranslatePipe, AvailabilityEditor, ResendVerification, StateView],
+  imports: [FormsModule, TranslatePipe, SayPipe, AvailabilityEditor, ResendVerification, StateView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="page-title">{{ 'PRIVATE_TOUR.TITLE' | translate }}</h1>
@@ -37,22 +39,22 @@ import { fromCentimes, numberOrNull, toCentimes } from '@shared/utils/format';
           <div>
             <label class="label" for="price">{{ 'PRIVATE_TOUR.PRICE_PER_HOUR' | translate }}</label>
             <input id="price" name="price" class="input" inputmode="decimal" [(ngModel)]="form.price" />
-            @if (err('pricePerHour')) { <p class="field-error">{{ err('pricePerHour') === 'AMOUNT' ? ('COMMON.AMOUNT_INVALID' | translate) : err('pricePerHour') }}</p> }
+            @if (err('pricePerHour')) { <p class="field-error">{{ err('pricePerHour') | say }}</p> }
           </div>
           <div>
             <label class="label" for="min">{{ 'PRIVATE_TOUR.MIN_HOURS' | translate }}</label>
             <input id="min" name="min" type="number" min="1" max="12" class="input" [(ngModel)]="form.minHours" />
-            @if (err('minHours')) { <p class="field-error">{{ err('minHours') }}</p> }
+            @if (err('minHours')) { <p class="field-error">{{ err('minHours') | say }}</p> }
           </div>
           <div>
             <label class="label" for="max">{{ 'PRIVATE_TOUR.MAX_HOURS' | translate }}</label>
             <input id="max" name="max" type="number" min="1" max="12" class="input" [(ngModel)]="form.maxHours" />
-            @if (err('maxHours')) { <p class="field-error">{{ err('maxHours') }}</p> }
+            @if (err('maxHours')) { <p class="field-error">{{ err('maxHours') | say }}</p> }
           </div>
           <div>
             <label class="label" for="notice">{{ 'PRODUCT.MIN_NOTICE' | translate }}</label>
             <input id="notice" name="notice" type="number" min="0" max="168" class="input" [(ngModel)]="form.minNoticeHours" />
-            @if (err('minNoticeHours')) { <p class="field-error">{{ err('minNoticeHours') }}</p> }
+            @if (err('minNoticeHours')) { <p class="field-error">{{ err('minNoticeHours') | say }}</p> }
           </div>
         </div>
         @if (unconfirmed()) {
@@ -80,7 +82,7 @@ export class PrivateTourPage implements OnInit {
   protected form = { enabled: false, price: '', minHours: 2 as number | null, maxHours: 6 as number | null, minNoticeHours: 24 as number | null };
   protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly saving = signal(false);
-  protected readonly errors = signal<Record<string, string>>({});
+  protected readonly errors = signal<Record<string, Message>>({});
   /** Switching the tour on was refused: the address waits for its confirmation. */
   protected readonly unconfirmed = signal(false);
   protected readonly numberOrNull = numberOrNull;
@@ -102,7 +104,7 @@ export class PrivateTourPage implements OnInit {
     });
   }
 
-  protected err(field: string): string {
+  protected err(field: string): Message {
     return this.errors()[field] ?? '';
   }
 
@@ -110,7 +112,7 @@ export class PrivateTourPage implements OnInit {
     if (this.saving()) return;
     const price = toCentimes(this.form.price);
     if (this.form.price.trim() && price === null) {
-      this.errors.set({ pricePerHour: 'AMOUNT' });
+      this.errors.set({ pricePerHour: 'COMMON.AMOUNT_INVALID' });
       return;
     }
     const body: PrivateTour = {

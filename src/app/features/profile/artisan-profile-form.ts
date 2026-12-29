@@ -9,13 +9,15 @@ import { StateView } from '@shared/ui/state';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
 import { textOrNull } from '@shared/utils/format';
+import { SayPipe } from '@shared/ui/pipes';
+import { Message } from '@shared/utils/message';
 
 type Coop = { mode: 'none' } | { mode: 'existing'; ref: CooperativeRef } | { mode: 'new'; name: string };
 
 /** The artisan's public profile, cooperative and the address the carrier collects parcels from. */
 @Component({
   selector: 'app-artisan-profile-form',
-  imports: [FormsModule, TranslatePipe, AddressFields, StateView],
+  imports: [FormsModule, TranslatePipe, SayPipe, AddressFields, StateView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './artisan-profile-form.html',
 })
@@ -27,7 +29,7 @@ export class ArtisanProfileForm implements OnInit {
   protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly profile = signal<ArtisanProfile | null>(null);
   protected readonly saving = signal(false);
-  protected readonly errors = signal<Record<string, string>>({});
+  protected readonly errors = signal<Record<string, Message>>({});
   protected readonly coop = signal<Coop>({ mode: 'none' });
   protected readonly coopQuery = signal('');
   protected readonly coopResults = signal<CooperativeRef[]>([]);
@@ -51,7 +53,7 @@ export class ArtisanProfileForm implements OnInit {
     });
   }
 
-  protected err(field: string): string {
+  protected err(field: string): Message {
     return this.errors()[field] ?? '';
   }
 

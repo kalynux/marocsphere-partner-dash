@@ -12,7 +12,7 @@
           <select id="craft" name="craft" class="input" required [(ngModel)]="form.craftCategory">
             @for (c of crafts; track c) { <option [value]="c">{{ 'CRAFT.' + c | translate }}</option> }
           </select>
-          @if (err('craftCategory')) { <p class="field-error">{{ err('craftCategory') }}</p> }
+          @if (err('craftCategory')) { <p class="field-error">{{ err('craftCategory') | say }}</p> }
         </div>
         <div>
           <label class="label" for="city">{{ 'ARTISAN_PROFILE.CITY' | translate }}</label>
@@ -57,7 +57,7 @@
       @if (coop().mode !== 'none') {
         <button type="button" class="btn-ghost" (click)="independent()">{{ 'ARTISAN_PROFILE.LEAVE_COOPERATIVE' | translate }}</button>
       }
-      @if (err('cooperativeId') || err('cooperativeName')) { <p class="field-error">{{ err('cooperativeId') || err('cooperativeName') }}</p> }
+      @if (err('cooperativeId') || err('cooperativeName')) { <p class="field-error">{{ err('cooperativeId') || err('cooperativeName') | say }}</p> }
     </section>
 
     <section class="card space-y-4">

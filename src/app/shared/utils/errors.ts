@@ -1,4 +1,5 @@
 import { ApiError } from '@core/api/api-error';
+import { fieldMessage } from './field-message';
 import { Message } from './message';
 
 /**
@@ -52,10 +53,11 @@ export function errorKey(e: unknown, known: Record<string, string> = {}): Messag
   }
 }
 
-/** The field messages of a `400 VALIDATION_ERROR` (the API's English sentences), or `{}`. */
-export function fieldErrors(e: unknown): Record<string, string> {
+/** What to say under each wrong field of a `400 VALIDATION_ERROR`, by the field's path; else `{}`. */
+export function fieldErrors(e: unknown): Record<string, Message> {
   const error = ApiError.from(e);
-  return error.code === 'VALIDATION_ERROR' ? error.fields : {};
+  if (error.code !== 'VALIDATION_ERROR') return {};
+  return Object.fromEntries(Object.entries(error.fields).map(([path, sentence]) => [path, fieldMessage(sentence)]));
 }
 
 /** The publish problems of a `409 …_NOT_PUBLISHABLE` (`details.problems`), or `[]`. */

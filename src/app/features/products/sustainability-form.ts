@@ -7,6 +7,8 @@ import { ArtisanService } from '@core/services/artisan.service';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
 import { numberOrNull, textOrNull } from '@shared/utils/format';
+import { SayPipe } from '@shared/ui/pipes';
+import { Message } from '@shared/utils/message';
 
 function formOf(s: Sustainability | null): SustainabilityForm {
   return {
@@ -43,7 +45,7 @@ function formOf(s: Sustainability | null): SustainabilityForm {
 /** The sustainability questionnaire of one product; the server computes the score and the badge. */
 @Component({
   selector: 'app-sustainability-form',
-  imports: [FormsModule, TranslatePipe, DecimalPipe],
+  imports: [FormsModule, TranslatePipe, SayPipe, DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './sustainability-form.html',
 })
@@ -57,7 +59,7 @@ export class SustainabilityFormView implements OnInit {
 
   protected form: SustainabilityForm = formOf(null);
   protected readonly result = signal<Sustainability | null>(null);
-  protected readonly errors = signal<Record<string, string>>({});
+  protected readonly errors = signal<Record<string, Message>>({});
   protected readonly saving = signal(false);
   protected readonly sources = SOURCES;
   protected readonly energies = ENERGY_SOURCES;
@@ -69,7 +71,7 @@ export class SustainabilityFormView implements OnInit {
     this.result.set(this.current());
   }
 
-  protected err(field: string): string {
+  protected err(field: string): Message {
     return this.errors()[field] ?? '';
   }
 
