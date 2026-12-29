@@ -63,20 +63,23 @@ function draftOf(p: Product | null): Draft {
   };
 }
 
-/** What to write for customs, as an example per category. In English on every screen: so are the lines themselves. */
-const CUSTOMS_EXAMPLES: Record<ProductCategory, { hsCode: string; description: string; material: string } | null> = {
-  TEXTILES: { hsCode: '6304.92', description: 'Handwoven cotton cushion cover', material: 'Cotton' },
-  HOME_DECOR: { hsCode: '8306.29', description: 'Decorative brass ornament', material: 'Brass' },
-  JEWELRY: { hsCode: '7113.11', description: 'Handmade silver necklace', material: 'Silver' },
+/**
+ * What to write for customs, as an example per category. In English on every screen: so are the lines themselves.
+ * A code is given only once a carrier or customs confirmed it: a wrong one, copied, holds the parcel up.
+ */
+const CUSTOMS_EXAMPLES: Record<ProductCategory, { hsCode?: string; description: string; material: string } | null> = {
+  TEXTILES: { description: 'Handwoven cotton cushion cover', material: 'Cotton' },
+  HOME_DECOR: { description: 'Decorative brass ornament', material: 'Brass' },
+  JEWELRY: { description: 'Handmade silver necklace', material: 'Silver' },
   POTTERY_CERAMICS: { hsCode: '6912.00', description: 'Glazed earthenware cooking pot', material: 'Clay' },
-  LEATHERWORK: { hsCode: '4202.21', description: 'Handmade leather handbag', material: 'Leather' },
-  METALWORK: { hsCode: '7418.10', description: 'Hammered copper tray', material: 'Copper' },
-  WOODWORK: { hsCode: '4420.90', description: 'Thuya wood jewellery box', material: 'Wood' },
-  BEAUTY_WELLNESS: { hsCode: '3304.99', description: 'Skin care cream with argan oil', material: 'Argan oil' },
-  FOOD_SPICES: { hsCode: '0910.91', description: 'Mixed ground spices', material: 'Spices' },
-  MUSICAL_INSTRUMENTS: { hsCode: '9206.00', description: 'Handmade goatskin drum', material: 'Wood and goatskin' },
-  CARPETS_RUGS: { hsCode: '5701.10', description: 'Hand-knotted wool carpet', material: 'Wool' },
-  BASKETRY: { hsCode: '4602.19', description: 'Handwoven palm leaf basket', material: 'Palm leaves' },
+  LEATHERWORK: { description: 'Handmade leather handbag', material: 'Leather' },
+  METALWORK: { description: 'Hammered copper tray', material: 'Copper' },
+  WOODWORK: { description: 'Thuya wood jewellery box', material: 'Wood' },
+  BEAUTY_WELLNESS: { description: 'Skin care cream with argan oil', material: 'Argan oil' },
+  FOOD_SPICES: { description: 'Mixed ground spices', material: 'Spices' },
+  MUSICAL_INSTRUMENTS: { description: 'Handmade goatskin drum', material: 'Wood and goatskin' },
+  CARPETS_RUGS: { description: 'Hand-knotted wool carpet', material: 'Wool' },
+  BASKETRY: { description: 'Handwoven palm leaf basket', material: 'Palm leaves' },
   OTHER: null,
 };
 

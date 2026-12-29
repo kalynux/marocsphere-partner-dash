@@ -1,3 +1,4 @@
+import { TestBed } from '@angular/core/testing';
 import { ApiError } from '@core/api/api-error';
 import { ImageRef, Product } from '@core/models/partner';
 import { openPage } from '../../testing/pages';
@@ -76,6 +77,16 @@ describe('a product page', () => {
     expect(page.text()).toContain('LISTING.NOT_SOLD_ABROAD');
     expect(page.text()).toContain('PUBLISH_PROBLEM.HS_CODE');
     expect(page.text()).toContain('Something new');
+  });
+
+  it('gives an HS code as an example only where one was confirmed', async () => {
+    const hint = async (category: Product['category']) => {
+      const page = await open({ [GET]: product({ category }) });
+      return ['hsCode', 'description'].map((f) => page.el.querySelector<HTMLInputElement>('#customs-' + f)!.placeholder);
+    };
+    expect(await hint('POTTERY_CERAMICS')).toEqual(['6912.00', 'Glazed earthenware cooking pot']);
+    TestBed.resetTestingModule();
+    expect(await hint('LEATHERWORK')).toEqual(['', 'Handmade leather handbag']);
   });
 
   it('gives the browser each size once', async () => {
