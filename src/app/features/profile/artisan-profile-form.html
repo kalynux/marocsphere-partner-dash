@@ -50,6 +50,7 @@
             @for (c of coopResults(); track c.id) {
               <li><button type="button" class="block w-full px-3 py-2 text-start text-sm hover:bg-muted" (click)="choose(c)">{{ c.name }}@if (c.city) { <span class="text-muted-foreground"> · {{ c.city }}</span> }</button></li>
             }
+            @if (coopError()) { <li class="field-error px-3 py-2">{{ coopError() | say }}</li> }
             <li><button type="button" class="block w-full px-3 py-2 text-start text-sm font-semibold text-primary hover:bg-muted" (click)="createNamed()">{{ 'ARTISAN_PROFILE.CREATE_COOPERATIVE' | translate: { name: coopQuery().trim() } }}</button></li>
           </ul>
         }

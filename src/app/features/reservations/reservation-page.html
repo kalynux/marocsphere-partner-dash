@@ -115,13 +115,13 @@
             <dd>{{ r.unitPrice | mad }}</dd>
           </div>
           <div class="flex justify-between">
-            <dt class="text-muted-foreground">{{ 'RESERVATION.AMOUNT' | translate }}</dt>
+            <dt class="text-muted-foreground">{{ (r.status === 'REJECTED' || r.status === 'EXPIRED' || r.status === 'PENDING_PAYMENT' ? 'RESERVATION.AMOUNT_NOT_CHARGED' : 'RESERVATION.AMOUNT') | translate }}</dt>
             <dd class="shrink-0 whitespace-nowrap font-semibold">{{ r.amount | mad }}</dd>
           </div>
           @if (share(); as s) {
             <div class="flex justify-between">
               <dt class="text-muted-foreground">{{ 'RESERVATION.COMMISSION' | translate: { percent: r.commissionPercent } }}</dt>
-              <dd>−{{ s.commission | mad }}</dd>
+              <dd class="shrink-0 whitespace-nowrap">−{{ s.commission | mad }}</dd>
             </div>
             <div class="flex justify-between border-t border-border pt-2">
               <dt class="text-muted-foreground">{{ 'RESERVATION.NET' | translate }}</dt>

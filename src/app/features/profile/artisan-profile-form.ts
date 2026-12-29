@@ -33,6 +33,7 @@ export class ArtisanProfileForm implements OnInit {
   protected readonly coop = signal<Coop>({ mode: 'none' });
   protected readonly coopQuery = signal('');
   protected readonly coopResults = signal<CooperativeRef[]>([]);
+  protected readonly coopError = signal<Message>('');
   protected readonly hasPickup = signal(false);
   protected pickup: Address = emptyAddress();
   protected form = { craftCategory: '', bio: '', city: '', exportEligible: false };
@@ -60,13 +61,20 @@ export class ArtisanProfileForm implements OnInit {
   /** Looks for cooperatives as the artisan types (at least 2 letters or digits). */
   protected search(q: string): void {
     this.coopQuery.set(q);
+    this.coopError.set('');
     if (this.searchTimer) clearTimeout(this.searchTimer);
     if (q.replace(/[^\p{L}\p{N}]/gu, '').length < 2) {
       this.coopResults.set([]);
       return;
     }
     this.searchTimer = setTimeout(() => {
-      this.artisans.cooperatives(q).subscribe({ next: (list) => this.coopResults.set(list), error: () => this.coopResults.set([]) });
+      this.artisans.cooperatives(q).subscribe({
+        next: (list) => q === this.coopQuery() && this.coopResults.set(list),
+        error: (e: unknown) => {
+          this.coopResults.set([]);
+          this.coopError.set(errorKey(e));
+        },
+      });
     }, 250);
   }
 
