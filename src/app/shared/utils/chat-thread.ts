@@ -2,6 +2,9 @@ import { signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Message } from '@core/models/partner';
 import { Query } from '@core/api/api';
+import { ApiError } from '@core/api/api-error';
+import { errorKey } from './errors';
+import { Message as Said } from './message';
 
 const PAGE = 50;
 
@@ -14,7 +17,7 @@ export class ChatThread {
   readonly loading = signal(false);
   readonly sending = signal(false);
   readonly hasOlder = signal(false);
-  readonly error = signal('');
+  readonly error = signal<Said>('');
   private id: string | null = null;
   private polling = false;
 
@@ -35,9 +38,9 @@ export class ChatThread {
         this.hasOlder.set(list.length === PAGE);
         this.loading.set(false);
       },
-      error: () => {
+      error: (e: unknown) => {
         this.loading.set(false);
-        this.error.set('ERRORS.GENERIC');
+        this.error.set(errorKey(e));
       },
     });
   }
@@ -90,9 +93,9 @@ export class ChatThread {
           this.messages.update((current) => merge(current, [message]));
           resolve(true);
         },
-        error: () => {
+        error: (e: unknown) => {
           this.sending.set(false);
-          this.error.set('CHAT.ERROR_SEND');
+          this.error.set(ApiError.from(e).retryAfterSeconds === null ? 'CHAT.ERROR_SEND' : errorKey(e, { RATE_LIMITED: 'CHAT.ERROR_TOO_FAST' }));
           resolve(false);
         },
       });

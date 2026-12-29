@@ -2,6 +2,7 @@ import { signal } from '@angular/core';
 import { Observable, Subscription } from 'rxjs';
 import { Page, PageMeta, Query } from '@core/api/api';
 import { errorKey } from './errors';
+import { Message } from './message';
 
 /**
  * A list the API pages: the current page, its meta, loading and failure. `query` is asked again
@@ -12,7 +13,7 @@ export class PagedList<T> {
   readonly items = signal<T[]>([]);
   readonly meta = signal<PageMeta | null>(null);
   readonly loading = signal(true);
-  readonly error = signal('');
+  readonly error = signal<Message>('');
   private running: Subscription | null = null;
 
   constructor(

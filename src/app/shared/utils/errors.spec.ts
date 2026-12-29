@@ -19,7 +19,8 @@ describe('errorKey', () => {
     expect(errorKey(new HttpErrorResponse({ status: 0 }))).toBe('ERRORS.NETWORK');
     expect(errorKey(apiError(400, 'VALIDATION_ERROR'))).toBe('ERRORS.VALIDATION');
     expect(errorKey(apiError(413, 'UPLOAD_TOO_LARGE'))).toBe('IMAGES.ERROR_TOO_LARGE');
-    expect(errorKey(apiError(500, 'SOMETHING_NEW'))).toBe('ERRORS.GENERIC');
+    expect(errorKey(apiError(400, 'SOMETHING_NEW'))).toBe('ERRORS.GENERIC');
+    expect(errorKey(apiError(500, 'INTERNAL_SERVER_ERROR'))).toEqual({ key: 'ERRORS.GENERIC_REFERENCE', params: { requestId: 'r' } });
   });
 });
 

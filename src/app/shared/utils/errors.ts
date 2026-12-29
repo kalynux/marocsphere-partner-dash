@@ -1,11 +1,16 @@
 import { ApiError } from '@core/api/api-error';
+import { Message } from './message';
 
 /**
- * The translation key of a failure. Codes the pages handle themselves come first in `known`
- * (a map from error code to key); then the generic ones.
+ * What to say of a failure. Codes the pages handle themselves come first in `known` (a map from
+ * error code to key); then the generic ones. A `429` carries the time to wait, and a server bug
+ * the reference that finds it in the server's logs: show the answer with the `say` pipe or a toast.
  */
-export function errorKey(e: unknown, known: Record<string, string> = {}): string {
+export function errorKey(e: unknown, known: Record<string, string> = {}): Message {
   const error = ApiError.from(e);
+  if (error.retryAfterSeconds !== null) {
+    return { key: known[error.code] ?? 'ERRORS.RATE_LIMITED', params: { retryAfterSeconds: error.retryAfterSeconds } };
+  }
   if (known[error.code]) return known[error.code];
   switch (error.code) {
     case 'NETWORK_ERROR':
@@ -21,6 +26,8 @@ export function errorKey(e: unknown, known: Record<string, string> = {}): string
       return 'ERRORS.FORBIDDEN';
     case 'AUTH_WRONG_PASSWORD':
       return 'ERRORS.WRONG_PASSWORD';
+    case 'EMAIL_NOT_VERIFIED':
+      return 'EMAIL_VERIFICATION.REFUSED';
     case 'UPLOAD_NOT_AN_IMAGE':
       return 'IMAGES.ERROR_NOT_IMAGE';
     case 'UPLOAD_TOO_LARGE':
@@ -31,8 +38,10 @@ export function errorKey(e: unknown, known: Record<string, string> = {}): string
     case 'STORAGE_UNAVAILABLE':
     case 'PAYMENT_UNAVAILABLE':
     case 'SHIPPING_UNAVAILABLE':
+    case 'SYSTEM_NOT_READY':
       return 'ERRORS.UNAVAILABLE';
     default:
+      if (error.status >= 500 && error.requestId) return { key: 'ERRORS.GENERIC_REFERENCE', params: { requestId: error.requestId } };
       return 'ERRORS.GENERIC';
   }
 }

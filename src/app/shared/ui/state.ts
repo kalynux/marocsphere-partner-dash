@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Message } from '../utils/message';
+import { SayPipe } from './pipes';
 
 /** Loading, failure with a retry, and "nothing here yet" for a list or a page. */
 @Component({
   selector: 'app-state',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, SayPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @switch (kind()) {
@@ -16,18 +18,18 @@ import { TranslatePipe } from '@ngx-translate/core';
       }
       @case ('error') {
         <div class="card py-10 text-center">
-          <p class="text-sm text-muted-foreground">{{ (message() || 'ERRORS.GENERIC') | translate }}</p>
+          <p class="text-sm text-muted-foreground">{{ message() || 'ERRORS.GENERIC' | say }}</p>
           <button type="button" class="btn-ghost mt-3" (click)="retry.emit()">{{ 'COMMON.RETRY' | translate }}</button>
         </div>
       }
       @case ('empty') {
-        <div class="card py-10 text-center text-sm text-muted-foreground">{{ message() | translate }}</div>
+        <div class="card py-10 text-center text-sm text-muted-foreground">{{ message() | say }}</div>
       }
     }
   `,
 })
 export class StateView {
   readonly kind = input.required<'loading' | 'error' | 'empty'>();
-  readonly message = input('');
+  readonly message = input<Message>('');
   readonly retry = output<void>();
 }

@@ -2,12 +2,12 @@ import { AfterViewChecked, ChangeDetectionStrategy, Component, ElementRef, input
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ChatThread } from '../utils/chat-thread';
-import { WhenPipe } from './pipes';
+import { SayPipe, WhenPipe } from './pipes';
 
 /** One conversation's messages and the box to write in. Sticks to the bottom as messages arrive. */
 @Component({
   selector: 'app-chat-view',
-  imports: [FormsModule, TranslatePipe, WhenPipe],
+  imports: [FormsModule, TranslatePipe, SayPipe, WhenPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div #scroller class="flex-1 space-y-3 overflow-y-auto p-4">
@@ -34,7 +34,7 @@ import { WhenPipe } from './pipes';
       }
     </div>
     @if (thread().error()) {
-      <p class="px-4 text-sm text-destructive">{{ thread().error() | translate }}</p>
+      <p class="px-4 text-sm text-destructive" role="alert">{{ thread().error() | say }}</p>
     }
     @if (closed()) {
       <p class="border-t border-border p-4 text-center text-sm text-muted-foreground">{{ closed() | translate }}</p>

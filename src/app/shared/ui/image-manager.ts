@@ -4,7 +4,9 @@ import { firstValueFrom } from 'rxjs';
 import { ImageRoutes } from '@core/services/artisan.service';
 import { ImageRef } from '@core/models/partner';
 import { errorKey } from '../utils/errors';
+import { Message } from '../utils/message';
 import { Icon } from './icon';
+import { SayPipe } from './pipes';
 
 const MAX_IMAGES = 10;
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -17,7 +19,7 @@ const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
  */
 @Component({
   selector: 'app-image-manager',
-  imports: [TranslatePipe, Icon],
+  imports: [TranslatePipe, SayPipe, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -28,7 +30,7 @@ const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
       </label>
     </div>
     @if (error()) {
-      <p class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{{ error() | translate }}</p>
+      <p class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{{ error() | say }}</p>
     }
     @if (images().length) {
       <ul class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -75,7 +77,7 @@ export class ImageManager implements OnInit {
 
   protected readonly images = signal<ImageRef[]>([]);
   protected readonly busy = signal(false);
-  protected readonly error = signal('');
+  protected readonly error = signal<Message>('');
   protected readonly max = MAX_IMAGES;
 
   ngOnInit(): void {
