@@ -2,16 +2,13 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Address } from '@core/models/account';
-import { ArtisanProfile, CooperativeRef } from '@core/models/partner';
+import { ArtisanProfile, CRAFTS, CooperativeRef } from '@core/models/partner';
 import { ArtisanService } from '@core/services/artisan.service';
 import { AddressFields, emptyAddress } from '@shared/ui/address-fields';
 import { StateView } from '@shared/ui/state';
 import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
 import { textOrNull } from '@shared/utils/format';
-
-/** The crafts offered at sign-up on the public site (landing's sign-up form); any other text is allowed. */
-const CRAFTS = ['Tapis', 'Poterie', 'Maroquinerie', 'Bijouterie', 'Broderie', 'Menuiserie', 'Zellige', 'Autre'];
 
 type Coop = { mode: 'none' } | { mode: 'existing'; ref: CooperativeRef } | { mode: 'new'; name: string };
 
@@ -95,7 +92,7 @@ export class ArtisanProfileForm implements OnInit {
     this.errors.set({});
     this.artisans
       .updateMe({
-        craftCategory: this.form.craftCategory.trim(),
+        craftCategory: this.form.craftCategory,
         bio: textOrNull(this.form.bio),
         city: textOrNull(this.form.city),
         cooperativeId: c.mode === 'existing' ? c.ref.id : null,

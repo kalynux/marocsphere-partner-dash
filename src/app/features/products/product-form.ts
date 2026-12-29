@@ -16,7 +16,7 @@ interface Draft {
   category: ProductCategory;
   materials: string;
   manufacturingProcess: string;
-  sale: { enabled: boolean; price: string; stock: number | null; weightGrams: number | null; lengthCm: number | null; widthCm: number | null; heightCm: number | null };
+  sale: { enabled: boolean; price: string; stock: number | null; weightGrams: number | null; lengthCm: number | null; widthCm: number | null; heightCm: number | null; hsCode: string; customsDescription: string; customsMaterial: string; countryOfOrigin: string };
   workshop: {
     enabled: boolean;
     pricePerPerson: string;
@@ -43,6 +43,10 @@ function draftOf(p: Product | null): Draft {
       lengthCm: p?.sale?.lengthCm ?? null,
       widthCm: p?.sale?.widthCm ?? null,
       heightCm: p?.sale?.heightCm ?? null,
+      hsCode: p?.sale?.customs?.hsCode ?? '',
+      customsDescription: p?.sale?.customs?.description ?? '',
+      customsMaterial: p?.sale?.customs?.material ?? '',
+      countryOfOrigin: p?.sale?.customs?.countryOfOrigin ?? 'MA',
     },
     workshop: {
       enabled: p?.workshop?.enabled ?? false,
@@ -122,6 +126,12 @@ export class ProductForm implements OnInit {
         lengthCm: numberOrNull(d.sale.lengthCm),
         widthCm: numberOrNull(d.sale.widthCm),
         heightCm: numberOrNull(d.sale.heightCm),
+        customs: {
+          hsCode: textOrNull(d.sale.hsCode),
+          description: textOrNull(d.sale.customsDescription),
+          material: textOrNull(d.sale.customsMaterial),
+          countryOfOrigin: d.sale.countryOfOrigin,
+        },
       },
       workshop: {
         enabled: d.workshop.enabled,

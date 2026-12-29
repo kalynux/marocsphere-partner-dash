@@ -507,6 +507,10 @@
     "BACK": "My products",
     "CATEGORY": "Category",
     "CREATED": "Draft created. Now add some photos.",
+    "CUSTOMS_DESCRIPTION": "Description in English",
+    "CUSTOMS_HINT": "Required to publish if you ship abroad. Write in English: these lines are printed on the parcel’s invoice.",
+    "CUSTOMS_MATERIAL": "Main material in English",
+    "CUSTOMS_TITLE": "Customs, for parcels abroad",
     "DELETED": "Product deleted",
     "DELETE_TEXT": "It leaves every list and its photos are erased. Past orders stay. This cannot be undone.",
     "DELETE_TITLE": "Delete this product?",
@@ -516,6 +520,8 @@
     "ERROR_MUST_STAY_PUBLISHABLE": "A published product must keep the sale or the workshop on. Unpublish it first.",
     "ERROR_NOT_PUBLISHABLE": "Some details are still missing to publish.",
     "HEIGHT": "Height (cm)",
+    "HS_CODE": "Customs code (HS)",
+    "HS_CODE_HINT": "6 to 10 digits. Check it with customs or your carrier.",
     "LENGTH": "Length (cm)",
     "MATERIALS": "Materials",
     "MATERIALS_HINT": "Separated by commas.",
@@ -775,5 +781,21 @@
     "TITLE_GUIDE": "My meeting point",
     "USE_CENTRE": "Put the point at the centre of the map",
     "USE_LOCATION": "I am there: use my location"
+  },
+  "CRAFT": {
+    "CARPETS": "Carpets and rugs",
+    "WEAVING": "Weaving",
+    "EMBROIDERY": "Embroidery",
+    "POTTERY": "Pottery and ceramics",
+    "ZELLIGE": "Zellige",
+    "LEATHERWORK": "Leatherwork",
+    "JEWELRY": "Jewelry",
+    "WOODWORK": "Woodwork",
+    "METALWORK": "Metalwork",
+    "BASKETRY": "Basketry",
+    "MUSICAL_INSTRUMENTS": "Musical instruments",
+    "COSMETICS": "Natural cosmetics",
+    "FOOD": "Local food products",
+    "OTHER": "Other craft"
   }
 }

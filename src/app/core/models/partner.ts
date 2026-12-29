@@ -126,6 +126,32 @@ export const PRODUCT_CATEGORIES = [
 ] as const;
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
+/** What an artisan does: the API's codes. Not a product category. */
+export const CRAFTS = [
+  'CARPETS',
+  'WEAVING',
+  'EMBROIDERY',
+  'POTTERY',
+  'ZELLIGE',
+  'LEATHERWORK',
+  'JEWELRY',
+  'WOODWORK',
+  'METALWORK',
+  'BASKETRY',
+  'MUSICAL_INSTRUMENTS',
+  'COSMETICS',
+  'FOOD',
+  'OTHER',
+] as const;
+
+/** What customs ask for a parcel abroad, in English. */
+export interface CustomsData {
+  hsCode: string | null;
+  description: string | null;
+  material: string | null;
+  countryOfOrigin?: string;
+}
+
 export interface SaleOption {
   enabled: boolean;
   price: number | null;
@@ -135,6 +161,7 @@ export interface SaleOption {
   lengthCm: number | null;
   widthCm: number | null;
   heightCm: number | null;
+  customs?: CustomsData | null;
 }
 
 export interface WorkshopOption {

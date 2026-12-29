@@ -9,10 +9,9 @@
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label class="label" for="craft">{{ 'ARTISAN_PROFILE.CRAFT' | translate }}</label>
-          <input id="craft" name="craft" class="input" maxlength="80" list="crafts" required [(ngModel)]="form.craftCategory" />
-          <datalist id="crafts">
-            @for (c of crafts; track c) { <option [value]="c"></option> }
-          </datalist>
+          <select id="craft" name="craft" class="input" required [(ngModel)]="form.craftCategory">
+            @for (c of crafts; track c) { <option [value]="c">{{ 'CRAFT.' + c | translate }}</option> }
+          </select>
           @if (err('craftCategory')) { <p class="field-error">{{ err('craftCategory') }}</p> }
         </div>
         <div>
@@ -74,7 +73,7 @@
     </section>
 
     <div class="flex justify-end">
-      <button type="submit" class="btn-primary" [disabled]="saving() || !form.craftCategory.trim()">{{ (saving() ? 'COMMON.SAVING' : 'COMMON.SAVE') | translate }}</button>
+      <button type="submit" class="btn-primary" [disabled]="saving() || !form.craftCategory">{{ (saving() ? 'COMMON.SAVING' : 'COMMON.SAVE') | translate }}</button>
     </div>
   </form>
 }

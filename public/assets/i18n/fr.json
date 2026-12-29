@@ -507,6 +507,10 @@
     "BACK": "Mes produits",
     "CATEGORY": "Catégorie",
     "CREATED": "Brouillon créé. Ajoutez maintenant des photos.",
+    "CUSTOMS_DESCRIPTION": "Description en anglais",
+    "CUSTOMS_HINT": "Obligatoire pour publier si vous livrez à l’étranger. À remplir en anglais : ces lignes sont imprimées sur la facture du colis.",
+    "CUSTOMS_MATERIAL": "Matière principale en anglais",
+    "CUSTOMS_TITLE": "Douane, pour l’étranger",
     "DELETED": "Produit supprimé",
     "DELETE_TEXT": "Il disparaît de toutes les listes et ses photos sont effacées. Les commandes passées restent. Cette action est définitive.",
     "DELETE_TITLE": "Supprimer ce produit ?",
@@ -516,6 +520,8 @@
     "ERROR_MUST_STAY_PUBLISHABLE": "Un produit publié doit garder la vente ou l’atelier activé. Retirez-le d’abord du site.",
     "ERROR_NOT_PUBLISHABLE": "Il manque encore des informations pour publier.",
     "HEIGHT": "Hauteur (cm)",
+    "HS_CODE": "Code douanier (SH)",
+    "HS_CODE_HINT": "6 à 10 chiffres. Vérifiez-le auprès de la douane ou de votre transporteur.",
     "LENGTH": "Longueur (cm)",
     "MATERIALS": "Matériaux",
     "MATERIALS_HINT": "Séparés par des virgules.",
@@ -775,5 +781,21 @@
     "TITLE_GUIDE": "Mon point de rendez-vous",
     "USE_CENTRE": "Mettre le point au centre de la carte",
     "USE_LOCATION": "Je suis sur place : utiliser ma position"
+  },
+  "CRAFT": {
+    "CARPETS": "Tapis",
+    "WEAVING": "Tissage",
+    "EMBROIDERY": "Broderie",
+    "POTTERY": "Poterie et céramique",
+    "ZELLIGE": "Zellige",
+    "LEATHERWORK": "Maroquinerie",
+    "JEWELRY": "Bijouterie",
+    "WOODWORK": "Menuiserie",
+    "METALWORK": "Dinanderie et ferronnerie",
+    "BASKETRY": "Vannerie",
+    "MUSICAL_INSTRUMENTS": "Instruments de musique",
+    "COSMETICS": "Cosmétiques naturels",
+    "FOOD": "Produits du terroir",
+    "OTHER": "Autre métier"
   }
 }
