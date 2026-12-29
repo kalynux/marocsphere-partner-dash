@@ -27,7 +27,16 @@ COPY . .
 # A missing translation shows the raw key to partners; refuse to build one.
 RUN node scripts/check-i18n.mjs
 # The production configuration swaps in src/environments/environment.prod.ts.
-RUN npx ng build --configuration production
+# RELEASE is the image's own tag (sha-xxxxxxx, from release.yml): the error reports carry it. Declared
+# here, not above, so a new release reuses the install layer.
+ARG RELEASE=""
+RUN npx ng build --configuration production --define "APP_RELEASE='${RELEASE}'"
+
+# The Content-Security-Policy blocks inline scripts. Angular adds one to load the styles unless
+# `inlineCritical` is false (angular.json): the app would then show without its styles.
+RUN ! grep -qE "<script[^>]*>[^<]|onload=" dist/partner-dash/browser/index.html || ( \
+      echo "FATAL: index.html holds an inline script, which the policy of deploy/nginx.conf blocks."; \
+      exit 1 )
 
 # ─── CONFIGURATION GUARD ─────────────────────────────────────────────────────
 # Prove the bundle was built with environment.prod.ts. A build that skipped the file

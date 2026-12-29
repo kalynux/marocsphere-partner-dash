@@ -52,6 +52,12 @@ jobs:
             type=sha,format=short
             type=ref,event=tag
 
+      # The version the app gives in its error reports: the same tag as the one deployed.
+      - id: release
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: echo "sha=$(printf '%s\n' "$TAGS" | grep -oE 'sha-[0-9a-f]+' | head -1)" >> "$GITHUB_OUTPUT"
+
       - uses: docker/build-push-action@v6
         with:
           context: .
@@ -60,6 +66,7 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: RELEASE=${{ steps.release.outputs.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
