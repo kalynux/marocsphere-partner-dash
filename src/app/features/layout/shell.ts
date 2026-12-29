@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Session } from '@core/auth/session';
-import { LanguageService } from '@core/i18n/language.service';
 import { NotificationsService } from '@core/services/notifications.service';
 import { Icon } from '@shared/ui/icon';
+import { LanguageSelect } from '@shared/ui/language-select';
+import { ResendVerification } from '@shared/ui/resend-verification';
 import { environment } from '@env/environment';
 
 interface NavItem {
@@ -35,35 +36,33 @@ const GUIDE: NavItem[] = [
   { path: '/earnings', label: 'NAV.EARNINGS', icon: 'wallet' },
 ];
 
-const LANGUAGES: Record<string, string> = { fr: 'Français', en: 'English', ar: 'العربية' };
-
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, Icon],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, Icon, LanguageSelect, ResendVerification],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './shell.html',
+  host: { '(window:focus)': 'recheck()' },
 })
 export class Shell {
   protected readonly session = inject(Session);
   protected readonly bell = inject(NotificationsService);
-  private readonly language = inject(LanguageService);
-  private readonly translate = inject(TranslateService);
   private readonly router = inject(Router);
 
   protected readonly menuOpen = signal(false);
   protected readonly nav = computed(() => (this.session.role() === 'GUIDE' ? GUIDE : ARTISAN));
   protected readonly roleLabel = computed(() => (this.session.role() === 'GUIDE' ? 'ROLE.GUIDE' : 'ROLE.ARTISAN'));
-  protected readonly languages = Object.entries(LANGUAGES);
-  protected readonly lang = signal(this.translate.getCurrentLang() || 'fr');
+  protected readonly unconfirmed = computed(() => !!this.session.user() && !this.session.user()?.emailVerifiedAt);
   protected readonly siteUrl = environment.siteUrl;
 
   constructor() {
     this.bell.start();
+    // Signed out, here or by a `401`: nothing to count any more.
+    inject(DestroyRef).onDestroy(() => this.bell.stop());
   }
 
-  protected setLanguage(lang: string): void {
-    this.language.setLanguage(lang);
-    this.lang.set(lang);
+  /** The link that confirms the address is often opened in another tab or on a phone. */
+  protected recheck(): void {
+    if (this.unconfirmed()) this.session.refresh();
   }
 
   protected logout(): void {
@@ -74,7 +73,6 @@ export class Shell {
   }
 
   private leave(): void {
-    this.bell.stop();
-    this.router.navigate(['/login']);
+    void this.router.navigate(['/login']);
   }
 }

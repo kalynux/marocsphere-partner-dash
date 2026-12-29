@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Session } from '@core/auth/session';
 import { AccountService } from '@core/services/account.service';
@@ -7,10 +8,10 @@ import { Toasts } from '@shared/ui/toast';
 import { errorKey, fieldErrors } from '@shared/utils/errors';
 import { textOrNull } from '@shared/utils/format';
 
-/** Name, phone, nationality and the language of the emails and notifications. The email cannot change. */
+/** Name, phone, nationality and the language of the emails. The address has its own tab: it changes with a link. */
 @Component({
   selector: 'app-account-form',
-  imports: [FormsModule, TranslatePipe],
+  imports: [FormsModule, RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <form class="card max-w-2xl space-y-4" (ngSubmit)="save()">
@@ -32,8 +33,7 @@ import { textOrNull } from '@shared/utils/format';
         </div>
         <div>
           <label class="label" for="nat">{{ 'ACCOUNT.NATIONALITY' | translate }}</label>
-          <input id="nat" name="nat" class="input uppercase" maxlength="2" [(ngModel)]="form.nationality" placeholder="MA" />
-          <p class="hint">{{ 'ACCOUNT.NATIONALITY_HINT' | translate }}</p>
+          <input id="nat" name="nat" class="input" maxlength="80" [(ngModel)]="form.nationality" />
           @if (err('nationality')) { <p class="field-error">{{ err('nationality') }}</p> }
         </div>
         <div>
@@ -42,14 +42,13 @@ import { textOrNull } from '@shared/utils/format';
             <option value="fr">Français</option>
             <option value="en">English</option>
             <option value="ar">العربية</option>
-            <option value="es">Español</option>
           </select>
           <p class="hint">{{ 'ACCOUNT.LANGUAGE_HINT' | translate }}</p>
         </div>
         <div>
           <label class="label" for="email">{{ 'LOGIN.EMAIL' | translate }}</label>
           <input id="email" name="email" class="input" disabled [value]="session.user()?.email ?? ''" />
-          <p class="hint">{{ 'ACCOUNT.EMAIL_FIXED' | translate }}</p>
+          <p class="hint"><a class="font-semibold text-primary hover:underline" routerLink="/profile" [queryParams]="{ tab: 'email' }">{{ 'EMAIL_CHANGE.TITLE' | translate }}</a></p>
         </div>
       </div>
       <div class="flex justify-end">
@@ -87,7 +86,7 @@ export class AccountForm {
         firstName: this.form.firstName.trim(),
         lastName: this.form.lastName.trim(),
         phone: textOrNull(this.form.phone),
-        nationality: textOrNull(this.form.nationality)?.toUpperCase() ?? null,
+        nationality: textOrNull(this.form.nationality),
         preferredLanguage: this.form.preferredLanguage,
       })
       .subscribe({

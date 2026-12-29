@@ -47,15 +47,7 @@
       </button>
       <div class="flex-1"></div>
 
-      <label class="flex items-center gap-1 text-sm text-muted-foreground">
-        <app-icon name="globe" [size]="18" />
-        <span class="sr-only">{{ 'SHELL.LANGUAGE' | translate }}</span>
-        <select class="bg-transparent text-sm outline-none" [value]="lang()" (change)="setLanguage($any($event.target).value)">
-          @for (l of languages; track l[0]) {
-            <option [value]="l[0]">{{ l[1] }}</option>
-          }
-        </select>
-      </label>
+      <app-language-select />
 
       <a routerLink="/notifications" class="relative rounded-lg p-2 hover:bg-muted" [attr.aria-label]="'NAV.NOTIFICATIONS' | translate">
         <app-icon name="bell" />
@@ -79,6 +71,13 @@
         <app-icon name="logout" />
       </button>
     </header>
+
+    @if (unconfirmed()) {
+      <section class="space-y-2 border-b border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 sm:px-6" [attr.aria-label]="'EMAIL_VERIFICATION.TITLE' | translate">
+        <p>{{ 'EMAIL_VERIFICATION.BANNER' | translate: { email: session.user()?.email } }}</p>
+        <app-resend-verification />
+      </section>
+    }
 
     <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">
       <router-outlet />

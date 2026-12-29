@@ -2,10 +2,10 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { Api } from '../api/api';
 import { Session } from '../auth/session';
-import { Account, AccountFields, SessionAnswer } from '../models/account';
+import { Account, AccountFields, EmailChange, EmailPreferences, SessionAnswer } from '../models/account';
 import { OwnPlatformReview } from '../models/partner';
 
-/** The signed-in user's identity, password and review of MarocSphere (`/api/account/…`). */
+/** The user's identity, address, password, emails and review of MarocSphere (`/api/account/…`), and the links of the mails. */
 @Injectable({ providedIn: 'root' })
 export class AccountService {
   private readonly api = inject(Api);
@@ -21,6 +21,55 @@ export class AccountService {
       .put<SessionAnswer>('/account/password', { currentPassword, newPassword })
       .pipe(tap((a) => this.session.updated(a.user)));
   }
+
+  /** Sends a link to this address if an account has it; the answer never says so. */
+  askPasswordReset(email: string): Observable<null> {
+    return this.api.post('/auth/password-reset', { email });
+  }
+
+  /** Signs nobody in, and ends every session of the account. */
+  resetPassword(token: string, newPassword: string): Observable<null> {
+    return this.api.post('/auth/password-reset/confirm', { token, newPassword });
+  }
+
+  // ── The address ───────────────────────────────────────────────────────────
+
+  /** With the link's token: the account it was sent to, which may not be the one signed in here. */
+  confirmEmail(token: string): Observable<null> {
+    return this.api.post('/auth/email-verification/confirm', { token });
+  }
+
+  /** `null`: a new link is on its way. A time: the address is confirmed already. */
+  resendVerification(): Observable<{ emailVerifiedAt: string | null }> {
+    return this.api.post('/account/email-verification');
+  }
+
+  emailChange(): Observable<EmailChange> {
+    return this.api.get('/account/email/change');
+  }
+
+  /** Sends a link to the new address; the link before stops working. */
+  changeEmail(newEmail: string, currentPassword: string): Observable<EmailChange> {
+    return this.api.post('/account/email', { newEmail, currentPassword });
+  }
+
+  cancelEmailChange(): Observable<null> {
+    return this.api.delete('/account/email/change');
+  }
+
+  confirmEmailChange(token: string): Observable<Account> {
+    return this.api.post<Account>('/account/email/confirm', { token }).pipe(tap((a) => this.session.updated(a)));
+  }
+
+  emailPreferences(): Observable<EmailPreferences> {
+    return this.api.get('/account/email-preferences');
+  }
+
+  saveEmailPreferences(preferences: EmailPreferences): Observable<EmailPreferences> {
+    return this.api.put('/account/email-preferences', preferences);
+  }
+
+  // ── My review of MarocSphere ──────────────────────────────────────────────
 
   platformReview(): Observable<OwnPlatformReview | null> {
     return this.api.get<OwnPlatformReview | null>('/account/platform-review');

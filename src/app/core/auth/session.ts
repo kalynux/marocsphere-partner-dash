@@ -57,6 +57,17 @@ export class Session {
     return this.api.post<null>('/auth/logout').pipe(tap({ next: () => this.set(null), error: () => this.set(null) }));
   }
 
+  /** Reads the account again (confirmed in another tab, changed elsewhere), then calls `done`; quiet on failure. */
+  refresh(done: () => void = () => undefined): void {
+    this.api.get<Account>('/account/me').subscribe({
+      next: (account) => {
+        this.set(account);
+        done();
+      },
+      error: () => done(),
+    });
+  }
+
   /** Called on any `401`: the cookie is gone, expired or revoked. */
   ended(): void {
     if (this.status() === 'signed-in') this.set(null);

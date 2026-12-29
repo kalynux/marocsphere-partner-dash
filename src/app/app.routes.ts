@@ -3,6 +3,11 @@ import { guestGuard, partnerGuard, roleGuard } from '@core/auth/guards';
 
 export const routes: Routes = [
   { path: 'login', canActivate: [guestGuard], loadComponent: () => import('@features/auth/login-page').then((m) => m.LoginPage) },
+  // The addresses the mails link to, open to everyone: never rename them.
+  { path: 'forgot-password', loadComponent: () => import('@features/auth/forgot-password-page').then((m) => m.ForgotPasswordPage) },
+  { path: 'reset-password', loadComponent: () => import('@features/auth/reset-password-page').then((m) => m.ResetPasswordPage) },
+  { path: 'verify-email', loadComponent: () => import('@features/auth/verify-email-page').then((m) => m.VerifyEmailPage) },
+  { path: 'change-email', loadComponent: () => import('@features/auth/change-email-page').then((m) => m.ChangeEmailPage) },
   {
     path: '',
     canActivate: [partnerGuard],

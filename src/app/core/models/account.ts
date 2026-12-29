@@ -16,6 +16,8 @@ export type PartnerRole = 'ARTISAN' | 'GUIDE';
 export interface Account {
   id: string;
   email: string;
+  /** Since when the address is confirmed. `null`: not yet, and nothing can be published. */
+  emailVerifiedAt: string | null;
   role: Role;
   firstName: string;
   lastName: string;
@@ -40,10 +42,26 @@ export interface AccountFields {
   preferredLanguage: string | null;
 }
 
+/** The change of address that waits for its link; every field is `null` when none does. */
+export interface EmailChange {
+  newEmail: string | null;
+  askedAt: string | null;
+  expiresAt: string | null;
+}
+
+/** The two kinds of emails that can be switched off (`true`: sent). */
+export interface EmailPreferences {
+  reviews: boolean;
+  messages: boolean;
+}
+
 /** `account` inside the artisan and guide profiles. */
 export interface AccountSummary {
   userId: string;
   email: string;
+  emailVerifiedAt: string | null;
+  /** Since when nothing is sent to this address: the mail server said that it does not exist. */
+  emailUndeliverableAt: string | null;
   firstName: string;
   lastName: string;
   phone: string | null;

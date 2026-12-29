@@ -1,12 +1,10 @@
 {
   "ACCOUNT": {
-    "EMAIL_FIXED": "L'adresse e-mail ne peut pas être modifiée ici. Écrivez au support pour la changer.",
     "FIRST_NAME": "Prénom",
     "LANGUAGE": "Langue des e-mails",
     "LANGUAGE_HINT": "La langue des messages que MarocSphere vous envoie.",
     "LAST_NAME": "Nom",
     "NATIONALITY": "Nationalité",
-    "NATIONALITY_HINT": "Code du pays en deux lettres (MA, FR…).",
     "PHONE": "Téléphone"
   },
   "ADDRESS": {
@@ -98,6 +96,7 @@
   "CHAT": {
     "EMPTY": "Aucun message pour le moment.",
     "ERROR_SEND": "Le message n'a pas pu être envoyé. Réessayez.",
+    "ERROR_TOO_FAST": "Trop de messages en peu de temps. Votre texte est gardé : réessayez dans {{wait}}.",
     "OLDER": "Messages précédents",
     "PLACEHOLDER": "Écrire un message…",
     "SEND": "Envoyer",
@@ -166,8 +165,10 @@
     "CONFLICT": "Cet élément a changé entre-temps (dans un autre onglet ?). Rechargez la page et réessayez.",
     "FORBIDDEN": "Vous n'avez pas accès à cette action.",
     "GENERIC": "Une erreur s'est produite. Réessayez.",
+    "GENERIC_REFERENCE": "Une erreur s’est produite. Réessayez, ou donnez cette référence au support : {{requestId}}",
     "NETWORK": "Le serveur ne répond pas. Vérifiez votre connexion.",
     "NOT_FOUND": "Cet élément n'existe pas ou plus.",
+    "RATE_LIMITED": "Trop d’essais. Réessayez dans {{wait}}.",
     "UNAVAILABLE": "Le service est momentanément indisponible. Rien n’a changé : réessayez dans un instant.",
     "VALIDATION": "Certains champs sont à corriger.",
     "WRONG_PASSWORD": "Le mot de passe actuel est incorrect."
@@ -252,7 +253,9 @@
   "LOGIN": {
     "EMAIL": "E-mail",
     "ERROR_CREDENTIALS": "E-mail ou mot de passe incorrect.",
+    "ERROR_NO_DASHBOARD": "Ce type de compte ne peut pas encore se connecter.",
     "ERROR_SUSPENDED": "Ce compte est suspendu. Contactez MarocSphere.",
+    "FORGOT": "Mot de passe oublié ?",
     "NO_ACCOUNT": "Pas encore partenaire ?",
     "PASSWORD": "Mot de passe",
     "SIGNING_IN": "Connexion…",
@@ -440,7 +443,7 @@
     "HINT": "Changer le mot de passe déconnecte tous vos autres appareils. Celui-ci reste connecté.",
     "MISMATCH": "Les deux mots de passe ne sont pas identiques.",
     "NEW": "Nouveau mot de passe",
-    "RULE": "8 à 72 caractères.",
+    "RULE": "Au moins 8 caractères, 72 au plus (une lettre accentuée ou arabe compte pour deux).",
     "SUBMIT": "Changer le mot de passe"
   },
   "PAYOUTS": {
@@ -573,6 +576,7 @@
   },
   "PROFILE": {
     "TAB_ACCOUNT": "Identité",
+    "TAB_EMAIL": "E-mail",
     "TAB_PASSWORD": "Mot de passe",
     "TAB_POINT": "Mon point sur la carte",
     "TAB_PROFILE": "Profil public",
@@ -797,5 +801,70 @@
     "COSMETICS": "Cosmétiques naturels",
     "FOOD": "Produits du terroir",
     "OTHER": "Autre métier"
+  },
+  "PASSWORD_RESET": {
+    "ASK_AGAIN": "Demander un autre lien",
+    "ASK_NEW_LINK": "Demander un nouveau lien",
+    "ASK_TEXT": "Indiquez l’adresse de votre compte : nous vous envoyons un lien pour choisir un nouveau mot de passe.",
+    "ASK_TITLE": "Mot de passe oublié",
+    "BACK_TO_LOGIN": "Retour à la connexion",
+    "CHOOSE_TITLE": "Nouveau mot de passe",
+    "DONE": "Votre mot de passe est changé. Connectez-vous avec le nouveau.",
+    "LINK_INVALID": "Ce lien n’est plus valable : il a déjà servi, un lien plus récent l’a remplacé, ou il a plus d’une heure.",
+    "SEND": "Envoyer le lien",
+    "SENT": "Si un compte utilise l’adresse {{email}}, un lien est en route. Il fonctionne pendant une heure."
+  },
+  "EMAIL_VERIFICATION": {
+    "BANNER": "Confirmez votre adresse : nous avons envoyé un lien à {{email}}. En attendant, vous pouvez tout préparer, mais pas publier.",
+    "CONFIRM": "Confirmer mon adresse",
+    "CONFIRMED": "L’adresse est confirmée. Vous pouvez maintenant publier vos offres.",
+    "CONFIRMING": "Confirmation…",
+    "CONTINUE": "Continuer",
+    "ERROR_RATE_LIMITED": "Trop de demandes. Réessayez dans {{wait}}, et regardez dans vos courriers indésirables.",
+    "ERROR_UNDELIVERABLE": "Cette adresse ne reçoit pas de courrier. Corrigez-la si elle contient une erreur ; si elle est juste, écrivez au support.",
+    "LINK_INVALID": "Ce lien n’est plus valable.",
+    "READY": "Appuyez sur le bouton pour confirmer que cette adresse est la vôtre.",
+    "REFUSED": "Confirmez d’abord votre adresse e-mail, avec le lien que nous vous avons envoyé.",
+    "SENDING": "Envoi…",
+    "SEND_AGAIN": "Renvoyer le lien",
+    "SENT": "Un nouveau lien est en route. Regardez aussi dans vos courriers indésirables.",
+    "SIGN_IN_FOR_LINK": "Connectez-vous pour recevoir un nouveau lien.",
+    "SPAM": "Rien reçu ? Regardez aussi dans vos courriers indésirables.",
+    "STATUS_CONFIRMED": "Confirmée",
+    "STATUS_WAITING": "À confirmer",
+    "TITLE": "Confirmer votre adresse e-mail",
+    "WRITE_SUPPORT": "Écrire au support",
+    "WRONG_ADDRESS": "Changer d’adresse"
+  },
+  "EMAIL_CHANGE": {
+    "CANCEL": "Annuler ce changement",
+    "CANCELLED": "Changement annulé : votre adresse reste la même",
+    "CHANGED": "Votre adresse est maintenant {{email}}. Utilisez-la désormais pour vous connecter.",
+    "CONFIRM": "Confirmer ma nouvelle adresse",
+    "CURRENT": "Adresse du compte",
+    "ERROR_ADDRESS": "Indiquez une adresse e-mail valide.",
+    "ERROR_TAKEN": "Un compte existe déjà avec cette adresse.",
+    "ERROR_TAKEN_SINCE": "Un autre compte utilise maintenant cette adresse. Rien n’a changé.",
+    "ERROR_UNCHANGED": "C’est déjà votre adresse.",
+    "HINT": "Nous envoyons un lien à la nouvelle adresse. Votre adresse ne change qu’une fois ce lien utilisé.",
+    "LINK_INVALID": "Ce lien n’est plus valable, ou il a été envoyé pour un autre compte.",
+    "NEW": "Nouvelle adresse",
+    "PAGE_TITLE": "Votre nouvelle adresse",
+    "READY": "Votre compte utilise encore l’adresse {{email}}. Confirmez pour la remplacer par la nouvelle.",
+    "SENT": "Lien envoyé à {{email}}. Il fonctionne pendant une heure.",
+    "SIGN_IN_FIRST": "Connectez-vous d’abord avec votre adresse actuelle, l’ancienne.",
+    "TITLE": "Changer d’adresse e-mail",
+    "TO_PROFILE": "Aller à mon profil",
+    "UNDELIVERABLE": "Cette adresse ne reçoit pas de courrier : nos e-mails ne vous parviennent plus. Changez-la ci-dessous, ou écrivez au support si elle est juste.",
+    "WAITING": "En attente de confirmation : {{email}}",
+    "WAITING_TEXT": "Ouvrez le lien envoyé à cette adresse avant le {{until}}. Regardez aussi dans les courriers indésirables. Pour renvoyer le lien, donnez à nouveau votre mot de passe ci-dessous."
+  },
+  "EMAIL_PREFERENCES": {
+    "HINT": "Les e-mails sur les réservations, les commandes et les paiements sont toujours envoyés. Les notifications de l’espace partenaires ne changent pas.",
+    "MESSAGES": "Messages",
+    "MESSAGES_HINT": "Quand un message vous attend, d’un client ou du support, et quand votre demande au support est close.",
+    "REVIEWS": "Avis",
+    "REVIEWS_HINT": "Quand un client vous a donné un avis.",
+    "TITLE": "Les e-mails que je reçois"
   }
 }

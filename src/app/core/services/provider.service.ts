@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { Api, Page, Query } from '../api/api';
 import { Session } from '../auth/session';
+import { AccountSummary } from '../models/account';
 import {
   Conversation,
   Earning,
@@ -26,6 +27,11 @@ export class ProviderService {
 
   private path(rest: string): string {
     return `${this.session.base()}${rest}`;
+  }
+
+  /** What the API knows of my account besides my identity: whether my address receives mail. */
+  account(): Observable<AccountSummary> {
+    return this.api.get<{ account: AccountSummary }>(this.path('/me')).pipe(map((p) => p.account));
   }
 
   // ── Where travellers may come ─────────────────────────────────────────────

@@ -1,12 +1,10 @@
 {
   "ACCOUNT": {
-    "EMAIL_FIXED": "The email address cannot be changed here. Write to support to change it.",
     "FIRST_NAME": "First name",
     "LANGUAGE": "Email language",
     "LANGUAGE_HINT": "The language of the messages MarocSphere sends you.",
     "LAST_NAME": "Last name",
     "NATIONALITY": "Nationality",
-    "NATIONALITY_HINT": "Two-letter country code (MA, FR…).",
     "PHONE": "Phone"
   },
   "ADDRESS": {
@@ -98,6 +96,7 @@
   "CHAT": {
     "EMPTY": "No messages yet.",
     "ERROR_SEND": "The message could not be sent. Try again.",
+    "ERROR_TOO_FAST": "Too many messages in a short time. Your text is kept: try again in {{wait}}.",
     "OLDER": "Earlier messages",
     "PLACEHOLDER": "Write a message…",
     "SEND": "Send",
@@ -166,8 +165,10 @@
     "CONFLICT": "This changed meanwhile (in another tab?). Reload the page and try again.",
     "FORBIDDEN": "You cannot do this.",
     "GENERIC": "Something went wrong. Try again.",
+    "GENERIC_REFERENCE": "Something went wrong. Try again, or give this reference to support: {{requestId}}",
     "NETWORK": "The server cannot be reached. Check your connection.",
     "NOT_FOUND": "This does not exist, or no longer does.",
+    "RATE_LIMITED": "Too many tries. Try again in {{wait}}.",
     "UNAVAILABLE": "The service is unavailable for a moment. Nothing changed: try again shortly.",
     "VALIDATION": "Some fields need correcting.",
     "WRONG_PASSWORD": "The current password is wrong."
@@ -252,7 +253,9 @@
   "LOGIN": {
     "EMAIL": "Email",
     "ERROR_CREDENTIALS": "Wrong email or password.",
+    "ERROR_NO_DASHBOARD": "This type of account cannot sign in yet.",
     "ERROR_SUSPENDED": "This account is suspended. Contact MarocSphere.",
+    "FORGOT": "Forgot your password?",
     "NO_ACCOUNT": "Not a partner yet?",
     "PASSWORD": "Password",
     "SIGNING_IN": "Signing in…",
@@ -440,7 +443,7 @@
     "HINT": "Changing the password signs out all your other devices. This one stays signed in.",
     "MISMATCH": "The two passwords differ.",
     "NEW": "New password",
-    "RULE": "8 to 72 characters.",
+    "RULE": "At least 8 characters, 72 at most (an accented or Arabic letter counts as two).",
     "SUBMIT": "Change the password"
   },
   "PAYOUTS": {
@@ -573,6 +576,7 @@
   },
   "PROFILE": {
     "TAB_ACCOUNT": "Identity",
+    "TAB_EMAIL": "Email",
     "TAB_PASSWORD": "Password",
     "TAB_POINT": "My point on the map",
     "TAB_PROFILE": "Public profile",
@@ -797,5 +801,70 @@
     "COSMETICS": "Natural cosmetics",
     "FOOD": "Local food products",
     "OTHER": "Other craft"
+  },
+  "PASSWORD_RESET": {
+    "ASK_AGAIN": "Ask for another link",
+    "ASK_NEW_LINK": "Ask for a new link",
+    "ASK_TEXT": "Give the address of your account: we send you a link to choose a new password.",
+    "ASK_TITLE": "Forgotten password",
+    "BACK_TO_LOGIN": "Back to the sign-in",
+    "CHOOSE_TITLE": "New password",
+    "DONE": "Your password was changed. Sign in with the new one.",
+    "LINK_INVALID": "This link is no longer valid: it was used already, a newer one replaced it, or it is more than an hour old.",
+    "SEND": "Send the link",
+    "SENT": "If an account uses the address {{email}}, a link is on its way. It works for one hour."
+  },
+  "EMAIL_VERIFICATION": {
+    "BANNER": "Confirm your address: we sent a link to {{email}}. Until then you can prepare everything, but not publish.",
+    "CONFIRM": "Confirm my address",
+    "CONFIRMED": "The address is confirmed. You can now publish your offers.",
+    "CONFIRMING": "Confirming…",
+    "CONTINUE": "Continue",
+    "ERROR_RATE_LIMITED": "Too many requests. Try again in {{wait}}, and look in your spam folder.",
+    "ERROR_UNDELIVERABLE": "This address does not receive mail. Correct it if it is mistyped; if it is right, write to support.",
+    "LINK_INVALID": "This link is no longer valid.",
+    "READY": "Press the button to confirm that this address is yours.",
+    "REFUSED": "Confirm your email address first, with the link we sent you.",
+    "SENDING": "Sending…",
+    "SEND_AGAIN": "Send the link again",
+    "SENT": "A new link is on its way. Look in your spam folder too.",
+    "SIGN_IN_FOR_LINK": "Sign in to get a new link.",
+    "SPAM": "Nothing yet? Look in your spam folder too.",
+    "STATUS_CONFIRMED": "Confirmed",
+    "STATUS_WAITING": "To confirm",
+    "TITLE": "Confirm your email address",
+    "WRITE_SUPPORT": "Write to support",
+    "WRONG_ADDRESS": "Change the address"
+  },
+  "EMAIL_CHANGE": {
+    "CANCEL": "Cancel this change",
+    "CANCELLED": "Change cancelled: your address stays the same",
+    "CHANGED": "Your address is now {{email}}. Use it from now on to sign in.",
+    "CONFIRM": "Confirm my new address",
+    "CURRENT": "Address of the account",
+    "ERROR_ADDRESS": "Give a valid email address.",
+    "ERROR_TAKEN": "An account already exists with this address.",
+    "ERROR_TAKEN_SINCE": "Another account uses this address now. Nothing changed.",
+    "ERROR_UNCHANGED": "This is already your address.",
+    "HINT": "We send a link to the new address. Your address changes only once that link is used.",
+    "LINK_INVALID": "This link is no longer valid, or it was sent for another account.",
+    "NEW": "New address",
+    "PAGE_TITLE": "Your new address",
+    "READY": "Your account still uses the address {{email}}. Confirm to replace it with the new one.",
+    "SENT": "Link sent to {{email}}. It works for one hour.",
+    "SIGN_IN_FIRST": "Sign in first with your current address, the old one.",
+    "TITLE": "Change the email address",
+    "TO_PROFILE": "Go to my profile",
+    "UNDELIVERABLE": "This address does not receive mail: our emails no longer reach you. Change it below, or write to support if it is right.",
+    "WAITING": "Waiting for confirmation: {{email}}",
+    "WAITING_TEXT": "Open the link sent to this address before {{until}}. Look in the spam folder too. To send the link again, give your password again below."
+  },
+  "EMAIL_PREFERENCES": {
+    "HINT": "Emails about bookings, orders and payments are always sent. The notifications of the partner space do not change.",
+    "MESSAGES": "Messages",
+    "MESSAGES_HINT": "When a message waits for you, from a client or from support, and when your support request is closed.",
+    "REVIEWS": "Reviews",
+    "REVIEWS_HINT": "When a client reviewed you.",
+    "TITLE": "The emails I receive"
   }
 }
