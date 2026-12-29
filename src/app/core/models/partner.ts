@@ -1,6 +1,6 @@
 import { AccountSummary, Address, Role } from './account';
 
-// Shapes of marocsphere-api's partner routes (api-doc/). Money is integer centimes of MAD.
+// Shapes of marocsphere-api's partner routes (docs/partner/). Money is integer centimes of MAD.
 
 // ── Profiles ────────────────────────────────────────────────────────────────
 

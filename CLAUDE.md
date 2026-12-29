@@ -5,8 +5,10 @@ Node 24 · nginx in production. The partner space of MarocSphere: artisans (prod
 sustainability, orders) and guides (experiences, private tour), and for both bookings, reviews,
 messages, support, notifications, earnings, payouts and the bank account. It talks only to
 [marocsphere-api](https://github.com/kalynux/marocsphere-api) under `/api/artisan`,
-`/api/guide`, `/api/account`, `/api/notifications` and `/api/support`; the API's `api-doc/`
-describes every endpoint.
+`/api/guide`, `/api/account` and a few `/api/public` and `/api/auth` routes. `docs/partner/` describes
+every endpoint this app calls: start with its `README.md` and `basics.md`; its `CHANGELOG.md` says
+what changed. It is a copy of the API repo's `docs/partner/`: never edit it here, copy it again
+when it changes there.
 
 Built at Step 4.2 of the restructure. The plan, decisions (D-n, this app's are D-70) and
 progress log live in the API repo: `docs/restructure/RESTRUCTURE-PLAN.md`. Ambiguity stops the
