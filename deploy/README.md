@@ -18,6 +18,7 @@ The image is built by `.github/workflows/release.yml` and pushed to GHCR. The se
    | `GHCR_OWNER` | the GitHub account that owns the image, lowercase | yes |
    | `PARTNER_DASH_TAG` | `production`, or `sha-xxxxxxx` to pin a build | no (default `production`) |
    | `PARTNER_HOST` | `partner.marocsphere.com` | no |
+   | `HSTS_SECONDS` | how long browsers use only https: `86400` (one day) on the preview, left out in production (one year). `0` makes them forget it | no |
 
    No secret is needed: the app holds none. The API URL, the site URL and the admin URL are in
    `src/environments/environment.prod.ts`, so changing them takes a new image.
@@ -46,7 +47,20 @@ curl -s  https://partner.marocsphere.com/healthz                  # ok
 curl -sI http://partner.marocsphere.com/ | head -1                  # 301 → https
 curl -sI https://partner.marocsphere.com/orders | grep -i cache     # no-cache (the app's page)
 curl -sI https://partner.marocsphere.com/chunk-missing.js | head -1 # 404, not the page
+curl -sI https://partner.marocsphere.com/ | grep -iE 'security-policy|permissions-policy|strict-transport'
 ```
+
+## The Content-Security-Policy
+
+`deploy/nginx.conf` sends it with the page. It is **report only** until it was checked on the preview:
+
+1. Deploy the preview, open every page as an artisan and as a guide with the browser's console open
+   (photos, the map of the profile, a shipping label), and correct what it reports.
+2. Rename `Content-Security-Policy-Report-Only` to `Content-Security-Policy`, deploy the preview, open them again.
+3. Only then production.
+
+What it blocks later comes as an error report named `ContentSecurityPolicyViolation`. An address nobody
+knows is usually a visitor's browser extension.
 
 ## Rolling back
 

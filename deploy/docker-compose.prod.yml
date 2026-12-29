@@ -54,6 +54,9 @@ services:
       traefik.http.routers.ms-partner.entrypoints: websecure
       traefik.http.routers.ms-partner.tls.certresolver: letsencrypt
       traefik.http.routers.ms-partner.service: ms-partner
+      # https only, for this name alone: never includeSubDomains, other services share the domain.
+      traefik.http.routers.ms-partner.middlewares: ms-partner-hsts
+      traefik.http.middlewares.ms-partner-hsts.headers.customresponseheaders.Strict-Transport-Security: "max-age=${HSTS_SECONDS:-31536000}"
       traefik.http.services.ms-partner.loadbalancer.server.port: "80"
 
       # ─── 2. Plain HTTP → HTTPS ───────────────────────────────────────────
