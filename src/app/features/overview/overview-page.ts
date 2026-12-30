@@ -15,14 +15,15 @@ import { StatusBadge } from '@shared/ui/status-badge';
 import { valueOf } from '@shared/utils/resource';
 import { bookingStatusClasses } from '@shared/utils/status-styles';
 import { fullName } from '@shared/utils/format';
+import { NextDepartures } from './next-departures';
 
 /**
- * The first page: what needs doing now (bookings to answer, orders to ship), what is coming,
+ * The first page: what needs doing now (bookings to answer, orders to ship), the departures and what else is coming,
  * and the money. Every figure comes from the API; there is no chart of made-up numbers.
  */
 @Component({
   selector: 'app-overview-page',
-  imports: [RouterLink, TranslatePipe, Icon, MadPipe, NumPipe, WhenPipe, StateView, StatusBadge],
+  imports: [RouterLink, TranslatePipe, Icon, MadPipe, NumPipe, WhenPipe, NextDepartures, StateView, StatusBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './overview-page.html',
 })

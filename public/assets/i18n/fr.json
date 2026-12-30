@@ -514,7 +514,12 @@
     "TO_SHIP": "À expédier",
     "TO_SHIP_TITLE": "Commandes à expédier",
     "UPCOMING_COUNT": "Séances confirmées",
-    "UPCOMING_TITLE": "Prochaines séances"
+    "UPCOMING_TITLE": "Prochaines séances",
+    "NEXT_DEPARTURES": "Vos prochains départs",
+    "RECEIVED_DEPARTURES": "Départs que vous accueillez",
+    "NO_DEPARTURE": "Aucun départ à venir.",
+    "MISSING": "Il en manque {{count}} avant le {{date}}",
+    "PAUSED": "En pause"
   },
   "PACKAGING": {
     "ECO_FRIENDLY": "Écologique",

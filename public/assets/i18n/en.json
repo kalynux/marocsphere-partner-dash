@@ -514,7 +514,12 @@
     "TO_SHIP": "To ship",
     "TO_SHIP_TITLE": "Orders to ship",
     "UPCOMING_COUNT": "Confirmed sessions",
-    "UPCOMING_TITLE": "Coming up"
+    "UPCOMING_TITLE": "Coming up",
+    "NEXT_DEPARTURES": "Your next departures",
+    "RECEIVED_DEPARTURES": "Departures you receive",
+    "NO_DEPARTURE": "No departure to come.",
+    "MISSING": "{{count}} more needed by {{date}}",
+    "PAUSED": "Paused"
   },
   "PACKAGING": {
     "ECO_FRIENDLY": "Eco-friendly",

@@ -514,7 +514,12 @@
     "TO_SHIP": "للإرسال",
     "TO_SHIP_TITLE": "طلبيات للإرسال",
     "UPCOMING_COUNT": "حصص مؤكدة",
-    "UPCOMING_TITLE": "الحصص القادمة"
+    "UPCOMING_TITLE": "الحصص القادمة",
+    "NEXT_DEPARTURES": "رحلاتك القادمة",
+    "RECEIVED_DEPARTURES": "رحلات تستقبلها",
+    "NO_DEPARTURE": "لا توجد رحلة قادمة.",
+    "MISSING": "العدد الناقص قبل {{date}}: {{count}}",
+    "PAUSED": "متوقفة مؤقتا"
   },
   "PACKAGING": {
     "ECO_FRIENDLY": "صديق للبيئة",

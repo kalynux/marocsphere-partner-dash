@@ -5,13 +5,18 @@ import { Departure, DepartureRequest, DepartureSeat } from '../models/departure'
 
 const MINE = '/guide/departures';
 
-/** The guide's departures (`docs/partner/departures.md`). */
+/** The guide's departures, and those an artisan receives (`docs/partner/departures.md`). */
 @Injectable({ providedIn: 'root' })
 export class DeparturesService {
   private readonly api = inject(Api);
 
   list(query: Query): Observable<Page<Departure>> {
     return this.api.page(MINE, query);
+  }
+
+  /** An artisan: those that come to their workshop with their cooperative, the soonest first. */
+  received(): Observable<Departure[]> {
+    return this.api.get('/artisan/departures');
   }
 
   one(id: string): Observable<Departure> {
