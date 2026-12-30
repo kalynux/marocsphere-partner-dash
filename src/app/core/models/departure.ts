@@ -19,6 +19,10 @@ export interface Departure {
   programme: DepartureStep[];
   languages: string[];
   past: boolean;
+  /** The licensed agency that sells it and pays the guide; null: the travellers pay the guide. */
+  seller: { name: string; licenceNumber: string } | null;
+  /** The team is checking something: it is off the site meanwhile. */
+  paused: boolean;
   cancelCause: 'MINIMUM_NOT_REACHED' | 'NOT_APPROVED' | 'HOST' | 'STAFF' | 'HOST_LEFT' | null;
   cancelReason: string | null;
 }

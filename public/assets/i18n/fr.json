@@ -1086,7 +1086,9 @@
     "ERROR_EMPTY": "Personne n’est inscrit.",
     "ERROR_LIMIT": "Vous avez déjà 10 départs à venir.",
     "WAITING": "Liste d’attente",
-    "STILL_COMES": "Vient toujours"
+    "STILL_COMES": "Vient toujours",
+    "SOLD_BY": "L’agence {{name}} (licence {{licence}}) vend ce départ et encaisse les voyageurs. C’est elle qui vous paie : ne prenez pas d’argent sans son reçu.",
+    "PAUSED": "Notre équipe vérifie ce départ. Personne ne peut s’y inscrire pour le moment, et les inscrits gardent leur place. Nous vous contactons."
   },
   "DEPARTURE_STATUS": {
     "PROPOSED": "En cours de lecture",

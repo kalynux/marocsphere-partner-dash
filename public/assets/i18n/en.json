@@ -1086,7 +1086,9 @@
     "ERROR_EMPTY": "Nobody has joined.",
     "ERROR_LIMIT": "You already have 10 departures to come.",
     "WAITING": "Waiting list",
-    "STILL_COMES": "Still coming"
+    "STILL_COMES": "Still coming",
+    "SOLD_BY": "The agency {{name}} (licence {{licence}}) sells this departure and is paid by the travellers. It pays you: take no money without its receipt.",
+    "PAUSED": "Our team is checking this departure. Nobody can join for now, and those who joined keep their place. We will contact you."
   },
   "DEPARTURE_STATUS": {
     "PROPOSED": "Being read",

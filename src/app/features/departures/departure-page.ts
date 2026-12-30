@@ -43,6 +43,8 @@ import { DEPARTURE_ERRORS, DepartureForm } from './departure-form';
       } @else if (d.status === 'OPEN' && !d.past) {
         <p class="mt-3 text-sm text-muted-foreground">{{ 'DEPARTURES.DECIDED_ON' | translate: { date: (d.decideBy | day) } }}</p>
       }
+      @if (d.seller; as s) { <p class="mt-3 rounded-lg bg-muted px-4 py-3 text-sm">{{ 'DEPARTURES.SOLD_BY' | translate: { name: s.name, licence: s.licenceNumber } }}</p> }
+      @if (d.paused) { <p class="mt-3 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">{{ 'DEPARTURES.PAUSED' | translate }}</p> }
       <div class="mt-4 flex flex-wrap gap-2">
         @if (d.status === 'OPEN' || d.status === 'CONFIRMED') {
           <a [href]="siteUrl + '/departures/' + d.id" target="_blank" rel="noopener" class="btn-ghost"><app-icon name="external" [size]="16" /> {{ 'COMMON.VIEW_ON_SITE' | translate }}</a>

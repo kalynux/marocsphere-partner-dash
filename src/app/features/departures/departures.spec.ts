@@ -7,7 +7,7 @@ import { DeparturesPage } from './departures-page';
 const guide = partner({ role: 'GUIDE' });
 const departure = (over: Partial<Departure> = {}): Departure => ({
   id: 'd1', status: 'OPEN', title: 'Vallée', description: 'Marche', city: 'Marrakech', meetingPoint: 'Place', startDate: '2999-03-14', startTime: '09:00', endDate: '2999-03-14', decideBy: '2999-03-10',
-  minPeople: 4, maxPeople: 6, peopleCount: 0, pricePerPerson: 45_000, included: ['Guide'], programme: [{ day: 1, title: 'Marche', details: null }], languages: ['fr'], past: false, cancelCause: null, cancelReason: null, ...over,
+  minPeople: 4, maxPeople: 6, peopleCount: 0, pricePerPerson: 45_000, included: ['Guide'], programme: [{ day: 1, title: 'Marche', details: null }], languages: ['fr'], past: false, seller: null, paused: false, cancelCause: null, cancelReason: null, ...over,
 });
 const one = (d: Departure, seats: unknown[] = []) => ({ 'GET /guide/departures/d1': d, 'GET /guide/departures/d1/seats': seats });
 const open = (answers: Record<string, unknown>, id = 'd1') => openPage(DeparturePage, `/departures/${id}`, answers, guide, 'departures/:id');
