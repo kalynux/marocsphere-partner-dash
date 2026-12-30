@@ -29,6 +29,7 @@ const ARTISAN: NavItem[] = [
 const GUIDE: NavItem[] = [
   { path: '/', label: 'NAV.OVERVIEW', icon: 'home', exact: true },
   { path: '/experiences', label: 'NAV.EXPERIENCES', icon: 'map' },
+  { path: '/departures', label: 'DEPARTURES.TITLE', icon: 'user' },
   { path: '/private-tour', label: 'NAV.PRIVATE_TOUR', icon: 'clock' },
   { path: '/reservations', label: 'NAV.RESERVATIONS', icon: 'calendar' },
   { path: '/messages', label: 'NAV.MESSAGES', icon: 'chat' },

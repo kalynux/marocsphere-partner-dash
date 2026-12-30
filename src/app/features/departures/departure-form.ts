@@ -1,0 +1,132 @@
+import { ChangeDetectionStrategy, Component, OnInit, inject, input, output, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+import { Departure, DepartureRequest, DepartureStep } from '@core/models/departure';
+import { DeparturesService } from '@core/services/departures.service';
+import { Icon } from '@shared/ui/icon';
+import { SayPipe } from '@shared/ui/pipes';
+import { Toasts } from '@shared/ui/toast';
+import { errorKey, fieldErrors } from '@shared/utils/errors';
+import { fromCentimes, languageTags, numberOrNull, splitList, textOrNull, toCentimes } from '@shared/utils/format';
+import { Message } from '@shared/utils/message';
+
+/** What the API refuses, in this app's words. */
+export const DEPARTURE_ERRORS: Record<string, string> = {
+  PROVIDER_BUSY: 'DEPARTURES.ERROR_BUSY',
+  DEPARTURE_HOST_NOT_LISTED: 'DEPARTURES.ERROR_NOT_LISTED',
+  DEPARTURE_LOCKED: 'DEPARTURES.ERROR_LOCKED',
+  DEPARTURE_CLOSED: 'DEPARTURES.ERROR_CLOSED',
+  DEPARTURE_EMPTY: 'DEPARTURES.ERROR_EMPTY',
+  DEPARTURE_LIMIT_REACHED: 'DEPARTURES.ERROR_LIMIT',
+};
+const DAYS = [1, 2, 3];
+
+/** A departure's description. Once someone joined, what they agreed to no longer changes. */
+@Component({
+  selector: 'app-departure-form',
+  imports: [FormsModule, TranslatePipe, Icon, SayPipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './departure-form.html',
+})
+export class DepartureForm implements OnInit {
+  private readonly departures = inject(DeparturesService);
+  private readonly toasts = inject(Toasts);
+
+  readonly departure = input<Departure | null>(null);
+  readonly saved = output<Departure>();
+
+  protected readonly days = DAYS;
+  protected draft = draftOf(null);
+  protected readonly steps = signal<{ day: number; title: string; details: string }[]>([]);
+  protected readonly errors = signal<Record<string, Message>>({});
+  protected readonly saving = signal(false);
+
+  ngOnInit(): void {
+    const d = this.departure();
+    this.draft = draftOf(d);
+    this.steps.set((d?.programme ?? [{ day: 1, title: '', details: null } as DepartureStep]).map((s) => ({ ...s, details: s.details ?? '' })));
+  }
+
+  protected locked(): boolean {
+    return (this.departure()?.peopleCount ?? 0) > 0;
+  }
+
+  protected err(field: string): Message {
+    return this.errors()[field] ?? '';
+  }
+
+  /** A wrong step is told under the programme. */
+  protected programmeError(): Message {
+    return this.err('programme') || (Object.entries(this.errors()).find(([path]) => path.startsWith('programme'))?.[1] ?? '');
+  }
+
+  protected addStep(): void {
+    this.steps.update((list) => [...list, { day: list.at(-1)?.day ?? 1, title: '', details: '' }]);
+  }
+
+  protected removeStep(index: number): void {
+    this.steps.update((list) => list.filter((_, i) => i !== index));
+  }
+
+  protected submit(): void {
+    if (this.saving()) return;
+    const f = this.draft;
+    const price = toCentimes(f.pricePerPerson);
+    if (price === null) {
+      this.errors.set({ pricePerPerson: 'COMMON.AMOUNT_INVALID' });
+      return;
+    }
+    const body: DepartureRequest = {
+      title: f.title.trim(),
+      description: f.description.trim(),
+      city: f.city.trim(),
+      meetingPoint: f.meetingPoint.trim(),
+      startDate: f.startDate,
+      startTime: f.startTime,
+      endDate: f.endDate || f.startDate,
+      decideBy: f.decideBy,
+      minPeople: numberOrNull(f.minPeople),
+      maxPeople: numberOrNull(f.maxPeople),
+      pricePerPerson: price,
+      included: splitList(f.included, /\n/),
+      programme: this.steps()
+        .filter((s) => s.title.trim())
+        .map((s) => ({ day: Number(s.day), title: s.title.trim(), details: textOrNull(s.details) }))
+        .sort((a, b) => a.day - b.day),
+      languages: languageTags(f.languages),
+    };
+    const d = this.departure();
+    this.saving.set(true);
+    this.errors.set({});
+    (d ? this.departures.update(d.id, body) : this.departures.create(body)).subscribe({
+      next: (saved) => {
+        this.saving.set(false);
+        this.toasts.success(d ? 'COMMON.SAVED' : saved.status === 'PROPOSED' ? 'DEPARTURES.PROPOSED' : 'DEPARTURES.OPENED');
+        this.saved.emit(saved);
+      },
+      error: (err: unknown) => {
+        this.saving.set(false);
+        this.errors.set(fieldErrors(err));
+        this.toasts.error(errorKey(err, DEPARTURE_ERRORS));
+      },
+    });
+  }
+}
+
+function draftOf(d: Departure | null) {
+  return {
+    title: d?.title ?? '',
+    description: d?.description ?? '',
+    city: d?.city ?? '',
+    meetingPoint: d?.meetingPoint ?? '',
+    startDate: d?.startDate ?? '',
+    startTime: d?.startTime ?? '09:00',
+    endDate: d?.endDate ?? '',
+    decideBy: d?.decideBy ?? '',
+    minPeople: d?.minPeople ?? (4 as number | null),
+    maxPeople: d?.maxPeople ?? (10 as number | null),
+    pricePerPerson: fromCentimes(d?.pricePerPerson),
+    included: (d?.included ?? []).join('\n'),
+    languages: (d?.languages ?? []).join(', '),
+  };
+}

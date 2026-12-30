@@ -40,6 +40,21 @@ export function orderStatusClasses(status: string): string {
   }
 }
 
+export function departureStatusClasses(status: string): string {
+  switch (status) {
+    case 'PROPOSED':
+      return AMBER;
+    case 'OPEN':
+      return BLUE;
+    case 'CONFIRMED':
+      return GREEN;
+    case 'CANCELLED':
+      return RED;
+    default:
+      return GREY;
+  }
+}
+
 export function publishStatusClasses(status: string): string {
   switch (status) {
     case 'PUBLISHED':

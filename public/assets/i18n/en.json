@@ -390,6 +390,34 @@
     "SUPPORT_CONVERSATION_CLOSED": {
       "MESSAGE": "Support closed your request. Write again if needed.",
       "TITLE": "Support request closed"
+    },
+    "PROVIDER_DEPARTURE_JOINED": {
+      "TITLE": "Someone joined",
+      "MESSAGE": "{{people}} place(s) taken in “{{departureTitle}}”."
+    },
+    "PROVIDER_DEPARTURE_LEFT": {
+      "TITLE": "Places given back",
+      "MESSAGE": "{{people}} place(s) given back in “{{departureTitle}}”."
+    },
+    "PROVIDER_DEPARTURE_APPROVED": {
+      "TITLE": "Your departure is online",
+      "MESSAGE": "“{{departureTitle}}” is on the site. Your next departures will be online at once."
+    },
+    "PROVIDER_DEPARTURE_CONFIRMED": {
+      "TITLE": "Departure confirmed",
+      "MESSAGE": "Enough travellers joined: “{{departureTitle}}” leaves on {{startAt}}."
+    },
+    "PROVIDER_DEPARTURE_CANCELLED_MINIMUM_NOT_REACHED": {
+      "TITLE": "Departure cancelled",
+      "MESSAGE": "Too few travellers had joined “{{departureTitle}}” by the deadline."
+    },
+    "PROVIDER_DEPARTURE_CANCELLED_NOT_APPROVED": {
+      "TITLE": "Departure cancelled",
+      "MESSAGE": "Our team did not approve “{{departureTitle}}” in time. You can offer it on another date."
+    },
+    "PROVIDER_DEPARTURE_CANCELLED_STAFF": {
+      "TITLE": "Departure cancelled",
+      "MESSAGE": "Our team cancelled “{{departureTitle}}”: {{reason}}"
     }
   },
   "NOT_FOUND": {
@@ -1005,5 +1033,64 @@
     "TEXT": "Tell us what is wrong. The MarocSphere team looks at it, and the person will not know it was you.",
     "TITLE_MESSAGE": "Report this message",
     "TITLE_REVIEW": "Report this review"
+  },
+  "DEPARTURES": {
+    "TITLE": "Departures",
+    "SUBTITLE": "Set a date and a programme: travellers who do not know each other join, and you leave as soon as there are enough of them.",
+    "NEW": "Offer a departure",
+    "NEW_HELP": "An outing or a workshop of three days at most. Our team reads your first departure before it goes online; the next ones are online at once.",
+    "EMPTY": "You have not offered a departure yet.",
+    "PEOPLE": "{{count}} joined · minimum {{min}}, maximum {{max}}",
+    "PER_PERSON": "per person",
+    "NOT_INCLUDED": "Neither the transport to the meeting point nor the nights are part of a departure.",
+    "PAID_THERE": "Travellers pay you on the spot.",
+    "WHEN": "Date, places and price",
+    "START_DATE": "First day",
+    "START_TIME": "Meeting time",
+    "END_DATE": "Last day",
+    "END_DATE_HINT": "Leave empty for a single day.",
+    "DECIDE_BY": "Deadline to join",
+    "DECIDE_BY_HINT": "At least two days before it leaves. If people are missing, it is cancelled by itself the day after.",
+    "MIN": "Minimum of travellers",
+    "MAX": "Maximum of travellers",
+    "DAY": "Day",
+    "STEP": "Step",
+    "DETAILS": "Details (optional)",
+    "ADD_STEP": "Add a step",
+    "OPEN": "Offer this departure",
+    "LOCKED": "Travellers have joined: the city, the dates, the minimum and the price no longer change.",
+    "PROPOSED": "Departure sent to our team",
+    "OPENED": "Departure online",
+    "WAITS": "Our team is reading your first departure. We will tell you as soon as it is online.",
+    "DECIDED_ON": "Deadline to join: {{date}}.",
+    "CONFIRM": "Leave anyway",
+    "CONFIRM_TEXT": "The minimum is not reached. Confirm this departure with {{count}} traveller(s)? They will be told.",
+    "CONFIRMED": "Departure confirmed",
+    "CANCEL": "Cancel the departure",
+    "CANCEL_TEXT": "This is final. The travellers who joined will read your reason.",
+    "CANCELLED": "Departure cancelled",
+    "TRAVELLERS": "Who comes",
+    "NOBODY": "Nobody has joined yet.",
+    "A_TRAVELLER": "A traveller",
+    "PLACES": "{{count}} place(s)",
+    "CAUSE_MINIMUM_NOT_REACHED": "There were not enough travellers by the deadline.",
+    "CAUSE_NOT_APPROVED": "Our team did not approve it in time.",
+    "CAUSE_HOST": "You cancelled it.",
+    "CAUSE_STAFF": "Our team cancelled it.",
+    "CAUSE_HOST_LEFT": "The account of its organiser is closed.",
+    "ERROR_GONE": "This departure does not exist.",
+    "ERROR_BUSY": "You already have a booking or another departure on these days.",
+    "ERROR_NOT_LISTED": "You must be certified and available to offer a departure.",
+    "ERROR_LOCKED": "Travellers have joined: this no longer changes.",
+    "ERROR_CLOSED": "This departure is cancelled, started, or past its deadline.",
+    "ERROR_EMPTY": "Nobody has joined.",
+    "ERROR_LIMIT": "You already have 10 departures to come."
+  },
+  "DEPARTURE_STATUS": {
+    "PROPOSED": "Being read",
+    "OPEN": "Open to join",
+    "CONFIRMED": "Confirmed",
+    "CANCELLED": "Cancelled",
+    "OVER": "Over"
   }
 }

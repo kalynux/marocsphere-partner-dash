@@ -20,12 +20,17 @@ export function notificationText(n: AppNotification, translate: TranslateService
   if (typeof data['cancelledBy'] === 'string') params['cancelledBy'] = translate.instant(`CANCELLED_BY.${data['cancelledBy']}`);
   // Support writes under no name.
   if (n.kind === 'MESSAGE_RECEIVED' && !data['senderName']) params['senderName'] = translate.instant('NOTIFICATIONS.SUPPORT_TEAM');
-  // One text per outcome of a report.
-  const base = `NOTIF_KIND.${n.kind === 'REPORT_DECIDED' ? `REPORT_DECIDED_${data['outcome']}` : n.kind}`;
+  const base = `NOTIF_KIND.${textKey(n.kind, data)}`;
   const title = translate.instant(`${base}.TITLE`, params) as string;
   if (title === `${base}.TITLE`) return { title: n.title, message: n.message };
   const message = translate.instant(`${base}.MESSAGE`, params) as string;
   return { title, message: message === `${base}.MESSAGE` ? n.message : message };
+}
+
+/** One text per outcome of a report, and per cause of a cancelled departure. */
+function textKey(kind: string, data: Record<string, unknown>): string {
+  if (kind === 'REPORT_DECIDED') return `${kind}_${data['outcome']}`;
+  return kind === 'PROVIDER_DEPARTURE_CANCELLED' ? `${kind}_${data['cause']}` : kind;
 }
 
 /** Where a click on a notification goes in this app, if anywhere. */
@@ -39,6 +44,8 @@ export function notificationLink(n: AppNotification): { path: string[]; query?: 
       return n.refId ? { path: ['/experiences', n.refId] } : null;
     case 'RESERVATION':
       return n.refId ? { path: ['/reservations', n.refId] } : null;
+    case 'DEPARTURE':
+      return n.refId ? { path: ['/departures', n.refId] } : null;
     case 'ORDER':
       return n.refId ? { path: ['/orders', n.refId] } : null;
     case 'REVIEW':

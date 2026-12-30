@@ -55,6 +55,16 @@ export const routes: Routes = [
         loadComponent: () => import('@features/experiences/experience-page').then((m) => m.ExperiencePage),
       },
       {
+        path: 'departures',
+        canActivate: [roleGuard('GUIDE')],
+        loadComponent: () => import('@features/departures/departures-page').then((m) => m.DeparturesPage),
+      },
+      {
+        path: 'departures/:id',
+        canActivate: [roleGuard('GUIDE')],
+        loadComponent: () => import('@features/departures/departure-page').then((m) => m.DeparturePage),
+      },
+      {
         path: 'private-tour',
         canActivate: [roleGuard('GUIDE')],
         loadComponent: () => import('@features/private-tour/private-tour-page').then((m) => m.PrivateTourPage),

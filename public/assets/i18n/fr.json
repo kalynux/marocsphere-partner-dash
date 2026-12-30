@@ -390,6 +390,34 @@
     "SUPPORT_CONVERSATION_CLOSED": {
       "MESSAGE": "Le support a clos votre demande. Écrivez à nouveau si besoin.",
       "TITLE": "Demande au support close"
+    },
+    "PROVIDER_DEPARTURE_JOINED": {
+      "TITLE": "Une inscription",
+      "MESSAGE": "{{people}} place(s) prise(s) pour « {{departureTitle}} »."
+    },
+    "PROVIDER_DEPARTURE_LEFT": {
+      "TITLE": "Des places rendues",
+      "MESSAGE": "{{people}} place(s) rendue(s) pour « {{departureTitle}} »."
+    },
+    "PROVIDER_DEPARTURE_APPROVED": {
+      "TITLE": "Votre départ est en ligne",
+      "MESSAGE": "« {{departureTitle}} » est sur le site. Vos prochains départs seront en ligne aussitôt."
+    },
+    "PROVIDER_DEPARTURE_CONFIRMED": {
+      "TITLE": "Départ confirmé",
+      "MESSAGE": "Assez de voyageurs sont inscrits : « {{departureTitle}} » part le {{startAt}}."
+    },
+    "PROVIDER_DEPARTURE_CANCELLED_MINIMUM_NOT_REACHED": {
+      "TITLE": "Départ annulé",
+      "MESSAGE": "Il manquait des voyageurs pour « {{departureTitle}} » à la date limite."
+    },
+    "PROVIDER_DEPARTURE_CANCELLED_NOT_APPROVED": {
+      "TITLE": "Départ annulé",
+      "MESSAGE": "Notre équipe n’a pas validé « {{departureTitle}} » à temps. Vous pouvez le proposer à une autre date."
+    },
+    "PROVIDER_DEPARTURE_CANCELLED_STAFF": {
+      "TITLE": "Départ annulé",
+      "MESSAGE": "Notre équipe a annulé « {{departureTitle}} » : {{reason}}"
     }
   },
   "NOT_FOUND": {
@@ -1005,5 +1033,64 @@
     "TEXT": "Dites-nous ce qui ne va pas. L’équipe MarocSphere regarde, et la personne ne saura pas que c’est vous.",
     "TITLE_MESSAGE": "Signaler ce message",
     "TITLE_REVIEW": "Signaler cet avis"
+  },
+  "DEPARTURES": {
+    "TITLE": "Départs",
+    "SUBTITLE": "Fixez une date et un programme : des voyageurs qui ne se connaissent pas s’inscrivent, et vous partez dès qu’ils sont assez nombreux.",
+    "NEW": "Proposer un départ",
+    "NEW_HELP": "Une sortie ou un atelier de trois jours au plus. Notre équipe lit votre premier départ avant de le mettre en ligne ; les suivants le sont aussitôt.",
+    "EMPTY": "Vous n’avez pas encore proposé de départ.",
+    "PEOPLE": "{{count}} inscrit(s) · minimum {{min}}, maximum {{max}}",
+    "PER_PERSON": "par personne",
+    "NOT_INCLUDED": "Ni le transport jusqu’au rendez-vous ni l’hébergement ne font partie d’un départ.",
+    "PAID_THERE": "Les voyageurs vous règlent sur place.",
+    "WHEN": "Date, places et prix",
+    "START_DATE": "Premier jour",
+    "START_TIME": "Heure du rendez-vous",
+    "END_DATE": "Dernier jour",
+    "END_DATE_HINT": "Laissez vide pour une seule journée.",
+    "DECIDE_BY": "Date limite d’inscription",
+    "DECIDE_BY_HINT": "Au moins deux jours avant le départ. S’il manque du monde, le départ est annulé tout seul le lendemain.",
+    "MIN": "Minimum de voyageurs",
+    "MAX": "Maximum de voyageurs",
+    "DAY": "Jour",
+    "STEP": "Étape",
+    "DETAILS": "Détails (facultatif)",
+    "ADD_STEP": "Ajouter une étape",
+    "OPEN": "Proposer ce départ",
+    "LOCKED": "Des voyageurs sont inscrits : la ville, les dates, le minimum et le prix ne changent plus.",
+    "PROPOSED": "Départ envoyé à notre équipe",
+    "OPENED": "Départ en ligne",
+    "WAITS": "Notre équipe lit votre premier départ. Vous serez prévenu dès qu’il est en ligne.",
+    "DECIDED_ON": "Date limite d’inscription : {{date}}.",
+    "CONFIRM": "Partir quand même",
+    "CONFIRM_TEXT": "Le minimum n’est pas atteint. Confirmer ce départ avec {{count}} voyageur(s) ? Ils seront prévenus.",
+    "CONFIRMED": "Départ confirmé",
+    "CANCEL": "Annuler le départ",
+    "CANCEL_TEXT": "C’est définitif. Les voyageurs inscrits liront votre raison.",
+    "CANCELLED": "Départ annulé",
+    "TRAVELLERS": "Qui vient",
+    "NOBODY": "Personne n’est encore inscrit.",
+    "A_TRAVELLER": "Un voyageur",
+    "PLACES": "{{count}} place(s)",
+    "CAUSE_MINIMUM_NOT_REACHED": "Il n’y avait pas assez de voyageurs à la date limite.",
+    "CAUSE_NOT_APPROVED": "Notre équipe ne l’a pas validé à temps.",
+    "CAUSE_HOST": "Vous l’avez annulé.",
+    "CAUSE_STAFF": "Notre équipe l’a annulé.",
+    "CAUSE_HOST_LEFT": "Le compte de l’organisateur est fermé.",
+    "ERROR_GONE": "Ce départ n’existe pas.",
+    "ERROR_BUSY": "Vous avez déjà une réservation ou un autre départ ces jours-là.",
+    "ERROR_NOT_LISTED": "Il faut être certifié et disponible pour proposer un départ.",
+    "ERROR_LOCKED": "Des voyageurs sont inscrits : ces informations ne changent plus.",
+    "ERROR_CLOSED": "Ce départ est annulé, commencé, ou la date limite est passée.",
+    "ERROR_EMPTY": "Personne n’est inscrit.",
+    "ERROR_LIMIT": "Vous avez déjà 10 départs à venir."
+  },
+  "DEPARTURE_STATUS": {
+    "PROPOSED": "En cours de lecture",
+    "OPEN": "Inscriptions ouvertes",
+    "CONFIRMED": "Confirmé",
+    "CANCELLED": "Annulé",
+    "OVER": "Terminé"
   }
 }

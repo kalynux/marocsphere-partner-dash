@@ -60,6 +60,24 @@ Write the text from `kind` and `data`, in the language of the app. Use `title` a
 | `REPORT_DECIDED` | client, artisan, guide | MarocSphere looked at something they reported | `outcome` (`ACTION_TAKEN` or `NO_PROBLEM_FOUND`), `itemType` (`PRODUCT`, `EXPERIENCE`, `ARTISAN`, `GUIDE`, `REVIEW`, `MESSAGE` or `POST`), `itemId`; `conversationId` for a message |
 | `CLIENT_POST_HIDDEN` | client | One of their posts is hidden | `postId`; `automatic` (`true`: several people reported it, staff are to look at it); `reason` (as staff wrote it, absent when `automatic`) |
 | `CLIENT_POST_SHOWN` | client | It is on the site again | `postId` |
+| `TRIP_REQUEST_RECEIVED` | client | Someone asks to join the travel group they organise (D-212) | `tripId`, `tripTitle` |
+| `TRIP_REQUEST_ACCEPTED`, `TRIP_REQUEST_DECLINED` | client | The organiser answered their request | the same |
+| `TRIP_INVITATION` | client | Support proposes a travel group: they accept or refuse | the same |
+| `TRIP_MEMBER_REMOVED` | client | They were taken out of the group | the same |
+| `TRIP_MESSAGE_RECEIVED` | client | The first message of a group they have not read | the same |
+| `TRIP_HIDDEN` | client | MarocSphere hid a group they are in, or changed the reason | the same and `reason` |
+| `TRIP_SHOWN` | client | The group is on the site again | `tripId`, `tripTitle` |
+| `TRIP_CHANGED` | client | The organiser changed the city or the dates: they say whether they still come | `tripId`, `tripTitle` |
+| `TRIP_CLOSED` | client | The organiser closed a group they are in | the same |
+| `TRIP_MEMBER_LEFT` | client | Someone left the group they organise | the same |
+| `TRIP_ORGANISER_GIVEN` | client | The organiser gave them the group | the same |
+| `PROVIDER_DEPARTURE_JOINED`, `PROVIDER_DEPARTURE_LEFT` | guide | Someone joined their departure, or gave their places back (D-213) | `departureId`, `departureTitle`, `startAt`, `meetingPoint`, `people` |
+| `PROVIDER_DEPARTURE_APPROVED` | guide | Staff read their first departure: it is on the site | the same without `people` |
+| `PROVIDER_DEPARTURE_CONFIRMED` | guide | Enough people joined | the same |
+| `PROVIDER_DEPARTURE_CANCELLED` | guide | Cancelled, but not by them | the same, `cause` (`MINIMUM_NOT_REACHED`, `NOT_APPROVED`, `STAFF`) and `reason` (with `STAFF`) |
+| `CLIENT_DEPARTURE_CONFIRMED` | client | A departure they joined leaves for sure | `departureId`, `departureTitle`, `startAt`, `meetingPoint` |
+| `CLIENT_DEPARTURE_CANCELLED` | client | It is cancelled | the same, `cause` (`MINIMUM_NOT_REACHED`, `HOST`, `STAFF`, `HOST_LEFT`) and `reason` (with `HOST` and `STAFF`) |
+| `CLIENT_DEPARTURE_REMOVED` | client | Support took them out of it | the same as confirmed |
 
 **Booking data** is `reference`, `offeringType`, `offeringId`, `title`, `providerType`, `providerId`,
 `startAt`, `timezone` and `participants`. Amounts are in centimes; a `refundAmount` of `0` is a late
@@ -102,7 +120,7 @@ already. Its button opens the booking or the order; the `reviews` switch stops i
 | Field | Type | Can be null | Meaning |
 |---|---|---|---|
 | `id` | string | no | Its id |
-| `kind` | string | no | What happened ([kinds](#kinds)). One of `PROVIDER_BOOKING_TO_ANSWER`, `CLIENT_BOOKING_CONFIRMED`, `CLIENT_BOOKING_REJECTED`, `CLIENT_BOOKING_EXPIRED`, `PROVIDER_BOOKING_EXPIRED`, `CLIENT_BOOKING_CANCELLED`, `PROVIDER_BOOKING_CANCELLED`, `CLIENT_BOOKING_COMPLETED`, `CLIENT_BOOKING_REFUNDED`, `PROVIDER_PAYOUT_PAID`, `PAYOUT_ACCOUNT_CHANGED`, `PROVIDER_ORDER_TO_SHIP`, `CLIENT_ORDER_PAID`, `CLIENT_ORDER_SHIPPED`, `CLIENT_ORDER_DELIVERED`, `CLIENT_ORDER_DELIVERY_PROBLEM`, `CLIENT_ORDER_CANCELLED`, `PROVIDER_ORDER_CANCELLED`, `PROVIDER_ORDER_RETURNED`, `CLIENT_ORDER_REFUNDED`, `PROVIDER_REVIEW_RECEIVED`, `MESSAGE_RECEIVED`, `SUPPORT_CONVERSATION_CLOSED`, `PROVIDER_LISTING_HIDDEN`, `PROVIDER_LISTING_SHOWN`, `PROVIDER_BOOKING_REMINDER`, `PROVIDER_ORDER_REMINDER`, `CLIENT_BOOKING_REMINDER`, `PROVIDER_PAYOUT_PREPARED`, `PROVIDER_PAYOUT_FAILED`, `REPORT_DECIDED`, `CLIENT_POST_HIDDEN`, `CLIENT_POST_SHOWN` |
+| `kind` | string | no | What happened ([kinds](#kinds)). One of `PROVIDER_BOOKING_TO_ANSWER`, `CLIENT_BOOKING_CONFIRMED`, `CLIENT_BOOKING_REJECTED`, `CLIENT_BOOKING_EXPIRED`, `PROVIDER_BOOKING_EXPIRED`, `CLIENT_BOOKING_CANCELLED`, `PROVIDER_BOOKING_CANCELLED`, `CLIENT_BOOKING_COMPLETED`, `CLIENT_BOOKING_REFUNDED`, `PROVIDER_PAYOUT_PAID`, `PAYOUT_ACCOUNT_CHANGED`, `PROVIDER_ORDER_TO_SHIP`, `CLIENT_ORDER_PAID`, `CLIENT_ORDER_SHIPPED`, `CLIENT_ORDER_DELIVERED`, `CLIENT_ORDER_DELIVERY_PROBLEM`, `CLIENT_ORDER_CANCELLED`, `PROVIDER_ORDER_CANCELLED`, `PROVIDER_ORDER_RETURNED`, `CLIENT_ORDER_REFUNDED`, `PROVIDER_REVIEW_RECEIVED`, `MESSAGE_RECEIVED`, `SUPPORT_CONVERSATION_CLOSED`, `PROVIDER_LISTING_HIDDEN`, `PROVIDER_LISTING_SHOWN`, `PROVIDER_BOOKING_REMINDER`, `PROVIDER_ORDER_REMINDER`, `CLIENT_BOOKING_REMINDER`, `PROVIDER_PAYOUT_PREPARED`, `PROVIDER_PAYOUT_FAILED`, `REPORT_DECIDED`, `CLIENT_POST_HIDDEN`, `CLIENT_POST_SHOWN`, `TRIP_REQUEST_RECEIVED`, `TRIP_REQUEST_ACCEPTED`, `TRIP_REQUEST_DECLINED`, `TRIP_INVITATION`, `TRIP_MEMBER_REMOVED`, `TRIP_MESSAGE_RECEIVED`, `TRIP_HIDDEN`, `TRIP_SHOWN` |
 | `category` | string | no | The group it belongs to, for tabs or icons. One of `RESERVATION`, `REVIEW`, `ORDER`, `PAYMENT`, `MESSAGE`, `FAVORITE`, `SYSTEM` |
 | `title` | string | no | A French text, only for a `kind` the app does not know |
 | `message` | string | no | A French text, only for a `kind` the app does not know |
@@ -432,3 +450,9 @@ is not signed in to the sign-in and then back to the page.
 Since P1.9 (2026-12-26), there are two more kinds, `PROVIDER_LISTING_HIDDEN` and `PROVIDER_LISTING_SHOWN`, sent to
 artisans and guides, and `refType` can also be `PRODUCT` or `EXPERIENCE`. partner-dash needs their text and where they
 open; the other apps have nothing to change.
+
+Added 2026-12-30 (D-212): the eight `TRIP_…` kinds, on the landing site only; each opens the group `data.tripId`. `refType` can be
+`TRIP`, and the `itemType` of `REPORT_DECIDED` `TRIP` or `TRIP_MESSAGE`.
+
+Added 2026-12-30 (D-213): four more `TRIP_…` kinds; `CLIENT_DEPARTURE_…` opens the departure `data.departureId` on the landing site,
+`PROVIDER_DEPARTURE_…` on partner-dash. `refType` can be `DEPARTURE`.
