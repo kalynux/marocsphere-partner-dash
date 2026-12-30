@@ -1050,7 +1050,7 @@
     "END_DATE": "Last day",
     "END_DATE_HINT": "Leave empty for a single day.",
     "DECIDE_BY": "Deadline to join",
-    "DECIDE_BY_HINT": "At least two days before it leaves. If people are missing, it is cancelled by itself the day after.",
+    "DECIDE_BY_HINT": "At least 3 days before a one-day outing, 8 days before one of two or three days. If people are missing, it is cancelled by itself the day after.",
     "MIN": "Minimum of travellers",
     "MAX": "Maximum of travellers",
     "DAY": "Day",
@@ -1065,7 +1065,7 @@
     "DECIDED_ON": "Deadline to join: {{date}}.",
     "CONFIRM": "Leave anyway",
     "CONFIRM_TEXT": "The minimum is not reached. Confirm this departure with {{count}} traveller(s)? They will be told.",
-    "CONFIRMED": "Departure confirmed",
+    "CONFIRMED": "Departure guaranteed",
     "CANCEL": "Cancel the departure",
     "CANCEL_TEXT": "This is final. The travellers who joined will read your reason.",
     "CANCELLED": "Departure cancelled",
@@ -1084,12 +1084,14 @@
     "ERROR_LOCKED": "Travellers have joined: this no longer changes.",
     "ERROR_CLOSED": "This departure is cancelled, started, or past its deadline.",
     "ERROR_EMPTY": "Nobody has joined.",
-    "ERROR_LIMIT": "You already have 10 departures to come."
+    "ERROR_LIMIT": "You already have 10 departures to come.",
+    "WAITING": "Waiting list",
+    "STILL_COMES": "Still coming"
   },
   "DEPARTURE_STATUS": {
     "PROPOSED": "Being read",
     "OPEN": "Open to join",
-    "CONFIRMED": "Confirmed",
+    "CONFIRMED": "Guaranteed",
     "CANCELLED": "Cancelled",
     "OVER": "Over"
   }

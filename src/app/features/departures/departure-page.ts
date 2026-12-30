@@ -66,6 +66,7 @@ import { DEPARTURE_ERRORS, DepartureForm } from './departure-form';
           <ul class="mt-2 divide-y divide-border">
             @for (s of coming(); track s.id) {
               <li class="py-3 text-sm"><bdi class="font-semibold">{{ s.name || ('DEPARTURES.A_TRAVELLER' | translate) }}</bdi> · {{ 'DEPARTURES.PLACES' | translate: { count: s.people } }}
+                @if (s.status === 'WAITING') { <span class="text-muted-foreground">· {{ 'DEPARTURES.WAITING' | translate }}</span> } @else if (s.comingAt) { <span class="font-semibold text-green-800">· {{ 'DEPARTURES.STILL_COMES' | translate }}</span> }
                 @if (s.note) { <span dir="auto" class="mt-1 block whitespace-pre-line break-words text-muted-foreground">{{ s.note }}</span> }</li>
             }
           </ul>
@@ -110,7 +111,7 @@ export class DeparturePage {
     params: () => (this.isNew() ? null : this.id()),
     stream: ({ params }) => (params ? this.departures.seats(params) : of([])),
   });
-  protected readonly coming = computed(() => (valueOf(this.seats) ?? []).filter((s) => s.status === 'JOINED'));
+  protected readonly coming = computed(() => (valueOf(this.seats) ?? []).filter((s) => s.status === 'JOINED' || s.status === 'WAITING'));
   protected readonly missing = computed(() => !!this.res.error() && ApiError.from(this.res.error()).status === 404);
   protected readonly failure = computed(() => (this.res.error() ? errorKey(this.res.error()) : ''));
   protected readonly seatsError = computed(() => (this.seats.error() ? errorKey(this.seats.error()) : ''));

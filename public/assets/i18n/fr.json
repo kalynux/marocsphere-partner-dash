@@ -1050,7 +1050,7 @@
     "END_DATE": "Dernier jour",
     "END_DATE_HINT": "Laissez vide pour une seule journée.",
     "DECIDE_BY": "Date limite d’inscription",
-    "DECIDE_BY_HINT": "Au moins deux jours avant le départ. S’il manque du monde, le départ est annulé tout seul le lendemain.",
+    "DECIDE_BY_HINT": "Au moins 3 jours avant une sortie d’un jour, 8 jours avant une sortie de deux ou trois jours. S’il manque du monde, le départ est annulé tout seul le lendemain.",
     "MIN": "Minimum de voyageurs",
     "MAX": "Maximum de voyageurs",
     "DAY": "Jour",
@@ -1065,7 +1065,7 @@
     "DECIDED_ON": "Date limite d’inscription : {{date}}.",
     "CONFIRM": "Partir quand même",
     "CONFIRM_TEXT": "Le minimum n’est pas atteint. Confirmer ce départ avec {{count}} voyageur(s) ? Ils seront prévenus.",
-    "CONFIRMED": "Départ confirmé",
+    "CONFIRMED": "Départ garanti",
     "CANCEL": "Annuler le départ",
     "CANCEL_TEXT": "C’est définitif. Les voyageurs inscrits liront votre raison.",
     "CANCELLED": "Départ annulé",
@@ -1084,12 +1084,14 @@
     "ERROR_LOCKED": "Des voyageurs sont inscrits : ces informations ne changent plus.",
     "ERROR_CLOSED": "Ce départ est annulé, commencé, ou la date limite est passée.",
     "ERROR_EMPTY": "Personne n’est inscrit.",
-    "ERROR_LIMIT": "Vous avez déjà 10 départs à venir."
+    "ERROR_LIMIT": "Vous avez déjà 10 départs à venir.",
+    "WAITING": "Liste d’attente",
+    "STILL_COMES": "Vient toujours"
   },
   "DEPARTURE_STATUS": {
     "PROPOSED": "En cours de lecture",
     "OPEN": "Inscriptions ouvertes",
-    "CONFIRMED": "Confirmé",
+    "CONFIRMED": "Garanti",
     "CANCELLED": "Annulé",
     "OVER": "Terminé"
   }
